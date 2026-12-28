@@ -747,6 +747,12 @@ COURSES.find(c => c.course === "SRWE").quizzes.push({
       ],
     },
     {
+      n: 31,
+      q: "A laptop cannot connect to a wireless access point. Which two troubleshooting steps should be taken first? (Choose two.)",
+      o: ["Ensure that the wireless NIC is enabled.", "Ensure that the laptop antenna is attached.", "Ensure that the wireless SSID is chosen.", "Ensure that the correct network media is selected.", "Ensure that the NIC is configured for the proper frequency."],
+      a: [0, 2],
+    },
+    {
       n: 32,
       q: "What are the two methods that are used by a wireless NIC to discover an AP? (Choose two.)",
       o: ["Sending an ARP request", "Delivering a broadcast frame", "Transmitting a probe request", "Initiating a three-way handshake", "Receiving a broadcast beacon frame"],
