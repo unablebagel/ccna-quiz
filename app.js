@@ -131,8 +131,8 @@ function renderHome() {
 }
 
 const matchHtml = (i, reveal) => {
-  const { match } = questions[run.ids[i]];
-  const categories = [...new Set(match.map(([, category]) => category))].sort();
+  const { match, extra = [] } = questions[run.ids[i]]; // extra: choices that match nothing
+  const categories = [...new Set([...match.map(([, category]) => category), ...extra])].sort();
   return run.orders[i].map(row => {
     const [text, answer] = match[row], picked = run.picks[i][row] ?? "";
     if (!reveal) return `<label class="match"><span>${esc(text)}</span><select data-row="${row}"><option value="">Choose…</option>
