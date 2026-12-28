@@ -142,7 +142,7 @@ const matchHtml = (i, reveal) => {
       ${right ? "" : `<br>You chose: ${esc(picked || "nothing")}`}</div></div>`;
   }).join("");
 };
-const imageHtml = q => q.img ? `<img class="exhibit" src="${esc(q.img)}" alt="${esc(q.alt)}">` : "";
+const imageHtml = q => q.img ? `<a class="exhibit" href="${esc(q.img)}" target="_blank" title="Open full size"><img src="${esc(q.img)}" alt="${esc(q.alt)}"></a>` : "";
 const optionsHtml = (i, reveal) => {
   const q = questions[run.ids[i]];
   if (q.match) return matchHtml(i, reveal);
@@ -271,7 +271,7 @@ app.addEventListener("change", e => {
 document.addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !app.querySelector("progress")) return;
   if (/^[1-9]$/.test(e.key)) app.querySelectorAll(".option input:enabled")[e.key - 1]?.click();
-  else if (e.key === "Enter" && !e.target.closest("button, select")) {
+  else if (e.key === "Enter" && !e.target.closest("a, button, select")) {
     e.preventDefault(); // or the same keypress also activates the button that gets focus next
     app.querySelector(".primary")?.click();
   }
