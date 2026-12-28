@@ -25,13 +25,15 @@ const quizzes = {};   // id -> quiz
 for (const c of COURSES) for (const z of c.quizzes) {
   z.id = `${c.course}/${z.title}`;
   z.qids = z.questions.map((q, i) => {
-    const id = `${z.id}#${i + 1}`;
+    const id = `${z.id}#${q.n ?? i + 1}`;
     questions[id] = { ...q, source: z.title };
     return id;
   });
   quizzes[z.id] = z;
 }
-const isRight = (q, picked) => picked.length === q.a.length && q.a.every(i => picked.includes(i));
+// Picks are option indexes, or for a matching question the chosen category for each row ("" if unset).
+const isRight = (q, picked) => q.match ? q.match.every(([, category], i) => picked[i] === category) : picked.length === q.a.length && q.a.every(i => picked.includes(i));
+const isAnswered = picked => picked.length > 0 && !picked.includes("");
 // Shuffling these would break their meaning or look odd.
 const FIXED = /^(true|false|both|neither|none|all)\b/i;
 
@@ -52,7 +54,7 @@ function start(name, ids, quizId = null) {
     picks: ids.map(() => []), checked: ids.map(() => false),
   };
   run.orders = run.ids.map(id => {
-    const { o } = questions[id];
+    const o = questions[id].o ?? questions[id].match.map(([text]) => text);
     const order = o.map((_, i) => i);
     return prefs.shuffle && !o.some(t => FIXED.test(t)) ? shuffle(order) : order;
   });
@@ -128,8 +130,23 @@ function renderHome() {
     <p class="muted">Scores are saved in this browser only.</p>`, "h1");
 }
 
+const matchHtml = (i, reveal) => {
+  const { match } = questions[run.ids[i]];
+  const categories = [...new Set(match.map(([, category]) => category))].sort();
+  return run.orders[i].map(row => {
+    const [text, answer] = match[row], picked = run.picks[i][row] ?? "";
+    if (!reveal) return `<label class="match"><span>${esc(text)}</span><select data-row="${row}"><option value="">Choose…</option>
+      ${categories.map(c => `<option ${c === picked ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>`;
+    const right = picked === answer;
+    return `<div class="match ${right ? "right" : "wrong"}"><span>${esc(text)}</span><div><b>${right ? "Correct" : "Correct answer"}: ${esc(answer)}</b>
+      ${right ? "" : `<br>You chose: ${esc(picked || "nothing")}`}</div></div>`;
+  }).join("");
+};
+const imageHtml = q => q.img ? `<img class="exhibit" src="${esc(q.img)}" alt="${esc(q.alt)}">` : "";
 const optionsHtml = (i, reveal) => {
-  const q = questions[run.ids[i]], multi = q.a.length > 1;
+  const q = questions[run.ids[i]];
+  if (q.match) return matchHtml(i, reveal);
+  const multi = q.a.length > 1;
   return run.orders[i].map(o => {
     const picked = run.picks[i].includes(o), right = q.a.includes(o);
     const state = !reveal ? "" : right ? "done right" : picked ? "done wrong" : "done";
@@ -139,6 +156,7 @@ const optionsHtml = (i, reveal) => {
   }).join("");
 };
 const notesHtml = q => `${q.why ? `<p>${esc(q.why)}</p>` : ""}
+  ${q.note ? `<p class="warn">${esc(q.note)}</p>` : ""}
   ${q.check ? `<p class="warn">Your spreadsheet marks this answer "Please double-check".</p>` : ""}`;
 
 function renderQuestion() {
@@ -149,11 +167,12 @@ function renderQuestion() {
   show(`
     <div class="row between"><button class="link" data-act="home">Back to quizzes</button>
       <span class="muted">Question ${i + 1} of ${n}</span></div>
-    <progress max="${n}" value="${exam ? run.picks.filter(p => p.length).length : run.checked.filter(Boolean).length}" aria-label="Progress"></progress>
+    <progress max="${n}" value="${exam ? run.picks.filter(isAnswered).length : run.checked.filter(Boolean).length}" aria-label="Progress"></progress>
     <section class="card">
       <p class="muted" style="margin:0 0 .5rem">${esc(q.source)}</p>
+      ${imageHtml(q)}
       <h1 class="question" tabindex="-1">${esc(q.q)}</h1>
-      ${q.a.length > 1 && !alreadyAsked ? `<p class="muted">Choose ${q.a.length}.</p>` : ""}
+      ${q.a?.length > 1 && !alreadyAsked ? `<p class="muted">Choose ${q.a.length}.</p>` : ""}
       <div role="group" aria-label="Options">${optionsHtml(i, reveal)}</div>
       ${reveal ? `<div class="verdict" role="status"><strong class="${right ? "good" : "bad"}">${right ? "Correct" : "Not quite"}</strong>${notesHtml(q)}</div>` : ""}
       <div class="row between" style="margin-top:1rem">
@@ -162,12 +181,12 @@ function renderQuestion() {
           ? `<button class="primary" data-act="${last ? "finish" : "next"}">${last ? "Finish" : "Next"}</button>`
           : reveal
             ? `<button class="primary" data-act="${last ? "finish" : "next"}">${last ? "See results" : "Next"}</button>`
-            : `<button class="primary" data-act="check" ${run.picks[i].length ? "" : "disabled"}>Check answer</button>`}
+            : `<button class="primary" data-act="check" ${isAnswered(run.picks[i]) ? "" : "disabled"}>Check answer</button>`}
       </div>
     </section>
     ${exam ? `<nav class="dots" aria-label="Go to question">${run.ids.map((_, k) =>
-      `<button data-act="goto" data-v="${k}" class="${run.picks[k].length ? "answered" : ""}" ${k === i ? 'aria-current="true"' : ""}
-        aria-label="Question ${k + 1}${run.picks[k].length ? ", answered" : ""}">${k + 1}</button>`).join("")}</nav>` : ""}
+      `<button data-act="goto" data-v="${k}" class="${isAnswered(run.picks[k]) ? "answered" : ""}" ${k === i ? 'aria-current="true"' : ""}
+        aria-label="Question ${k + 1}${isAnswered(run.picks[k]) ? ", answered" : ""}">${k + 1}</button>`).join("")}</nav>` : ""}
     <p class="muted">Keyboard: number keys pick an option, Enter continues.</p>`,
     reveal ? ".primary" : ".question");
 }
@@ -188,7 +207,7 @@ function renderResults() {
     ${wrong.map(i => {
       const q = questions[run.ids[i]];
       return `<section class="card"><p class="muted" style="margin:0 0 .5rem">${esc(q.source)}</p>
-        <h2 class="question">${esc(q.q)}</h2>${run.picks[i].length ? "" : `<p class="bad">Not answered</p>`}
+        ${imageHtml(q)}<h2 class="question">${esc(q.q)}</h2>${isAnswered(run.picks[i]) ? "" : `<p class="bad">${run.picks[i].some(p => p !== "") ? "Not fully answered" : "Not answered"}</p>`}
         ${optionsHtml(i, true)}<div class="verdict">${notesHtml(q)}</div></section>`;
     }).join("")}`, "h1");
 }
@@ -213,7 +232,7 @@ const actions = {
   goto: v => move(+v),
   check: () => { run.checked[run.pos] = true; record(run.pos); saveRun(); renderQuestion(); },
   finish: () => {
-    const blank = run.picks.filter(p => !p.length).length;
+    const blank = run.picks.filter(p => !isAnswered(p)).length;
     if (!blank || confirm(`${blank} question${blank > 1 ? "s are" : " is"} not answered. Finish anyway?`)) finish();
   },
   again: () => start(run.name, run.ids, run.quizId),
@@ -235,21 +254,24 @@ app.addEventListener("toggle", e => {
 }, true);
 app.addEventListener("change", e => {
   if (e.target.id === "shuffle") return setPref("shuffle", e.target.checked);
-  if (!e.target.closest(".option")) return;
+  if (!e.target.closest(".option, .match")) return;
   // Update in place rather than re-rendering, so keyboard focus stays on the option.
-  const picks = run.picks[run.pos] = [...app.querySelectorAll(".option input:checked")].map(x => +x.value);
+  const selects = [...app.querySelectorAll(".match select")];
+  const picks = run.picks[run.pos] = selects.length
+    ? selects.reduce((p, x) => { p[x.dataset.row] = x.value; return p; }, selects.map(() => ""))
+    : [...app.querySelectorAll(".option input:checked")].map(x => +x.value);
   const check = app.querySelector("[data-act=check]");
-  if (check) check.disabled = !picks.length;
+  if (check) check.disabled = !isAnswered(picks);
   if (run.mode === "exam") {
-    app.querySelector("[aria-current]").classList.toggle("answered", picks.length > 0);
-    app.querySelector("progress").value = run.picks.filter(p => p.length).length;
+    app.querySelector("[aria-current]").classList.toggle("answered", isAnswered(picks));
+    app.querySelector("progress").value = run.picks.filter(isAnswered).length;
   }
   saveRun();
 });
 document.addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !app.querySelector("progress")) return;
   if (/^[1-9]$/.test(e.key)) app.querySelectorAll(".option input:enabled")[e.key - 1]?.click();
-  else if (e.key === "Enter" && !e.target.closest("button")) {
+  else if (e.key === "Enter" && !e.target.closest("button, select")) {
     e.preventDefault(); // or the same keypress also activates the button that gets focus next
     app.querySelector(".primary")?.click();
   }
