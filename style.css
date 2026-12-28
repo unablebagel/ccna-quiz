@@ -50,7 +50,7 @@ progress { width: 100%; height: .5rem; accent-color: var(--accent); margin: .5re
 .right b, .good { color: var(--good); }
 .wrong b, .bad { color: var(--bad); }
 .verdict { margin: 1rem 0; }
-.verdict p { margin: .2rem 0; }
+.verdict p { margin: .2rem 0; white-space: pre-line; }
 .verdict strong { font-size: 1.05rem; }
 .warn { color: var(--warn); font-size: .9rem; }
 .score { font-size: 2.6rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
