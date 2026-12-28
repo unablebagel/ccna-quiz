@@ -1493,3 +1493,85 @@ addExam(16, {
     },
   ],
 });
+
+addExam(9, {
+  module: "Available and Reliable Networks Exam",
+  title: "Available and Reliable Networks Exam",
+  questions: [
+    {
+      n: 1,
+      q: "Match the DHCP message types to the order of the DHCPv4 process.",
+      match: [
+        ["DHCPACK", "Step 4"],
+        ["DHCPREQUEST", "Step 3"],
+        ["DHCPDISCOVER", "Step 1"],
+        ["DHCPOFFER", "Step 2"],
+      ],
+    },
+    {
+      n: 2,
+      q: "Open the PT Activity. Perform the tasks in the activity instructions and then answer the question.\n\nWhat is the keyword that is displayed on www.netacad.com?",
+      file: "files/ar-q2-dhcpv6.pka",
+      o: ["DHCP", "IPv6", "Cisco", "Router", "switch", "networking"],
+      a: [3],
+      why: "In order for the host to receive the address of the DNS server, the host must use stateless DHCPv6. The router is configured with the correct DHCPv6 pool, but is missing the command ipv6 nd other-config-flag that signals to the host that it should use DHCPv6 to get additional address information. This command should be added to the interface Gigabit0/0 configuration on the router.",
+      note: "The exam screenshot didn't show the right answer. This one comes from an unofficial answer site, so complete the PT Activity to confirm the keyword.",
+    },
+    {
+      n: 3,
+      q: "Which statement describes HSRP?",
+      o: ["If the virtual router master fails, one router is elected as the virtual router master with the other routers acting as backups.", "It is an open standard protocol.", "It uses ICMP to allow IPv4 hosts to locate routers that provide IPv4 connectivity to remote IP networks.", "It is used within a group of routers for selecting an active device and a standby device to provide gateway services to a LAN."],
+      a: [3],
+      why: "It is VRRP that elects one router as the virtual router master, with the other routers acting as backups in case the virtual router master fails. HSRP is a Cisco-proprietary protocol. IRDP uses ICMP messages to allow IPv4 hosts to locate routers that provide IPv4 connectivity to other (nonlocal) IP networks. HSRP selects active and standby routers to provide gateway services to hosts on a LAN.",
+    },
+    {
+      n: 4,
+      q: "After a host has generated an IPv6 address by using the DHCPv6 or SLAAC process, how does the host verify that the address is unique and therefore usable?",
+      o: ["The host sends an ICMPv6 echo request message to the DHCPv6 or SLAAC-learned address and if no reply is returned, the address is considered unique.", "The host sends an ICMPv6 neighbor solicitation message to the DHCP or SLAAC-learned address and if no neighbor advertisement is returned, the address is considered unique.", "The host checks the local neighbor cache for the learned address and if the address is not cached, it is considered unique.", "The host sends an ARP broadcast to the local link and if no hosts send a reply, the address is considered unique."],
+      a: [1],
+      why: "Before a host can actually configure and use an IPv6 address learned through SLAAC or DHCP, the host must verify that no other host is already using that address. To verify that the address is indeed unique, the host sends an ICMPv6 neighbor solicitation to the address. If no neighbor advertisement is returned, the host considers the address to be unique and configures it on the interface.",
+    },
+    {
+      n: 5,
+      q: "Which statement is true about DHCP operation?",
+      o: ["If the client receives several DHCPOFFER messages from different servers, it sends a unicast DHCPREQUEST message to the server from which it chooses to obtain the IP information.", "A client must wait for lease expiration before it sends another DHCPREQUEST message.", "When a device that is configured to use DHCP boots, the client broadcasts a DHCPDISCOVER message to identify any available DHCP servers on the network.", "The DHCPDISCOVER message contains the IP address and subnet mask to be assigned, the IP address of the DNS server, and the IP address of the default gateway."],
+      a: [2],
+      why: "The client broadcasts a DHCPDISCOVER message to identify any available DHCP servers on the network. A DHCP server replies with a DHCPOFFER message. This message offers to the client a lease that contains such information as the IP address and subnet mask to be assigned, the IP address of the DNS server, and the IP address of the default gateway. After the client receives the lease, the received information must be renewed through another DHCPREQUEST message prior to the lease expiration.",
+    },
+    {
+      n: 6,
+      q: "Which DHCPv4 message will a client send to accept an IPv4 address that is offered by a DHCP server?",
+      o: ["unicast DHCPACK", "broadcast DHCPACK", "unicast DHCPREQUEST", "broadcast DHCPREQUEST"],
+      a: [3],
+      why: "When a DHCP client receives DHCPOFFER messages, it will send a broadcast DHCPREQUEST message for two purposes. First, it indicates to the offering DHCP server that it would like to accept the offer and bind the IP address. Second, it notifies any other responding DHCP servers that their offers are declined.",
+    },
+    {
+      n: 7,
+      q: "A host PC is attempting to lease an address through DHCP. What message is sent by the server to let the client know it is able to use the provided IP information?",
+      o: ["DHCPDISCOVER", "DHCPOFFER", "DHCPREQUEST", "DHCPACK", "DHCPNACK"],
+      a: [3],
+      why: "When a host uses DHCP to automatically configure an IP address, it typically sends two messages: the DHCPDISCOVER message and the DHCPREQUEST message. These two messages are usually sent as broadcasts to ensure that all DHCP servers receive them. The servers respond to these messages using DHCPOFFER, DHCPACK, and DHCPNACK messages, depending on the circumstance.",
+    },
+    {
+      n: 8,
+      q: "Which protocol automates assignment of IP addresses on a network, and which port number does it use? (Choose two.)",
+      o: ["DHCP", "DNS", "SMB", "53", "67", "80"],
+      a: [0, 4],
+      why: "DNS uses port 53 and translates URLs to IP addresses. SMB provides shared access to files and printers and uses port 445. Port 80 is used by HTTP. HTTP is a protocol used to communicate between a web browser and a server.",
+    },
+    {
+      n: 9,
+      q: "Which command, when issued in the interface configuration mode of a router, enables the interface to acquire an IPv4 address automatically from an ISP, when that link to the ISP is enabled?",
+      o: ["ip dhcp pool", "ip address dhcp", "service dhcp", "ip helper-address"],
+      a: [1],
+      why: "The ip address dhcp interface configuration command configures an Ethernet interface as a DHCP client. The service dhcp global configuration command enables the DHCPv4 server process on the router. The ip helper-address command is issued to enable DHCP relay on the router. The ip dhcp pool command creates the name of a pool of addresses that the server can assign to hosts.",
+    },
+    {
+      n: 10,
+      q: "Which set of commands will configure a router as a DHCP server that will assign IPv4 addresses to the 192.168.100.0/23 LAN while reserving the first 10 and the last addresses for static assignment?",
+      o: ["ip dhcp excluded-address 192.168.100.1 192.168.100.10\nip dhcp excluded-address 192.168.100.254\nip dhcp pool LAN-POOL-100\nnetwork 192.168.100.0 255.255.255.0\nip default-gateway 192.168.100.1", "ip dhcp excluded-address 192.168.100.1 192.168.100.10\nip dhcp excluded-address 192.168.101.254\nip dhcp pool LAN-POOL-100\nnetwork 192.168.100.0 255.255.254.0\ndefault-router 192.168.100.1", "dhcp pool LAN-POOL-100\nip dhcp excluded-address 192.168.100.1 192.168.100.9\nip dhcp excluded-address 192.168.100.254\nnetwork 192.168.100.0 255.255.254.0\ndefault-router 192.168.101.1", "ip dhcp excluded-address 192.168.100.1 192.168.100.9\nip dhcp excluded-address 192.168.101.254\nip dhcp pool LAN-POOL-100\nip network 192.168.100.0 255.255.254.0\nip default-gateway 192.168.100.1"],
+      a: [1],
+      why: "The /23 prefix is equivalent to a network mask of 255.255.254.0. The network usable IPv4 address range is 192.168.100.1 to 192.168.101.254 inclusive. The commands dhcp pool, ip default-gateway, and ip network are not valid DHCP configuration commands.",
+    },
+  ],
+});
