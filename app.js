@@ -143,6 +143,8 @@ const matchHtml = (i, reveal) => {
   }).join("");
 };
 const imageHtml = q => q.img ? `<a class="exhibit" href="${esc(q.img)}" target="_blank" title="Open full size"><img src="${esc(q.img)}" alt="${esc(q.alt)}"></a>` : "";
+const fileHtml = q => q.file ? `<p><a class="file" href="${esc(q.file)}" download>Download PT Activity</a>
+  <span class="muted">Opens in Cisco Packet Tracer</span></p>` : "";
 const optionsHtml = (i, reveal) => {
   const q = questions[run.ids[i]];
   if (q.match) return matchHtml(i, reveal);
@@ -170,7 +172,7 @@ function renderQuestion() {
     <progress max="${n}" value="${exam ? run.picks.filter(isAnswered).length : run.checked.filter(Boolean).length}" aria-label="Progress"></progress>
     <section class="card">
       <p class="muted" style="margin:0 0 .5rem">${esc(q.source)}</p>
-      ${imageHtml(q)}
+      ${imageHtml(q)}${fileHtml(q)}
       <h1 class="question" tabindex="-1">${esc(q.q)}</h1>
       ${q.a?.length > 1 && !alreadyAsked ? `<p class="muted">Choose ${q.a.length}.</p>` : ""}
       <div role="group" aria-label="Options">${optionsHtml(i, reveal)}</div>
@@ -207,7 +209,7 @@ function renderResults() {
     ${wrong.map(i => {
       const q = questions[run.ids[i]];
       return `<section class="card"><p class="muted" style="margin:0 0 .5rem">${esc(q.source)}</p>
-        ${imageHtml(q)}<h2 class="question">${esc(q.q)}</h2>${isAnswered(run.picks[i]) ? "" : `<p class="bad">${run.picks[i].some(p => p !== "") ? "Not fully answered" : "Not answered"}</p>`}
+        ${imageHtml(q)}${fileHtml(q)}<h2 class="question">${esc(q.q)}</h2>${isAnswered(run.picks[i]) ? "" : `<p class="bad">${run.picks[i].some(p => p !== "") ? "Not fully answered" : "Not answered"}</p>`}
         ${optionsHtml(i, true)}<div class="verdict">${notesHtml(q)}</div></section>`;
     }).join("")}`, "h1");
 }
