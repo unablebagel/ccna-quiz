@@ -1,7 +1,15 @@
 // Hand-added questions, kept apart from questions.js because that file is regenerated from the workbooks.
 // n: exam question number (used as the saved ID, so don't renumber). a: indexes of the correct options.
 // match: [description, correct category] pairs, used in place of o and a.
-COURSES.find(c => c.course === "SRWE").quizzes.push({
+
+// Lists an exam after the given SRWE module, and after any exam already placed there.
+const addExam = (after, exam) => {
+  const { quizzes } = COURSES.find(c => c.course === "SRWE");
+  const next = quizzes.findIndex(z => z.module.startsWith(`Module ${after + 1}:`));
+  quizzes.splice(next < 0 ? quizzes.length : next, 0, exam);
+};
+
+addExam(6, {
   module: "Redundant Networks Exam",
   title: "Redundant Networks Exam",
   questions: [
@@ -255,7 +263,7 @@ COURSES.find(c => c.course === "SRWE").quizzes.push({
   ],
 });
 
-COURSES.find(c => c.course === "SRWE").quizzes.push({
+addExam(4, {
   module: "Switching Concepts, VLANs, and Inter-VLAN Routing Exam",
   title: "Switching Concepts, VLANs, and Inter-VLAN Routing Exam",
   questions: [
@@ -521,7 +529,7 @@ COURSES.find(c => c.course === "SRWE").quizzes.push({
   ],
 });
 
-COURSES.find(c => c.course === "SRWE").quizzes.push({
+addExam(13, {
   module: "L2 Security and WLANs Exam",
   title: "L2 Security and WLANs Exam",
   questions: [
@@ -769,7 +777,7 @@ COURSES.find(c => c.course === "SRWE").quizzes.push({
   ],
 });
 
-COURSES.find(c => c.course === "SRWE").quizzes.push({
+addExam(16, {
   module: "Routing Concepts and Configuration Exam",
   title: "Routing Concepts and Configuration Exam",
   questions: [
@@ -1045,7 +1053,7 @@ COURSES.find(c => c.course === "SRWE").quizzes.push({
   ],
 });
 
-COURSES.find(c => c.course === "SRWE").quizzes.push({
+addExam(16, {
   module: "Switching, Routing and Wireless Essentials Practice Final Exam",
   title: "Switching, Routing and Wireless Essentials Practice Final Exam",
   questions: [
