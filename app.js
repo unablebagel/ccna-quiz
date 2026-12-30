@@ -1,7 +1,7 @@
 "use strict";
 const app = document.getElementById("app");
 const KEY = "ccna-quiz:";
-const COURSE_NAMES = { SRWE: "CCNA 2: SRWE", ENSA: "CCNA 3: ENSA" };
+const COURSE_NAMES = { ITN: "CCNA 1: ITN", SRWE: "CCNA 2: SRWE", ENSA: "CCNA 3: ENSA" };
 
 const load = (k, fallback) => {
   try { return JSON.parse(localStorage.getItem(KEY + k)) ?? fallback; } catch { return fallback; }
