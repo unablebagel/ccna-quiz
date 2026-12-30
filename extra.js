@@ -10367,3 +10367,2226 @@ COURSES.find(c => c.course === "ENSA").quizzes.push({
     }
   ]
 });
+
+// ---------- SRWE full exam bank additions (synced from NetAcad) ----------
+const extendSrweExam = (title, newQuestions, whyByN) => {
+  const exam = COURSES.find(c => c.course === "SRWE").quizzes.find(z => z.title === title);
+  if (!exam) return;
+  for (const q of exam.questions) {
+    const why = whyByN[String(q.n)];
+    if (why && !q.why) q.why = why;
+  }
+  exam.questions.push(...newQuestions);
+};
+
+extendSrweExam("Switching Concepts, VLANs, and Inter-VLAN Routing Exam", [
+  {
+    "n": 34,
+    "q": "Which protocol adds security to remote connections?",
+    "o": [
+      "FTP",
+      "HTTP",
+      "NetBEUI",
+      "POP",
+      "SSH"
+    ],
+    "a": [
+      4
+    ],
+    "why": "SSH allows a technician to securely connect to a remote network device for monitoring and troubleshooting. HTTP establishes web page requests. FTP manages file transfer. NetBEUI is not routed on the Internet. POP downloads email messages from email servers."
+  },
+  {
+    "n": 35,
+    "q": "Which impact does adding a Layer 2 switch have on a network?",
+    "o": [
+      "an increase in the number of dropped frames",
+      "an increase in the size of the broadcast domain",
+      "an increase in the number of network collisions",
+      "an increase in the size of the collision domain"
+    ],
+    "a": [
+      1
+    ],
+    "why": "Adding a Layer 2 switch to a network increases the number of collision domains and increases the size of the broadcast domain. Layer 2 switches do not decrease the amount of broadcast traffic, do not increase the amount of network collisions and do not increase the number of dropped frames."
+  },
+  {
+    "n": 36,
+    "q": "Which command displays information about the auto-MDIX setting for a specific interface?​",
+    "o": [
+      "show interfaces",
+      "show controllers",
+      "show processes",
+      "show running-config"
+    ],
+    "a": [
+      1
+    ],
+    "why": "To examine the auto-MDIX setting for a specific interface, the show controllers ethernet-controller command with the phy keyword should be used."
+  },
+  {
+    "n": 37,
+    "q": "Under which two occasions should an administrator disable DTP while managing a local area network? (Choose two.)",
+    "o": [
+      "when connecting a Cisco switch to a non-Cisco switch",
+      "when a neighbor switch uses a DTP mode of dynamic auto",
+      "when a neighbor switch uses a DTP mode of dynamic desirable",
+      "on links that should not be trunking",
+      "on links that should dynamically attempt trunking"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "why": "Cisco best practice recommends disabling DTP on links where trunking is not intended and when a Cisco switch is connected to a non-Cisco switch. DTP is required for dynamic trunk negotiation."
+  },
+  {
+    "n": 38,
+    "q": "Match the DTP mode with its function.",
+    "match": [
+      [
+        "Passively waits for the neighbor to initiate trunking",
+        "Dynamic auto"
+      ],
+      [
+        "Requires manual configuration of trunking or nontrunking",
+        "Nonegotiate"
+      ],
+      [
+        "Actively attempts to convert the link to a trunk",
+        "Dynamic desirable"
+      ],
+      [
+        "Permanent trunking mode",
+        "Trunk"
+      ]
+    ]
+  },
+  {
+    "n": 39,
+    "q": "Match the DTP mode with its function.",
+    "match": [
+      [
+        "Passively waits for the neighbor to initiate trunking",
+        "Dynamic auto"
+      ],
+      [
+        "Requires manual configuration of trunking or nontrunking",
+        "Nonegotiate"
+      ],
+      [
+        "Actively attempts to convert the link to a trunk",
+        "Dynamic desirable"
+      ],
+      [
+        "Permanent trunking mode",
+        "Trunk"
+      ]
+    ]
+  },
+  {
+    "n": 40,
+    "q": "Which command displays the encapsulation type, the voice VLAN ID, and the access mode VLAN for the Fa0/1 interface?",
+    "o": [
+      "Port Fa0/11 will be shutdown.",
+      "An error message would be displayed.",
+      "Port Fa0/11 will be returned to VLAN 1.",
+      "VLAN 30 will be deleted."
+    ],
+    "a": [
+      2
+    ],
+    "why": "When the no switchport access vlan command is entered, the port is returned to the default VLAN 1. The port will remain active as a member of VLAN 1, and VLAN 30 will still be intact, even if no other ports are associated with it."
+  },
+  {
+    "n": 41,
+    "q": "Which command displays the encapsulation type, the voice VLAN ID, and the access mode VLAN for the Fa0/1 interface?",
+    "o": [
+      "show vlan brief",
+      "show interfaces Fa0/1 switchport",
+      "show mac address-table interface Fa0/1",
+      "show interfaces trunk"
+    ],
+    "a": [
+      1
+    ],
+    "why": "The show interfaces switchport command displays the following information for a given port:\nSwitchport\nAdministrative Mode\nOperational Mode\nAdministrative Trunking Encapsulation\nOperational Trunking Encapsulation\nNegotiation of Trunking\nAccess Mode VLAN\nTrunking Native Mode VLAN\nAdministrative Native VLAN tagging\nVoice VLAN"
+  },
+  {
+    "n": 42,
+    "q": "Refer to the exhibit. What is the cause of the error that is displayed in the configuration of inter-VLAN routing on router CiscoVille?",
+    "img": "images/srwe-cp1-q42.png",
+    "alt": "Exhibit for question 42",
+    "o": [
+      "The gig0/0 interface does not support inter-VLAN routing.",
+      "The no shutdown command has not been configured.",
+      "The IP address on CiscoVille is incorrect.",
+      "The encapsulation dot1Q 20 command has not been configured."
+    ],
+    "a": [
+      3
+    ],
+    "why": "The steps to configure inter-VLAN routing must be completed in a specific order. Before configuring an IP address on a subinterface, the encapsulation dot1q VLAN_id command must be specified first."
+  },
+  {
+    "n": 43,
+    "q": "A high school uses VLAN15 for the laboratory network and VLAN30 for the faculty network. What is required to enable communication between these two VLANs while using the router-on-a-stick approach?",
+    "o": [
+      "A multilayer switch is needed.",
+      "A router with at least two LAN interfaces is needed.",
+      "Two groups of switches are needed, each with ports that are configured for one VLAN.",
+      "A switch with a port that is configured as a trunk is needed when connecting to the router."
+    ],
+    "a": [
+      3
+    ],
+    "why": "With router-on-a-stick, inter-VLAN routing is performed by a router with a single router interface that is connected to a switch port configured with trunk mode. Multiple subinterfaces, each configured for a VLAN, can be configured under the single physical router interface. Switches can have ports that are assigned to different VLANs, but communication between those VLANs requires routing function from the router. A multilayer switch is not used in a router-on-a-stick approach to inter-VLAN routing."
+  },
+  {
+    "n": 44,
+    "q": "When routing a large number of VLANs, what are two disadvantages of using the router-on-a-stick inter-VLAN routing method rather than the multilayer switch inter-VLAN routing method? (Choose two.)",
+    "o": [
+      "Multiple SVIs are needed.",
+      "A dedicated router is required.",
+      "Router-on-a-stick requires subinterfaces to be configured on the same subnets.",
+      "Router-on-a-stick requires multiple physical interfaces on a router.",
+      "Multiple subinterfaces may impact the traffic flow speed."
+    ],
+    "a": [
+      1,
+      4
+    ],
+    "why": "With the router-on-a-stick inter-VLAN routing method, a dedicated router is required. It only needs one physical interface on the router to route traffic among multiple VLANs, by using subinterfaces on one physical interface. On the other hand, since traffic of all VLANs will have to go through the same physical interfaces, the throughput will be impacted. Also, a multilayer switch can use multiple SVIs to perform inter-VLAN routing."
+  },
+  {
+    "n": 45,
+    "q": "Refer to the exhibit. A network administrator is verifying the configuration of inter-VLAN routing. Users complain that PC2 cannot communicate with PC1. Based on the output, what is the possible cause of the problem?",
+    "img": "images/srwe-cp1-q45.png",
+    "alt": "Exhibit for question 45",
+    "o": [
+      "Gi0/0 is not configured as a trunk port.",
+      "The command interface GigabitEthernet0/0.5 was entered incorrectly.",
+      "There is no IP address configured on the interface Gi0/0.",
+      "The no shutdown command is not entered on subinterfaces.",
+      "The encapsulation dot1Q 5 command contains the wrong VLAN."
+    ],
+    "a": [
+      4
+    ],
+    "why": "In router-on-a-stick, the subinterface configuration should match the VLAN number in the encapsulation command, in this case, the command encapsulation dot1Q 10 should be used for VLAN 10. Since subinterfaces are used, there is no need to configure IP on the physical interface Gi0/0. The trunk mode is configured on the switch port that connects to the router. The subinterfaces are turned on when they are added."
+  },
+  {
+    "n": 46,
+    "q": "If one end of an Ethernet connection is configured for full duplex and the other end of the connection is configured for half duplex, where would late collisions be observed?",
+    "o": [
+      "on both ends of the connection",
+      "on the full-duplex end of the connection",
+      "only on serial interfaces",
+      "on the half-duplex end of the connection"
+    ],
+    "a": [
+      3
+    ],
+    "why": "Full-duplex communications do not produce collisions. However, collisions often occur in half-duplex operations. When a connection has two different duplex configurations, the half-duplex end will experience late collisions. Collisions are found on Ethernet networks. Serial interfaces use technologies other than Ethernet."
+  },
+  {
+    "n": 47,
+    "q": "Which characteristic describes cut-through switching?",
+    "o": [
+      "Error-free fragments are forwarded, so switching occurs with lower latency.",
+      "Frames are forwarded without any error checking.",
+      "Only outgoing frames are checked for errors.",
+      "Buffering is used to support different Ethernet speeds."
+    ],
+    "a": [
+      1
+    ],
+    "why": "Cut-through switching reduces latency by forwarding frames as soon as the destination MAC address and the corresponding switch port are read from the MAC address table. This switching method does not perform any error checking and does not use buffers to support different Ethernet speeds. Error checking and buffers are characteristics of store-and-forward switching."
+  },
+  {
+    "n": 48,
+    "q": "On a switch that is configured with multiple VLANs, which command will remove only VLAN 100 from the switch?",
+    "o": [
+      "Switch# delete flash:vlan.dat",
+      "Switch(config-if)# no switchport access vlan 100",
+      "Switch(config-if)# no switchport trunk allowed vlan 100",
+      "Switch(config)# no vlan 100"
+    ],
+    "a": [
+      3
+    ],
+    "why": "To remove all VLANs from a switch, the delete flash:vlan.dat command would be used. To change the assigned VLAN for an interface, the no switchport access vlan 100 interface configuration command would be used. To remove VLAN 100 as an allowed VLAN on a trunk, the no switchport trunk allowed vlan 100 would be used, but this would not remove the VLAN from the switch. To delete a single VLAN, such as VLAN 100, the no vlan 100 global configuration command would be used."
+  },
+  {
+    "n": 49,
+    "q": "Refer to the exhibit. A network administrator is reviewing port and VLAN assignments on switch S2 and notices that interfaces Gi0/1 and Gi0/2 are not included in the output. Why would the interfaces be missing from the output?",
+    "img": "images/srwe-cp1-q49.gif",
+    "alt": "Exhibit for question 49",
+    "o": [
+      "There is a native VLAN mismatch between the switches.",
+      "There is no media connected to the interfaces.",
+      "They are administratively shut down.",
+      "They are configured as trunk interfaces."
+    ],
+    "a": [
+      3
+    ],
+    "why": "Interfaces that are configured as trunks do not belong to a VLAN and therefore will not show in the output of the show vlan brief commands."
+  },
+  {
+    "n": 50,
+    "q": "Refer to the exhibit. All workstations are configured correctly in VLAN 20. Workstations that are connected to switch SW1 are not able to send traffic to workstations on SW2. What could be done to remedy the problem?",
+    "img": "images/srwe-cp1-q50.png",
+    "alt": "Exhibit for question 50",
+    "o": [
+      "Allow VLAN 20 on the trunk link.",
+      "Enable DTP on both ends of the trunk.",
+      "Configure all workstations on SW1 to be part of the default VLAN.",
+      "Configure all workstations on SW2 to be part of the native VLAN."
+    ],
+    "a": [
+      0
+    ],
+    "why": "Enabling DTP on both switches simply allows negotiation of trunking. The \"Negotiation of Trunking\" line in the graphic shows that DTP is already enabled. The graphic also shows how the native VLAN is 1, and the default VLAN for any Cisco switch is 1. The graphic shows the PCs are to be in VLAN 20."
+  },
+  {
+    "n": 51,
+    "q": "Refer to the exhibit. A network administrator is configuring RT1 for inter-VLAN routing. The switch is configured correctly and is functional. Host1, Host2, and Host3 cannot communicate with each other. Based on the router configuration, what is causing the problem?",
+    "img": "images/srwe-cp1-q51.png",
+    "alt": "Exhibit for question 51",
+    "o": [
+      "Interface Fa0/0 is missing IP address configuration information.",
+      "IP addresses on the subinterfaces are incorrectly matched to the VLANs.",
+      "Each subinterface of Fa0/0 needs separate no shutdown commands.",
+      "Routers do not support 802.1Q encapsulation on subinterfaces."
+    ],
+    "a": [
+      1
+    ],
+    "why": "Since Host 1 (in VLAN 20) has the IP 172.18.1.10/27, the subinterface Fa0/0.1 should be configured with an IP address in the network 172.168.1.0/27. Similarly, Fa0/0.2 should be with an IP address in the network 172.168.1.64/27 and Fa0/0.3 should be with an IP address in the network 172.168.1.96/27."
+  },
+  {
+    "n": 52,
+    "q": "What is a characteristic of a routed port on a Layer 3 switch?",
+    "o": [
+      "It supports trunking.",
+      "It is not assigned to a VLAN.",
+      "It is commonly used as a WAN link.",
+      "It cannot have an IP address assigned to it."
+    ],
+    "a": [
+      1
+    ],
+    "why": "A routed port on a Layer 3 switch is commonly used for connecting between distribution and core layer switches or between a Layer 3 switch and a router. This port does not get VLAN or trunking commands assigned to it. Instead, the port is programmed with an IP address. This is commonly used when static routing is configured on the switch or when a routing protocol is being run between the Layer 3 switch and the router or another Layer 3 switch."
+  },
+  {
+    "n": 53,
+    "q": "What is a characteristic of an IPv4 loopback interface on a Cisco IOS router?​",
+    "o": [
+      "The no shutdown command is required to place this interface in an UP state.",
+      "It is a logical interface internal to the router.",
+      "Only one loopback interface can be enabled on a router.​",
+      "It is assigned to a physical port and can be connected to other devices."
+    ],
+    "a": [
+      1
+    ],
+    "why": "The loopback interface is a logical interface internal to the router and is automatically placed in an UP state, as long as the router is functioning. It is not assigned to a physical port and can therefore never be connected to any other device. Multiple loopback interfaces can be enabled on a router."
+  },
+  {
+    "n": 54,
+    "q": "What is the minimum Ethernet frame size that will not be discarded by the receiver as a runt frame?",
+    "o": [
+      "64 bytes",
+      "512 bytes",
+      "1024 bytes",
+      "1500 bytes"
+    ],
+    "a": [
+      0
+    ],
+    "why": "The minimum Ethernet frame size is 64 bytes. Frames smaller than 64 bytes are considered collision fragments or runt frames and are discarded."
+  },
+  {
+    "n": 55,
+    "q": "Which switch component reduces the amount of packet handling time inside the switch?",
+    "o": [
+      "ASIC",
+      "dual processors",
+      "large buffer size",
+      "store-and-forward RAM"
+    ],
+    "a": [
+      0
+    ],
+    "why": "Application-specific integrated circuits (ASICs) are used in Cisco switches to speed up switch operations so that the switch can have an increased number of ports without degrading switch performance."
+  },
+  {
+    "n": 56,
+    "q": "Which switching method ensures that the incoming frame is error-free before forwarding?",
+    "o": [
+      "cut-through",
+      "FCS",
+      "fragment free",
+      "store-and-forward"
+    ],
+    "a": [
+      3
+    ],
+    "why": "Two methods used by switches to transmit frames are store-and-forward and cut-through switching. The store-and-forward method performs error checking on the frame using the frame check sequence (FCS) value before sending the frame. In contrast, cut-through switching sends the frame as soon as the destination MAC address part of the header has been read and processed."
+  },
+  {
+    "n": 57,
+    "q": "A technician is configuring a new Cisco 2960 switch. What is the effect of issuing the BranchSw(config-if)# mdix auto command?",
+    "o": [
+      "It automatically adjusts the port to allow device connections to use either a straight-through or a crossover cable.",
+      "It applies an IPv4 address to the virtual interface.",
+      "It applies an IPv6 address to the virtual interface.",
+      "It permits an IPv6 address to be configured on a switch physical interface.",
+      "It updates the MAC address table for the associated port."
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 58,
+    "q": "A technician is configuring a new Cisco 2960 switch. What is the effect of issuing the BranchSw(config-if)# ip address 172.18.33.88 255.255.255.0 command?",
+    "o": [
+      "It applies an IPv4 address to the virtual interface.",
+      "It applies an IPv6 address to the virtual interface.",
+      "It activates a virtual or physical switch interface.",
+      "It permits an IPv6 address to be configured on a switch physical interface.",
+      "It updates the MAC address table for the associated port."
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 59,
+    "q": "A technician is configuring a new Cisco 2960 switch. What is the effect of issuing the BranchSw(config-if)# shutdown command?",
+    "o": [
+      "It disables a virtual or physical switch interface.",
+      "It saves the running configuration to NVRAM.",
+      "It activates a virtual or physical switch interface.",
+      "It updates the MAC address table for the associated port.",
+      "It saves the startup configuration to the running configuration."
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 60,
+    "q": "A technician is configuring a new Cisco 2960 switch. What is the effect of issuing the BranchSw(config-if)# shutdown command?",
+    "o": [
+      "It disables a virtual or physical switch interface.",
+      "It applies an IPv6 address to the virtual interface.",
+      "It applies an IPv4 address to the virtual interface.",
+      "It permits an IPv6 address to be configured on a switch physical interface.",
+      "It updates the MAC address table for the associated port."
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 61,
+    "q": "A technician is configuring a new Cisco 2960 switch. What is the effect of issuing the BranchSw(config-if)# ipv6 address 2001:db8:a2b4:88::1/64 command?",
+    "o": [
+      "It applies an IPv6 address to the virtual interface.",
+      "It activates a virtual or physical switch interface.",
+      "It applies an IPv4 address to the virtual interface.",
+      "It permits an IPv6 address to be configured on a switch physical interface.",
+      "It updates the MAC address table for the associated port."
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 62,
+    "q": "A technician is configuring a new Cisco 2960 switch. What is the effect of issuing the BranchSw(config-if)# exit command?",
+    "o": [
+      "It returns to global configuration mode.",
+      "It returns to privileged mode.",
+      "It configures the default gateway for the switch.",
+      "It enters user mode.",
+      "It saves the startup configuration to the running configuration."
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 63,
+    "q": "A technician is configuring a new Cisco 2960 switch. What is the effect of issuing the BranchSw(config-if)# duplex full command",
+    "o": [
+      "It allows data to flow in both directions at the same time on the interface.",
+      "It allows data to flow in only one direction at a time on the interface",
+      "It automatically adjusts the port to allow device connections to use either a straight-through or a crossover cable.",
+      "It configures the switch as the default gateway.",
+      "It encrypts user-mode passwords when users connect remotely."
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 64,
+    "q": "What type of VLAN should not carry voice and network management traffic?",
+    "o": [
+      "data VLAN",
+      "voice VLAN",
+      "management VLAN",
+      "security VLAN"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 65,
+    "q": "What type of VLAN should not carry voice and network management traffic?",
+    "o": [
+      "data VLAN",
+      "trunk VLAN",
+      "security VLAN",
+      "voice VLAN"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 66,
+    "q": "What type of VLAN is designed to reserve bandwidth to ensure IP Phone quality?",
+    "o": [
+      "voice VLAN",
+      "trunk VLAN",
+      "security VLAN",
+      "management VLAN"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 67,
+    "q": "What type of VLAN is initially the management VLAN?",
+    "o": [
+      "default VLAN",
+      "native VLAN",
+      "data VLAN",
+      "management VLAN"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 68,
+    "q": "What type of VLAN is designed to have a delay of less than 150 ms across the network?",
+    "o": [
+      "voice VLAN",
+      "desirable VLAN",
+      "trunk VLAN",
+      "security VLAN"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 69,
+    "q": "What type of VLAN is used to separate the network into groups of users or devices?",
+    "o": [
+      "data VLAN",
+      "management VLAN",
+      "voice VLAN",
+      "native VLAN"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 70,
+    "q": "What type of VLAN is configured specifically for network traffic such as SSH, Telnet, HTTPS, HHTP, and SNMP?",
+    "o": [
+      "management VLAN",
+      "security VLAN",
+      "trunk VLAN",
+      "voice VLAN"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 71,
+    "q": "What type of VLAN is configured specifically for network traffic such as SSH, Telnet, HTTPS, HHTP, and SNMP?",
+    "o": [
+      "management VLAN",
+      "voice VLAN",
+      "security VLAN",
+      "native VLAN"
+    ],
+    "a": [
+      0
+    ]
+  }
+], {"27": "With legacy inter-VLAN routing methods, the switch ports that connect to the router should be configured as access mode and be assigned appropriate VLANs. In this scenario, the Gi1/1 interface should be in access mode with VLAN 10 assigned. The other options are default settings on the switch and have no effect on legacy inter-VLAN routing."});
+
+extendSrweExam("Redundant Networks Exam", [
+  {
+    "n": 33,
+    "q": "Match the STP protocol with the correct description.",
+    "match": [
+      [
+        "The legacy standard for STP that runs all VLANs in a single spanning-tree instance",
+        "STP"
+      ],
+      [
+        "A protocol that allows multiple VLANs to run in a single spanning-tree instance",
+        "MSTP"
+      ],
+      [
+        "A Cisco enhancement of RSTP to provide a spanning-tree instance for each VLAN",
+        "Rapid PVST+"
+      ]
+    ]
+  },
+  {
+    "n": 34,
+    "q": "In which two port states does a switch learn MAC addresses and process BPDUs in a PVST network? (Choose two.)",
+    "o": [
+      "blocking",
+      "disabled",
+      "forwarding",
+      "learning",
+      "listening"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "why": "Switches learn MAC addresses at the learning and forwarding port states. They receive and process BPDUs at the blocking, listening, learning, and forwarding port states."
+  },
+  {
+    "n": 35,
+    "q": "What is the outcome of a Layer 2 broadcast storm?",
+    "o": [
+      "Routers will take over the forwarding of frames as switches become congested.",
+      "New traffic is discarded by the switch because it is unable to be processed.",
+      "CSMA/CD will cause each host to continue transmitting frames.",
+      "ARP broadcast requests are returned to the transmitting host."
+    ],
+    "a": [
+      1
+    ],
+    "why": "When the network is saturated with broadcast traffic that is looping between switches, new traffic is discarded by each switch because it is unable to be processed."
+  },
+  {
+    "n": 36,
+    "q": "When the show spanning-tree vlan 33 command is issued on a switch, three ports are shown in the forwarding state. In which two port roles could these interfaces function while in the forwarding state? (Choose two.)",
+    "o": [
+      "disabled",
+      "designated",
+      "root",
+      "alternate",
+      "blocked"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "why": "The role of each of the three ports will be either designated port or root port. Ports in the disabled state are administratively disabled. Ports in the blocking state are alternate ports."
+  },
+  {
+    "n": 37,
+    "q": "Refer to the exhibit. An EtherChannel was configured between switches S1 and S2, but the interfaces do not form an EtherChannel. What is the problem?",
+    "img": "images/srwe-cp2-q37.png",
+    "alt": "Exhibit for question 37",
+    "o": [
+      "The interface port-channel number has to be different on each switch.",
+      "The switch ports were not configured with speed and duplex mode.",
+      "The switch ports have to be configured as access ports with each port having a VLAN assigned.​",
+      "The EtherChannel was not configured with the same allowed range of VLANs on each interface."
+    ],
+    "a": [
+      3
+    ],
+    "why": "The guidelines for configuring an EtherChannel link are:\n- Interfaces which form an EtherChannel can be physically discontiguous, and on different modules.\n- Interfaces in an EtherChannel have to operate at the same speed and in the same duplex mode.\n- Interfaces in the EtherChannel must be assigned to the same VLAN, or be configured as a trunk.\n- Interfaces in the EtherChannel have to support the same allowed range of VLANs."
+  },
+  {
+    "n": 38,
+    "q": "What is the value used to determine which port on a non-root bridge will become a root port in a STP network?",
+    "o": [
+      "the highest MAC address of all the ports in the switch",
+      "the lowest MAC address of all the ports in the switch",
+      "the VTP revision number",
+      "the path cost"
+    ],
+    "a": [
+      3
+    ],
+    "why": "STP establishes one root port on each non-root bridge. The root port is the lowest-cost path from the non-root bridge to the root bridge, indicating the direction of the best path to the root bridge. This is primarily based on the path cost to the root bridge."
+  },
+  {
+    "n": 39,
+    "q": "Which mode configuration setting would allow formation of an EtherChannel link between switches SW1 and SW2 without sending negotiation traffic?",
+    "o": [
+      "SW1: on\nSW2: on",
+      "SW1: desirable\nSW2: desirable",
+      "SW1: auto\nSW2: auto\nTrunking enabled on both switches",
+      "SW1: auto\nSW2: auto\nPortFast enabled on both switches",
+      "SW1: passive\nSW2: active"
+    ],
+    "a": [
+      0
+    ],
+    "why": "The auto channel-group keyword enables PAgP only if a PAgP device is detected on the opposite side of the link. If the auto keyword is used, the only way to form an EtherChannel link is if the opposite connected device is configured with the desirable keyword. PortFast and trunking technologies are irrelevant to forming an EtherChannel link. Even though an EtherChannel can be formed if both sides are configured in desirable mode, PAgP is active and PAgP messages are being sent constantly across the link, decreasing the amount of bandwidth available for user traffic."
+  },
+  {
+    "n": 40,
+    "q": "Which statement is true regarding the use of PAgP to create EtherChannels?",
+    "o": [
+      "It requires full duplex.",
+      "It is Cisco proprietary.",
+      "It requires more physical links than LACP does.",
+      "It increases the number of ports that are participating in spanning tree.",
+      "It mandates that an even number of ports (2, 4, 6, etc.) be used for aggregation."
+    ],
+    "a": [
+      1
+    ],
+    "why": "PAgP is used to automatically aggregate multiple ports into an EtherChannel bundle, but it only works between Cisco devices. LACP can be used for the same purpose between Cisco and non-Cisco devices. PAgP must have the same duplex mode at both ends and can use two ports or more. The number of ports depends on the switch platform or module. An EtherChannel aggregated link is seen as one port by the spanning-tree algorithm."
+  },
+  {
+    "n": 41,
+    "q": "What are two requirements to be able to configure an EtherChannel between two switches? (Choose two.)",
+    "o": [
+      "The interfaces that are involved need to be contiguous on the switch.",
+      "All the interfaces need to work at the same speed.",
+      "All the interfaces need to be working in the same duplex mode.",
+      "All interfaces need to be assigned to different VLANs.",
+      "Different allowed ranges of VLANs must exist on each end."
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "why": "All interfaces in the EtherChannel bundle must be assigned to the same VLAN or be configured as a trunk. If the allowed range of VLANs is not the same, the interfaces do not form an EtherChannel even when set to auto or desirable mode."
+  },
+  {
+    "n": 42,
+    "q": "Which two channel group modes would place an interface in a negotiating state using PAgP? (Choose two.)",
+    "o": [
+      "on",
+      "desirable",
+      "active",
+      "auto",
+      "passive"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "why": "There are three modes available when configuring an interface for PAgP: on, desirable, and auto. Only desirable and auto place the interface in a negotiating state. The active and passive states are used to configure LACP and not PAgP."
+  },
+  {
+    "n": 43,
+    "q": "A network administrator configured an EtherChannel link with three interfaces between two switches. What is the result if one of the three interfaces is down?",
+    "o": [
+      "The EtherChannel fails.",
+      "The remaining two interfaces continue to load balance traffic.",
+      "The remaining two interfaces become separate links between the two switches.",
+      "One interface becomes an active link for data traffic and the other becomes a backup link."
+    ],
+    "a": [
+      1
+    ],
+    "why": "EtherChannel creates an aggregation that is seen as one logical link. It provides redundancy because the overall link is one logical connection. The loss of one physical link within the channel does not create a change in the topology; the EtherChannel remains functional."
+  },
+  {
+    "n": 44,
+    "q": "A network administrator is configuring an EtherChannel link between switches SW1 and SW2 by using the command SW1(config-if-range)# channel-group 1 mode auto. Which command must be used on SW2 to enable this EtherChannel?",
+    "o": [
+      "SW2(config-if-range)# channel-group 1 mode on",
+      "SW2(config-if-range)# channel-group 1 mode active",
+      "SW2(config-if-range)# channel-group 1 mode passive",
+      "SW2(config-if-range)# channel-group 1 mode desirable"
+    ],
+    "a": [
+      3
+    ],
+    "why": "The possible combinations to establish an EtherChannel between SW1 and SW2 using LACP or PAgP are as follows:\nPAgP\non on\nauto desirable\ndesirable desirable\nLACP\non on\nactive active\npassive active\nThe EtherChannel mode chosen on each side of the EtherChannel must be compatible in order to enable it."
+  },
+  {
+    "n": 45,
+    "q": "Which statement describes an EtherChannel implementation?",
+    "o": [
+      "EtherChannel operates only at Layer 2.",
+      "PAgP cannot be used in conjunction with EtherChannel.",
+      "A trunked port can be part of an EtherChannel bundle.",
+      "EtherChannel can support up to a maximum of ten separate links."
+    ],
+    "a": [
+      2
+    ],
+    "why": "Up to 16 links can be grouped in an EtherChannel by using the the PAgP or LACP protocol. EtherChannel can be configured as a Layer 2 bundle or a Layer 3 bundle. Configuring a Layer 3 bundle is beyond the scope of this course. If a trunked port is a part of the EtherChannel bundle, all ports in the bundle need to be trunk ports and the native VLAN must be the same on all of these ports. A best practice is to apply the configuration to the port channel interface. The configuration is then automatically applied to the individual ports."
+  },
+  {
+    "n": 46,
+    "q": "Which spanning tree standard supports only one root bridge so that traffic from all VLANs flows over the same path?",
+    "o": [
+      "Rapid PVST",
+      "802.1D",
+      "MST",
+      "PVST+"
+    ],
+    "a": [
+      1
+    ],
+    "why": "MST is the Cisco implementation of MSTP, an IEEE standard protocol that provides up to 16 instances of RSTP. PVST+ provides a separate 802.1D spanning-tree instance for each VLAN that is configured in the network. 802.1D is the original STP standard defined by the IEEE and allows for only one root bridge for all VLANs. 802.1w, or RSTP, provides faster convergence but still uses only one STP instance for all VLANs."
+  },
+  {
+    "n": 47,
+    "q": "What are two advantages of using LACP? (Choose two.)",
+    "o": [
+      "LACP allows Fast Ethernet and Gigabit Ethernet interfaces to be mixed within a single EtherChannel.",
+      "It eliminates the need for configuring trunk interfaces when deploying VLANs on multiple switches.",
+      "It allows directly connected switches to negotiate an EtherChannel link.",
+      "It provides a simulated environment for testing link aggregation.",
+      "It decreases the amount of configuration that is needed on a switch.",
+      "It allows the use of multivendor devices."
+    ],
+    "a": [
+      2,
+      5
+    ],
+    "why": "The Link Aggregation Control Protocol (LACP) allows directly connected multivendor switches to negotiate an EtherChannel link. LACP helps create the EtherChannel link by detecting the configuration of each side and making sure that they are compatible so that the EtherChannel link can be enabled when needed."
+  },
+  {
+    "n": 48,
+    "q": "A switch is configured to run STP. What term describes a field that has a default value of 32,768 and is the initial deciding factor when electing a root bridge?",
+    "o": [
+      "Bridge priority",
+      "BPDUs",
+      "Bridge ID",
+      "Extended system ID"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 49,
+    "q": "A switch is configured to run STP. What term describes the reference point for all path calculations?",
+    "o": [
+      "root bridge",
+      "root port",
+      "designated port",
+      "alternate port"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 50,
+    "q": "A switch is configured to run STP. What term describes a field used to specify a VLAN ID?",
+    "o": [
+      "Extended system ID",
+      "Port ID",
+      "MAC Address",
+      "Bridge priority"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 51,
+    "q": "A switch is configured to run STP. What term describes the switch port closest, in terms of overall cost, to the root bridge?",
+    "o": [
+      "root port",
+      "designated port",
+      "alternate port",
+      "disabled"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 52,
+    "q": "A switch is configured to run STP. What term describes the switch port closest, in terms of overall cost, to the root bridge?",
+    "o": [
+      "root port",
+      "designated port",
+      "alternate port",
+      "root bridge"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 53,
+    "q": "A switch is configured to run STP. What term describes the reference point for all path calculations?",
+    "o": [
+      "root bridge",
+      "root port",
+      "designated port",
+      "disabled"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 54,
+    "q": "A switch is configured to run STP. What term describes a field used to specify a VLAN ID?",
+    "o": [
+      "Extended system ID",
+      "Port ID",
+      "Bridge priority",
+      "Bridge ID"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 55,
+    "q": "A switch is configured to run STP. What term describes a field that has a default value of 32,768 and is the initial deciding factor when electing a root bridge?",
+    "o": [
+      "Bridge priority",
+      "MAC Address",
+      "Extended system ID",
+      "Bridge ID"
+    ],
+    "a": [
+      0
+    ]
+  }
+], {});
+
+extendSrweExam("Available and Reliable Networks Exam", [
+  {
+    "n": 34,
+    "q": "Match each DHCP message type with its description.",
+    "match": [
+      [
+        "A client initiating a message to find a DHCP server",
+        "DHCPDISCOVER"
+      ],
+      [
+        "A DHCP server responding to the initial request by a client",
+        "DHCPOFFER"
+      ],
+      [
+        "The client accepting the IP address provided by the DHCP server",
+        "DHCPREQUEST"
+      ],
+      [
+        "The DHCP server confirming that the address lease has been accepted",
+        "DHCPACK"
+      ]
+    ]
+  },
+  {
+    "n": 35,
+    "q": "Match the purpose with its DHCP message type.",
+    "match": [
+      [
+        "A message that is used to identify the explicit server and lease offer to accept",
+        "DHCPREQUEST"
+      ],
+      [
+        "A message that is used to locate any available DHCP server on a network",
+        "DHCPDISCOVER"
+      ],
+      [
+        "A message that is used to suggest a lease to a client",
+        "DHCPOFFER"
+      ],
+      [
+        "A message that is used to acknowledge that the lease is successful",
+        "DHCPACK"
+      ]
+    ]
+  },
+  {
+    "n": 36,
+    "q": "A company uses DHCP servers to dynamically assign IPv4 addresses to employee workstations. The address lease duration is set as 5 days. An employee returns to the office after an absence of one week. When the employee boots the workstation, it sends a message to obtain an IP address. Which Layer 2 and Layer 3 destination addresses will the message contain?",
+    "o": [
+      "FF-FF-FF-FF-FF-FF and 255.255.255.255",
+      "both MAC and IPv4 addresses of the DHCP server",
+      "MAC address of the DHCP server and 255.255.255.255",
+      "FF-FF-FF-FF-FF-FF and IPv4 address of the DHCP server"
+    ],
+    "a": [
+      0
+    ],
+    "why": "When the lease of a dynamically assigned IPv4 address has expired, a workstation will send a DHCPDISCOVER message to start the process of obtaining a valid IP address. Because the workstation does not know the addresses of DHCP servers, it sends the message via broadcast, with destination addresses of FF-FF-FF-FF-FF-FF and 255.255.255.255."
+  },
+  {
+    "n": 37,
+    "q": "A company uses the method SLAAC to configure IPv6 addresses for the workstations of the employees. A network administrator configured the IPv6 address on the LAN interface of the router. The interface status is UP. However, the workstations on the LAN segment did not obtain the correct prefix and prefix length. What else should be configured on the router that is attached to the LAN segment for the workstations to obtain the information?​",
+    "o": [
+      "R1(config-if)# ipv6 enable",
+      "R1(config)# ipv6 unicast-routing",
+      "R1(config-if)# ipv6 nd other-config-flag",
+      "R1(config)# ipv6 dhcp pool <name of the pool>"
+    ],
+    "a": [
+      1
+    ],
+    "why": "A PC that is configured to use the SLAAC method obtains the IPv6 prefix and prefix length from a router. When the PC boots, it sends an RS message to inform the routers that it needs the information. A router sends an RA message that includes the required information. For a router to be able to send RA messages, it must be enabled as an IPv6 router by the unicast ipv6-routing command in global configuration mode. The other options are not used to enable IPv6 routing on a router."
+  },
+  {
+    "n": 38,
+    "q": "A network administrator configures a router to send RA messages with M flag as 0 and O flag as 1. Which statement describes the effect of this configuration when a PC tries to configure its IPv6 address?",
+    "o": [
+      "It should contact a DHCPv6 server for all the information that it needs.",
+      "It should use the information that is contained in the RA message exclusively.",
+      "It should use the information that is contained in the RA message and contact a DHCPv6 server for additional information.",
+      "It should contact a DHCPv6 server for the prefix, the prefix-length information, and an interface ID that is both random and unique."
+    ],
+    "a": [
+      2
+    ],
+    "why": "ICMPv6 RA messages contain two flags to indicate whether a workstation should use SLAAC, a DHCPv6 server, or a combination to configure its IPv6 address. These two flags are M flag and O flag. When both flags are 0 (by default), a client must only use the information in the RA message. When M flag is 0 and O flag is 1, a client should use the information in the RA message and look for the other configuration parameters (such as DNS server addresses) on DHCPv6 servers."
+  },
+  {
+    "n": 39,
+    "q": "Refer to the exhibit. A network administrator is configuring a router for DHCPv6 operation. Which conclusion can be drawn based on the commands?",
+    "img": "images/srwe-cp3-q39.png",
+    "alt": "Exhibit for question 39",
+    "o": [
+      "The DHCPv6 server name is ACAD_CLASS.",
+      "The router is configured for stateless DHCPv6 operation.",
+      "Clients would configure the interface IDs above 0010.",
+      "The router is configured for stateful DHCPv6 operation, but the DHCP pool configuration is incomplete."
+    ],
+    "a": [
+      1
+    ],
+    "why": "The DHCPv6 is for the stateless DHCPv6 operation that is indicated by changing the O flag to 1 and leaving the M flag as default, which is 0. Therefore, it is not configured for stateful DHCPv6 operation. Although the DNS server has the interface ID 0010, clients in stateless DHCPv6 operation will configure their interface IDs either by EUI-64 or a random number. The ACAD_CLASS is the name of the DHCP pool, not the DHCP server name."
+  },
+  {
+    "n": 40,
+    "q": "Which command will allow a network administrator to check the IP address that is assigned to a particular MAC address?",
+    "o": [
+      "Router# show ip dhcp binding",
+      "Router# show ip dhcp pool",
+      "Router# show ip dhcp server statistics",
+      "Router# show running-config I section_dhcp"
+    ],
+    "a": [
+      0
+    ],
+    "why": "The show ip dhcp binding command will show the leases, including IP addresses, MAC addresses, lease expiration, type of lease, client ID, and user name."
+  },
+  {
+    "n": 41,
+    "q": "Refer to the exhibit. PC-A is unable to receive an IPv6 address from the stateful DHCPv6 server. What is the problem?",
+    "img": "images/srwe-cp3-q41.png",
+    "alt": "Exhibit for question 41",
+    "o": [
+      "The ipv6 dhcp relay command should be applied to interface Gig0/0.",
+      "The ipv6 nd managed-config-flag should be applied to interface Gig0/1.",
+      "The ipv6 nd managed-config-flag command should be ipv6 nd other-config-flag.",
+      "The ipv6 dhcp relay command should use the link-local address of the DHCP server."
+    ],
+    "a": [
+      0
+    ],
+    "why": "The ipv6 dhcp relay command must be applied to the interface where the clients are located. The ipv6 dhcp relay command can use either the link-local or global unicast address of the DHCPv6 server, or even a multicast address. The ipv6 nd managed-config-flag indicates to the clients that they should use stateful DHCPv6 and is also applied to the interface where the clients are located."
+  },
+  {
+    "n": 42,
+    "q": "Refer to the exhibit. A network administrator is configuring a router as a DHCPv6 server. The administrator issues a show ipv6 dhcp pool command to verify the configuration. Which statement explains the reason that the number of active clients is 0?",
+    "img": "images/srwe-cp3-q42.png",
+    "alt": "Exhibit for question 42",
+    "o": [
+      "The default gateway address is not provided in the pool.",
+      "No clients have communicated with the DHCPv6 server yet.",
+      "The IPv6 DHCP pool configuration has no IPv6 address range specified.",
+      "The state is not maintained by the DHCPv6 server under stateless DHCPv6 operation."
+    ],
+    "a": [
+      3
+    ],
+    "why": "Under the stateless DHCPv6 configuration, indicated by the command ipv6 nd other-config-flag, the DHCPv6 server does not maintain the state information, because client IPv6 addresses are not managed by the DHCP server. Because the clients will configure their IPv6 addresses by combining the prefix/prefix-length and a self-generated interface ID, the ipv6 dhcp pool configuration does not need to specify the valid IPv6 address range. And because clients will use the link-local address of the router interface as the default gateway address, the default gateway address is not necessary."
+  },
+  {
+    "n": 43,
+    "q": "A company uses DHCP to manage IP address deployment for employee workstations. The IT department deploys multiple DHCP servers in the data center and uses DHCP relay agents to facilitate the DHCP requests from workstations. Which two UDP ports are used to forward DHCP traffic? (Choose two.)",
+    "o": [
+      "23",
+      "53",
+      "67",
+      "68",
+      "80"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "why": "The DHCP protocol operates with 2 UDP ports. UDP port 67 is the destination port for DHCP servers, and DHCP clients use UDP port 68."
+  },
+  {
+    "n": 44,
+    "q": "What information can be verified through the show ip dhcp binding command?",
+    "o": [
+      "the number of IP addresses remaining in the DHCP pool",
+      "the IPv4 addresses that have been excluded from the DHCPv4 pool",
+      "that DHCPv4 discover messages are still being received by the DHCP server",
+      "the IPv4 addresses that are assigned to hosts by the DHCP server"
+    ],
+    "a": [
+      3
+    ],
+    "why": "The show ip dhcp binding command shows a list of IPv4 addresses and the MAC addresses of the hosts to which they are assigned. Using this information an administrator can determine which host interfaces have been assigned to specific hosts."
+  },
+  {
+    "n": 45,
+    "q": "What is the result of a network technician issuing the command ip dhcp excluded-address 10.0.15.1 10.0.15.15 on a Cisco router?",
+    "o": [
+      "The Cisco router will exclude 15 IP addresses from being leased to DHCP clients.",
+      "The Cisco router will allow only the specified IP addresses to be leased to clients.",
+      "The Cisco router will exclude only the 10.0.15.1 and 10.0.15.15 IP addresses from being leased to DHCP clients.",
+      "The Cisco router will automatically create a DHCP pool using a /28 mask."
+    ],
+    "a": [
+      0
+    ],
+    "why": "The ip dhcp excluded-address command is followed by the first and the last addresses to be excluded from being leased to DHCP clients."
+  },
+  {
+    "n": 46,
+    "q": "Which FHRP implementation is a nonproprietary IPv4-only election protocol with limited scalability?",
+    "o": [
+      "VRRPv2",
+      "GLBP for IPv6",
+      "GLBP",
+      "IRDP"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 47,
+    "q": "Which FHRP implementation is a Cisco-proprietary protocol that suppports IPv6 load balancing?",
+    "o": [
+      "GLBP for IPv6",
+      "GLBP",
+      "VRRPv3",
+      "IRDP"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 48,
+    "q": "Which FHRP implementation is a Cisco-proprietary protocol that suppports IPv6 load balancing?",
+    "o": [
+      "GLBP for IPv6",
+      "VRRPv3",
+      "GLBP",
+      "VRRPv2"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 49,
+    "q": "Which FHRP implementation is a nonproprietary protocol which relies on ICMP to provide IPv4 redundancy?",
+    "o": [
+      "IRDP",
+      "GLBP for IPv6",
+      "GLBP",
+      "VRRPv3"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 50,
+    "q": "Which FHRP implementation is a nonproprietary protocol which relies on ICMP to provide IPv4 redundancy?",
+    "o": [
+      "IRDP",
+      "HSRP for IPv6",
+      "VRRPv2",
+      "VRRPv3"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 51,
+    "q": "Which FHRP implementation is a nonproprietary IPv4-only election protocol which has one master router per group?",
+    "o": [
+      "VRRPv2",
+      "HSRP for IPv6",
+      "VRRPv3",
+      "GLBP"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 52,
+    "q": "Which FHRP implementation is a nonproprietary IPv4-only election protocol which has one master router per group?",
+    "o": [
+      "VRRPv2",
+      "HSRP",
+      "HSRP for IPv6",
+      "VRRPv3"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 53,
+    "q": "Which FHRP implementation is Cisco-proprietary and permits only one router in a group to forward IPv6 packets?",
+    "o": [
+      "HSRP for IPv6",
+      "HSRP",
+      "VRRPv2",
+      "VRRPv3"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 54,
+    "q": "The address pool of a DHCP server is configured with 172.18.93.0/25. The network administrator reserves 10 IP addresses for web servers. How many IP addresses are left in the pool to be assigned to other hosts?",
+    "o": [
+      "116",
+      "114",
+      "106",
+      "120",
+      "117"
+    ],
+    "a": [
+      0
+    ],
+    "why": "Calculate the maximum number of hosts available for the slash value and subtract the required static IP addresses required for the devices.\n/24 = 254 hosts\n/25 = 126 hosts\n/26 = 62 hosts\n/27 = 30 hosts\n/28 = 14 hosts"
+  },
+  {
+    "n": 55,
+    "q": "The address pool of a DHCP server is configured with 192.168.184.0/26. The network administrator reserves 18 IP addresses for access points. How many IP addresses are left in the pool to be assigned to other hosts?",
+    "o": [
+      "44",
+      "46",
+      "57",
+      "54",
+      "36"
+    ],
+    "a": [
+      0
+    ],
+    "why": "Calculate the maximum number of hosts available for the slash value and subtract the required static IP addresses required for the devices.\n/24 = 254 hosts\n/25 = 126 hosts\n/26 = 62 hosts\n/27 = 30 hosts\n/28 = 14 hosts"
+  },
+  {
+    "n": 56,
+    "q": "The address pool of a DHCP server is configured with 172.23.143.0/26. The network administrator reserves 14 IP addresses for file servers. How many IP addresses are left in the pool to be assigned to other hosts?",
+    "o": [
+      "48",
+      "50",
+      "61",
+      "58",
+      "40"
+    ],
+    "a": [
+      0
+    ],
+    "why": "Calculate the maximum number of hosts available for the slash value and subtract the required static IP addresses required for the devices.\n/24 = 254 hosts\n/25 = 126 hosts\n/26 = 62 hosts\n/27 = 30 hosts\n/28 = 14 hosts"
+  },
+  {
+    "n": 57,
+    "q": "The address pool of a DHCP server is configured with 192.168.234.0/27. The network administrator reserves 22 IP addresses for IP phones. How many IP addresses are left in the pool to be assigned to other hosts?",
+    "o": [
+      "8",
+      "10",
+      "21",
+      "18",
+      "0"
+    ],
+    "a": [
+      0
+    ],
+    "why": "Calculate the maximum number of hosts available for the slash value and subtract the required static IP addresses required for the devices.\n/24 = 254 hosts\n/25 = 126 hosts\n/26 = 62 hosts\n/27 = 30 hosts\n/28 = 14 hosts"
+  },
+  {
+    "n": 58,
+    "q": "The address pool of a DHCP server is configured with 10.92.71.0/25. The network administrator reserves 8 IP addresses for servers. How many IP addresses are left in the pool to be assigned to other hosts?",
+    "o": [
+      "118",
+      "116",
+      "108",
+      "122",
+      "119"
+    ],
+    "a": [
+      0
+    ],
+    "why": "Calculate the maximum number of hosts available for the slash value and subtract the required static IP addresses required for the devices.\n/24 = 254 hosts\n/25 = 126 hosts\n/26 = 62 hosts\n/27 = 30 hosts\n/28 = 14 hosts"
+  },
+  {
+    "n": 59,
+    "q": "The address pool of a DHCP server is configured with 10.7.30.0/24. The network administrator reserves 5 IP addresses for printers. How many IP addresses are left in the pool to be assigned to other hosts?",
+    "o": [
+      "249",
+      "247",
+      "239",
+      "253",
+      "250"
+    ],
+    "a": [
+      0
+    ],
+    "why": "Calculate the maximum number of hosts available for the slash value and subtract the required static IP addresses required for the devices.\n/24 = 254 hosts\n/25 = 126 hosts\n/26 = 62 hosts\n/27 = 30 hosts\n/28 = 14 hosts"
+  },
+  {
+    "n": 60,
+    "q": "The address pool of a DHCP server is configured with 172.21.121.0/25. The network administrator reserves 12 IP addresses for web servers. How many IP addresses are left in the pool to be assigned to other hosts?",
+    "o": [
+      "114",
+      "112",
+      "104",
+      "118",
+      "115"
+    ],
+    "a": [
+      0
+    ],
+    "why": "Calculate the maximum number of hosts available for the slash value and subtract the required static IP addresses required for the devices.\n/24 = 254 hosts\n/25 = 126 hosts\n/26 = 62 hosts\n/27 = 30 hosts\n/28 = 14 hosts"
+  }
+], {"21": "Options matched to the correct selection. Stateless DHCPv6Stateful DHCPv6\nenabled in RA messages with the ipv6 nd other-config-flag command — Enabled on the client with the ipv6 address dhcp command\nclients send only DHCPv6 INFORMATION-REQUEST messages to the server — the M flag is set to 1 in RA messages\nenabled on the client with the ipv6 address autoconfig command — uses the address command to create a pool of addresses for clients", "18": "When the IP address lease time of the DHCP client expires, it sends a DHCPREQUEST unicast message directly to the DHCPv4 server that originally offered the IPv4 address."});
+
+extendSrweExam("L2 Security and WLANs Exam", [
+  {
+    "n": 34,
+    "q": "Refer to the exhibit. The Fa0/2 interface on switch S1 has been configured with the switchport port-security mac-address 0023.189d.6456 command and a workstation has been connected. What could be the reason that the Fa0/2 interface is shutdown?",
+    "img": "images/srwe-cp4-q34.png",
+    "alt": "Exhibit for question 34",
+    "o": [
+      "The connection between S1 and PC1 is via a crossover cable.",
+      "The Fa0/24 interface of S1 is configured with the same MAC address as the Fa0/2 interface.",
+      "S1 has been configured with a switchport port-security aging command.",
+      "The MAC address of PC1 that connects to the Fa0/2 interface is not the configured MAC address."
+    ],
+    "a": [
+      3
+    ],
+    "why": "The security violation counter for Fa0/2 has been incremented (evidenced by the 1 in the SecurityViolation column). The most secure addresses allowed on port Fa0/2 is 1 and that address was manually entered. Therefore, PC1 must have a different MAC address than the one configured for port Fa0/2. Connections between end devices and the switch, as well as connections between a router and a switch, are made with a straight-through cable."
+  },
+  {
+    "n": 35,
+    "q": "A network administrator is required to upgrade wireless access to end users in a building. To provide data rates up to 1.3 Gb/s and still be backward compatible with older devices, which wireless standard should be implemented?",
+    "o": [
+      "802.11n",
+      "802.11ac",
+      "802.11g",
+      "802.11b"
+    ],
+    "a": [
+      1
+    ],
+    "why": "802.11ac provides data rates up to 1.3 Gb/s and is still backward compatible with 802.11a/b/g/n devices. 802.11g and 802.11n are older standards that cannot reach speeds over 1Gb/s. 802.11ad is a newer standard that can offer theoretical speeds of up to 7 Gb/s."
+  },
+  {
+    "n": 36,
+    "q": "Which wireless network topology would be used by network engineers to provide a wireless network for an entire college building?",
+    "o": [
+      "Ad hoc",
+      "Hotspot",
+      "Infrastructure",
+      "Mixed mode"
+    ],
+    "a": [
+      2
+    ],
+    "why": "Ad hoc mode (also known as independent basic service set or IBSS) is used in a peer-to-peer wireless network such as when Bluetooth is used. A variation of the ad hoc topology exists when a smart phone or tablet with cellular data access is enabled to create a personal wireless hotspot. Mixed mode allows older wireless NICs to attach to an access point that can use a newer wireless standard."
+  },
+  {
+    "n": 37,
+    "q": "What is a wireless security mode that requires a RADIUS server to authenticate wireless users?",
+    "o": [
+      "Enterprise",
+      "Personal",
+      "Shared key",
+      "WEP"
+    ],
+    "a": [
+      0
+    ],
+    "why": "WPA and WPA2 come in two types: personal and enterprise. Personal is used in home and small office networks. Shared key allows three different authentication techniques: (1) WEP, (2) WPA, and (3) 802.11i/WPA2. WEP is an encryption method."
+  },
+  {
+    "n": 38,
+    "q": "What are two protocols that are used by AAA to authenticate users against a central database of usernames and password? (Choose two.)",
+    "o": [
+      "NTP",
+      "TACACS+",
+      "SSH",
+      "HTTPS",
+      "RADIUS",
+      "CHAP"
+    ],
+    "a": [
+      1,
+      4
+    ],
+    "why": "By using TACACS+ or RADIUS, AAA can authenticate users from a database of usernames and passwords stored centrally on a server such as a Cisco ACS server."
+  },
+  {
+    "n": 39,
+    "q": "Which three parameters would need to be changed if best practices are being implemented for a home wireless AP? (Choose three.)",
+    "o": [
+      "SSID",
+      "AP password",
+      "Antenna frequency",
+      "Wireless beacon time",
+      "Wireless network password",
+      "Wireless client operating system password"
+    ],
+    "a": [
+      0,
+      1,
+      4
+    ],
+    "why": "As soon as an AP is taken out of a box, the default device password, SSID, and security parameters (wireless network password) should be set. The frequency of a wireless antenna can be adjusted, but doing so is not required. The beacon time is not normally configured. The wireless client operating system password is not affected by the configuration of a home wireless network."
+  },
+  {
+    "n": 40,
+    "q": "As part of the new security policy, all switches on the network are configured to automatically learn MAC addresses for each port. All running configurations are saved at the start and close of every business day. A severe thunderstorm causes an extended power outage several hours after the close of business. When the switches are brought back online, the dynamically learned MAC addresses are retained. Which port security configuration enabled this?",
+    "o": [
+      "Auto secure MAC addresses",
+      "Dynamic secure MAC addresses",
+      "Static secure MAC addresses",
+      "Sticky secure MAC addresses"
+    ],
+    "a": [
+      3
+    ],
+    "why": "With sticky secure MAC addressing, the MAC addresses can be either dynamically learned or manually configured and then stored in the address table and added to the running configuration file. In contrast, dynamic secure MAC addressing provides for dynamically learned MAC addressing that is stored only in the address table."
+  },
+  {
+    "n": 41,
+    "q": "What device is considered a supplicant during the 802.1X authentication process?",
+    "o": [
+      "The client that is requesting authentication",
+      "The switch that is controlling network access",
+      "The authentication server that is performing client authentication",
+      "The router that is serving as the default gateway"
+    ],
+    "a": [
+      0
+    ],
+    "why": "The devices involved in the 802.1X authentication process are as follows:\n- The supplicant, which is the client that is requesting network access\n- The authenticator, which is the switch that the client is connecting to and that is actually controlling physical network access\n- The authentication server, which performs the actual authentication"
+  },
+  {
+    "n": 42,
+    "q": "Which type of VLAN-hopping attack may be prevented by designating an unused VLAN as the native VLAN?",
+    "o": [
+      "DTP spoofing",
+      "DHCP spoofing",
+      "VLAN double-tagging",
+      "DHCP starvation"
+    ],
+    "a": [
+      2
+    ],
+    "why": "Spoofing DTP messages forces a switch into trunking mode as part of a VLAN-hopping attack, but VLAN double tagging works even if trunk ports are disabled. Changing the native VLAN from the default to an unused VLAN reduces the possibility of this type of attack. DHCP spoofing and DHCP starvation exploit vulnerabilities in the DHCP message exchange.​"
+  },
+  {
+    "n": 43,
+    "q": "A technician is configuring the channel on a wireless router to either 1, 6, or 11. What is the purpose of adjusting the channel?",
+    "o": [
+      "To disable broadcasting of the SSID",
+      "To enable different 802.11 standards",
+      "To provide stronger security modes",
+      "To avoid interference from nearby wireless devices"
+    ],
+    "a": [
+      3
+    ],
+    "why": "Channels 1, 6, and 11 are selected because they are 5 channels apart. thus minimizing the interference with adjacent channels. A channel frequency can interfere with channels on either side of the main frequency. All wireless devices need to be used on nonadjacent channels."
+  },
+  {
+    "n": 44,
+    "q": "While attending a conference, participants are using laptops for network connectivity. When a guest speaker attempts to connect to the network, the laptop fails to display any available wireless networks. The access point must be operating in which mode?",
+    "o": [
+      "Active",
+      "Mixed",
+      "Open",
+      "Passive"
+    ],
+    "a": [
+      0
+    ],
+    "why": "Active is a mode used to configure an access point so that clients must know the SSID to connect to the access point. APs and wireless routers can operate in a mixed mode meaning that that multiple wireless standards are supported. Open is an authentication mode for an access point that has no impact on the listing of available wireless networks for a client. When an access point is configured in passive mode, the SSID is broadcast so that the name of wireless network will appear in the listing of available networks for clients."
+  },
+  {
+    "n": 45,
+    "q": "A company has recently implemented an 802.11n wireless network. Some users are complaining that the wireless network is too slow. Which solution is the best method to enhance the performance of the wireless network?",
+    "o": [
+      "Replace the wireless NICs on the computers that are experiencing slow connections.",
+      "Split the traffic between the 2.4 GHz and 5 GHz frequency bands.",
+      "Disable DHCP on the access point and assign static addresses to the wireless clients.",
+      "Upgrade the firmware on the wireless access point."
+    ],
+    "a": [
+      1
+    ],
+    "why": "Because some users are complaining about the network being too slow, the correct option would be to split the traffic so that there are two networks using different frequencies at the same time. Replacing the wireless NICs will not necessarily correct the network being slow and it could be expensive for the company. DHCP versus static addressing should have no impact of the network being slow and it would be a huge task to have all users assigned static addressing for their wireless connection. Upgrading the firmware on the wireless access point is always a good idea. However, if some of the users are experiencing a slow network connection, it is likely that this would not substantially improve network performance."
+  },
+  {
+    "n": 46,
+    "q": "An IT security specialist enables port security on a switch port of a Cisco switch. What is the default violation mode in use until the switch port is configured to use a different violation mode?",
+    "o": [
+      "Restrict",
+      "Disabled",
+      "Protect",
+      "Shutdown"
+    ],
+    "a": [
+      3
+    ],
+    "why": "If no violation mode is specified when port security is enabled on a switch port, then the security violation mode defaults to shutdown."
+  },
+  {
+    "n": 47,
+    "q": "Which protocol should be used to mitigate the vulnerability of using Telnet to remotely manage network devices?",
+    "o": [
+      "SCP",
+      "SSH",
+      "TFTP",
+      "SNMP"
+    ],
+    "a": [
+      1
+    ],
+    "why": "Telnet uses plain text to communicate in a network. The username and password can be captured if the data transmission is intercepted. SSH encrypts data communications between two network devices. TFTP and SCP are used for file transfer over the network. SNMP is used in network management solutions."
+  },
+  {
+    "n": 48,
+    "q": "Which statement describes the behavior of a switch when the MAC address table is full?",
+    "o": [
+      "It treats frames as unknown unicast and floods all incoming frames to all ports on the switch.",
+      "It treats frames as unknown unicast and floods all incoming frames to all ports within the local VLAN.",
+      "It treats frames as unknown unicast and floods all incoming frames to all ports within the collision domain.",
+      "It treats frames as unknown unicast and floods all incoming frames to all ports across multiple switches."
+    ],
+    "a": [
+      1
+    ],
+    "why": "When the MAC address table is full, the switch treats the frame as an unknown unicast and begins to flood all incoming traffic to all ports only within the local VLAN."
+  },
+  {
+    "n": 49,
+    "q": "Which feature on a switch makes it vulnerable to VLAN hopping attacks?",
+    "o": [
+      "The mixed duplex mode enabled for all ports by default",
+      "The limited size of content-addressable memory space",
+      "Mixed port bandwidth support enabled for all ports by default",
+      "The automatic trunking port feature enabled for all ports by default"
+    ],
+    "a": [
+      3
+    ],
+    "why": "A VLAN hopping attack enables traffic from one VLAN to be seen by another VLAN without routing. In a basic VLAN hopping attack, the attacker takes advantage of the automatic trunking port feature enabled by default on most switch ports."
+  },
+  {
+    "n": 50,
+    "q": "Which feature or configuration on a switch makes it vulnerable to VLAN double-tagging attacks?",
+    "o": [
+      "Mixed duplex mode enabled for all ports by default",
+      "The limited size of content-addressable memory space",
+      "The automatic trunking port feature enabled for all ports by default",
+      "The native VLAN of the trunking port being the same as a user VLAN"
+    ],
+    "a": [
+      3
+    ],
+    "why": "A double-tagging (or double-encapsulated) VLAN hopping attack takes advantage of the way that hardware on most switches operates. Most switches perform only one level of 802.1Q de-encapsulation, which allows an attacker to embed a hidden 802.1Q tag inside the frame. This tag allows the frame to be forwarded to a VLAN that the original 802.1Q tag did not specify. An important characteristic of the double-encapsulated VLAN hopping attack is that it works even if trunk ports are disabled, because a host typically sends a frame on a segment that is not a trunk link. This type of attack is unidirectional and works only when the attacker is connected to a port residing in the same VLAN as the native VLAN of the trunk port."
+  },
+  {
+    "n": 51,
+    "q": "A network administrator is configuring DAI on a switch with the command ip arp inspection validate src-mac. What is the purpose of this configuration command?",
+    "o": [
+      "It checks the source MAC address in the Ethernet header against the MAC address table.",
+      "It checks the source MAC address in the Ethernet header against the user-configured ARP ACLs.",
+      "It checks the source MAC address in the Ethernet header against the target MAC address in the ARP body.",
+      "It checks the source MAC address in the Ethernet header against the sender MAC address in the ARP body."
+    ],
+    "a": [
+      3
+    ],
+    "why": "DAI can be configured to check for both destination or source MAC and IP addresses:\n- Destination MAC - Checks the destination MAC address in the Ethernet header against the target MAC address in the ARP body.\n- Source MAC - Checks the source MAC address in the Ethernet header against the sender MAC address in the ARP body.\n- IP address - Checks the ARP body for invalid and unexpected IP addresses including addresses 0.0.0.0, 255.255.255.255, and all IP multicast addresses."
+  },
+  {
+    "n": 52,
+    "q": "Which two commands can be used to enable BPDU guard on a switch? (Choose two.)",
+    "o": [
+      "S1(config)# spanning-tree bpduguard default",
+      "S1(config-if)# spanning-tree bpduguard enable",
+      "S1(config-if)# enable spanning-tree bpduguard",
+      "S1(config-if)# spanning-tree portfast bpduguard",
+      "S1(config)# spanning-tree portfast bpduguard default"
+    ],
+    "a": [
+      1,
+      4
+    ],
+    "why": "BPDU guard can be enabled on all PortFast-enabled ports by using the spanning-tree portfast bpduguard default global configuration command. Alternatively, BPDU guard can be enabled on a PortFast-enabled port through the use of the spanning-tree bpduguard enable interface configuration command."
+  },
+  {
+    "n": 53,
+    "q": "On a Cisco 3504 WLC dashboard, which option provides access to the full menu of features?",
+    "o": [
+      "Rogues",
+      "Advanced",
+      "Access Points",
+      "Network Summary"
+    ],
+    "a": [
+      1
+    ],
+    "why": "The Cisco 3504 WLC dashboard displays when a user logs into the WLC. It provides some basic settings and menus that users can quickly access to implement a variety of common configurations. By clicking the Advanced button, the user will access the advanced Summary page and access all the features of the WLC."
+  },
+  {
+    "n": 54,
+    "q": "Which protocol can be used to monitor the network?",
+    "o": [
+      "AAA",
+      "SNMP",
+      "DHCP",
+      "RADIUS"
+    ],
+    "a": [
+      1
+    ],
+    "why": "Simple Network Management Protocol (SNMP) is used to monitor the network."
+  },
+  {
+    "n": 55,
+    "q": "A network administrator deploys a wireless router in a small law firm. Employee laptops join the WLAN and receive IP addresses in the 10.0.10.0/24 network. Which service is used on the wireless router to allow the employee laptops to access the internet?",
+    "o": [
+      "DNS",
+      "NAT",
+      "DHCP",
+      "RADIUS"
+    ],
+    "a": [
+      1
+    ],
+    "why": "Any address with the 10 in the first octet is a private IPv4 address and cannot be routed on the internet. The wireless router will use a service called Network Address Translation (NAT) to convert private IPv4 addresses to internet-routable IPv4 addresses for wireless devices to gain access to the internet."
+  },
+  {
+    "n": 56,
+    "q": "Which step is required before creating a new WLAN on a Cisco 3500 series WLC?",
+    "o": [
+      "Create a new SSID.",
+      "Create a new VLAN interface.",
+      "Build or have an SNMP server available.",
+      "Build or have a RADIUS server available."
+    ],
+    "a": [
+      1
+    ],
+    "why": "Each new WLAN configured on a Cisco 3500 series WLC needs its own VLAN interface. Thus it is required that a new VLAN interface to be created first before a new WLAN can be created."
+  },
+  {
+    "n": 57,
+    "q": "A network administrator is working to improve WLAN performance on a dual-band wireless router. What is a simple way to achieve a split-the-traffic result?",
+    "o": [
+      "Require all wireless devices to use the 802.11n standard.",
+      "Check and keep the firmware of the wireless router updated.",
+      "Make sure that different SSIDs are used for the 2.4 GHz and 5 GHz bands.",
+      "Add a Wi-Fi range extender to the WLAN and set the AP and the range extender to serve different bands."
+    ],
+    "a": [
+      2
+    ],
+    "why": "By default, dual-band routers and APs use the same network name on both the 2.4 GHz band and the 5 GHz band. The simplest way to segment traffic is to rename one of the wireless networks."
+  },
+  {
+    "n": 58,
+    "q": "Which access control component, implementation, or protocol controls what users can do on the network?",
+    "o": [
+      "Authorization",
+      "Authentication",
+      "Accounting",
+      "802.1X"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 59,
+    "q": "Which access control component, implementation, or protocol is implemented either locally or as a server-based solution?",
+    "o": [
+      "Authentication",
+      "Authorization",
+      "Accounting",
+      "802.1X"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 60,
+    "q": "Which access control component, implementation, or protocol audits what users actions are performed on the network?",
+    "o": [
+      "Accounting",
+      "Authorization",
+      "802.1X",
+      "Authentication"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 61,
+    "q": "Which access control component, implementation, or protocol restricts LAN access through publicly accessible switch ports?",
+    "o": [
+      "802.1X",
+      "Accounting",
+      "Authorization",
+      "Authentication"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 62,
+    "q": "Which access control component, implementation, or protocol logs EXEC and configuration commands configured by a user?",
+    "o": [
+      "Accounting",
+      "802.1X",
+      "Authorization",
+      "Authentication"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 63,
+    "q": "Which access control component, implementation, or protocol controls who is permitted to access a network?",
+    "o": [
+      "Authentication",
+      "Authorization",
+      "Accounting",
+      "802.1X"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 64,
+    "q": "Which access control component, implementation, or protocol collects and reports usage data?",
+    "o": [
+      "Accounting",
+      "Authorization",
+      "802.1X",
+      "Authentication"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 65,
+    "q": "Which access control component, implementation, or protocol indicates success or failure of a client-requested service with a PASS or FAIL message?",
+    "o": [
+      "Authorization",
+      "Accounting",
+      "Authentication",
+      "802.1X"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 66,
+    "q": "Which access control component, implementation, or protocol is based upon usernames and passwords?",
+    "o": [
+      "Authentication",
+      "Authorization",
+      "Accounting",
+      "802.1X"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 67,
+    "q": "Which type of wireless network uses transmitters to provide coverage over an extensive geographic area?",
+    "o": [
+      "Wireless wide-area network",
+      "Wireless metropolitan-area network",
+      "Wireless local-area network",
+      "Wireless personal-area network"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 68,
+    "q": "Which type of wireless network commonly uses Bluetooth or ZigBee devices?",
+    "o": [
+      "Wireless personal-area network",
+      "Wireless local-area network",
+      "Wireless metropolitan-area network",
+      "Wireless wide-area network"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 69,
+    "q": "Which type of wireless network uses transmitters to provide wireless service over a large urban region?",
+    "o": [
+      "Wireless metropolitan-area network",
+      "Wireless local-area network",
+      "Wireless wide-area network",
+      "Wireless personal-area network"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 70,
+    "q": "Which type of wireless network often makes use of devices mounted on buildings?",
+    "o": [
+      "Wireless metropolitan-area network",
+      "Wireless wide-area network",
+      "Wireless local-area network",
+      "Wireless personal-area network"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 71,
+    "q": "Which type of wireless network is suitable for national and global communications?",
+    "o": [
+      "Wireless wide-area network",
+      "Wireless metropolitan-area network",
+      "Wireless local-area network",
+      "Wireless personal-area network"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 72,
+    "q": "Which type of wireless network uses transmitters to cover a medium-sized network, usually up to 300 feet (91.4 meters)?",
+    "o": [
+      "Wireless local-area network",
+      "Wireless personal-area network",
+      "Wireless metropolitan-area network",
+      "Wireless wide-area network"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 73,
+    "q": "Which type of wireless network is based on the 802.11 standard and a 2.4-GHz or 5-GHz radio frequency?",
+    "o": [
+      "Wireless local-area network",
+      "Wireless metropolitan-area network",
+      "Wireless personal-area network",
+      "Wireless wide-area network"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 74,
+    "q": "Which type of wireless network is suitable for providing wireless access to a city or district?",
+    "o": [
+      "Wireless metropolitan-area network",
+      "Wireless local-area network",
+      "Wireless wide-area network",
+      "Wireless personal-area network"
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 75,
+    "q": "Which type of wireless network uses low powered transmitters for a short-range network, usually 20 to 30 ft. (6 to 9 meters)?",
+    "o": [
+      "Wireless personal-area network",
+      "Wireless local-area network",
+      "Wireless metropolitan-area network",
+      "Wireless wide-area network"
+    ],
+    "a": [
+      0
+    ]
+  }
+], {"31": "A wireless laptop normally does not have an antenna attached unless a repair has recently been implemented. If the wireless NIC is enabled, the correct media, radio, will be used. When the NIC detects an access point, the correct frequency is automatically used."});
+
+extendSrweExam("Routing Concepts and Configuration Exam", [
+  {
+    "n": 34,
+    "q": "Refer to the exhibit. What will the router do with a packet that has a destination IP address of 192.168.12.227?",
+    "img": "images/srwe-cp5-q34.jpg",
+    "alt": "Exhibit for question 34",
+    "o": [
+      "Drop the packet.",
+      "Send the packet out the Serial0/0/0 interface.",
+      "Send the packet out the GigabitEthernet0/0 interface.",
+      "Send the packet out the GigabitEthernet0/1 interface."
+    ],
+    "a": [
+      1
+    ],
+    "why": "After a router determines the destination network by ANDing the destination IP address with the subnet mask, the router examines the routing table for the resulting destination network number. When a match is found, the packet is sent to the interface associated with the network number. When no routing table entry is found for the particular network, the default gateway or gateway of last resort (if configured or known) is used. If there is no gateway of last resort, the packet is dropped. In this instance, the 192.168.12.224 network is not found in the routing table and the router uses the gateway of last resort. The gateway of last resort is the IP address of 209.165.200.226. The router knows this is an IP address that is associated with the 209.165.200.224 network. The router then proceeds to transmit the packet out the Serial0/0/0 interface, or the interface that is associated with 209.165.200.224."
+  },
+  {
+    "n": 35,
+    "q": "Refer to the exhibit. What command would be used to configure a static route on R1 so that traffic from both LANs can reach the 2001:db8:1:4::/64 remote network?",
+    "img": "images/srwe-cp5-q35.jpg",
+    "alt": "Exhibit for question 35",
+    "o": [
+      "ipv6 route ::/0 serial0/0/0",
+      "ipv6 route 2001:db8:1:4::/64 2001:db8:1:3::1",
+      "ipv6 route 2001:db8:1:4::/64 2001:db8:1:3::2",
+      "ipv6 route 2001:db8:1::/65 2001:db8:1:3::1"
+    ],
+    "a": [
+      2
+    ],
+    "why": "To configure an IPv6 static route, use the ipv6 route command followed by the destination network. Then add either the IP address of the adjacent router or the interface R1 will use to transmit a packet to the 2001:db8:1:4::/64 network."
+  },
+  {
+    "n": 36,
+    "q": "Refer to the exhibit. Which default static route command would allow R1 to potentially reach all unknown networks on the Internet?",
+    "img": "images/srwe-cp5-q36.gif",
+    "alt": "Exhibit for question 36",
+    "o": [
+      "R1(config)# ipv6 route 2001:db8:32::/64 G0/0",
+      "R1(config)# ipv6 route ::/0 G0/0 fe80::2",
+      "R1(config)# ipv6 route ::/0 G0/1 fe80::2",
+      "R1(config)# ipv6 route 2001:db8:32::/64 G0/1 fe80::2"
+    ],
+    "a": [
+      2
+    ],
+    "why": "To route packets to unknown IPv6 networks a router will need an IPv6 default route. The static route ipv6 route ::/0 G0/1 fe80::2 will match all networks and send packets out the specified exit interface G0/1 toward R2."
+  },
+  {
+    "n": 37,
+    "q": "Match the characteristic to the corresponding type of routing.",
+    "match": [
+      [
+        "typically used on stub networks",
+        "static routing"
+      ],
+      [
+        "less routing overhead",
+        "static routing"
+      ],
+      [
+        "new networks are added automatically to the routing table",
+        "dynamic routing"
+      ],
+      [
+        "best choice for large networks",
+        "dynamic routing"
+      ],
+      [
+        "not suitable for topologies where more than one router is required",
+        "static routing"
+      ]
+    ]
+  },
+  {
+    "n": 38,
+    "q": "On which two routers would a default static route be configured? (Choose two.)",
+    "o": [
+      "stub router connection to the rest of the corporate or campus network",
+      "any router where a backup route to dynamic routing is needed for reliability",
+      "edge router connection to the ISP",
+      "any router running an IOS prior to 12.0",
+      "the router that serves as the gateway of last resort"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "why": "A stub router or an edge router connected to an ISP has only one other router as a connection. A default static route works in those situations because all traffic will be sent to one destination. The destination router is the gateway of last resort. The default route is not configured on the gateway, but on the router sending traffic to the gateway. The router IOS does not matter."
+  },
+  {
+    "n": 39,
+    "q": "Refer to the exhibit.\nWhat does R1 use as the MAC address of the destination when constructing the frame that will go from R1 to Server B?",
+    "img": "images/srwe-cp5-q39.jpg",
+    "alt": "Exhibit for question 39",
+    "o": [
+      "If the destination MAC address that corresponds to the IPv4 address is not in the ARP cache, R1 sends an ARP request.",
+      "The packet is encapsulated into a PPP frame, and R1 adds the PPP destination address to the frame.",
+      "R1 uses the destination MAC address of S1.",
+      "R1 leaves the field blank and forwards the data to the PC."
+    ],
+    "a": [
+      0
+    ],
+    "why": "Communication inside a local network uses Address Resolution Protocol to obtain a MAC address from a known IPv4 address. A MAC address is needed to construct the frame in which the packet is encapsulated."
+  },
+  {
+    "n": 40,
+    "q": "Refer to the exhibit. This network has two connections to the ISP, one via router C and one via router B. The serial link between router A and router C supports EIGRP and is the primary link to the Internet. If the primary link fails, the administrator needs a floating static route that avoids recursive route lookups and any potential next-hop issues caused by the multiaccess nature of the Ethernet segment with router B. What should the administrator configure?",
+    "img": "images/srwe-cp5-q40.png",
+    "alt": "Exhibit for question 40",
+    "o": [
+      "Create a static route pointing to Fa0/0 with an AD of 1.",
+      "Create a static route pointing to 10.1.1.1 with an AD of 1.",
+      "Create a static route pointing to 10.1.1.1 with an AD of 95.",
+      "Create a fully specified static route pointing to Fa0/0 with an AD of 1.",
+      "Create a fully specified static route pointing to Fa0/0 with an AD of 95."
+    ],
+    "a": [
+      4
+    ],
+    "why": "A floating static route is a static route with an administrative distance higher than that of another route already in the routing table. If the route in the table disappears, the floating static route will be put into the routing table in its place. Internal EIGRP has an AD of 90, so a floating static route in this scenario would need to have an AD higher than 90. Also, when creating a static route to a multiaccess interface like a FastEthernet segment a fully specified route should be used, with both a next-hop IP address and an exit interface. This prevents the router from doing a recursive lookup, but still ensures the correct next-hop device on the multiaccess segment forwards the packet."
+  },
+  {
+    "n": 41,
+    "q": "What happens to a static route entry in a routing table when the outgoing interface associated with that route goes into the down state?",
+    "o": [
+      "The static route is removed from the routing table.",
+      "The router polls neighbors for a replacement route.",
+      "The static route remains in the table because it was defined as static.",
+      "The router automatically redirects the static route to use another interface."
+    ],
+    "a": [
+      0
+    ],
+    "why": "When the interface associated with a static route goes down, the router will remove the route because it is no longer valid."
+  },
+  {
+    "n": 42,
+    "q": "Which value in a routing table represents trustworthiness and is used by the router to determine which route to install into the routing table when there are multiple routes toward the same destination?",
+    "o": [
+      "administrative distance",
+      "metric",
+      "outgoing interface",
+      "routing protocol"
+    ],
+    "a": [
+      0
+    ],
+    "why": "The administrative distance represents the trustworthiness of a particular route. The lower an administrative distance, the more trustworthy the learned route is. When a router learns multiple routes toward the same destination, the router uses the administrative distance value to determine which route to place into the routing table. A metric is used by a routing protocol to compare routes received from the routing protocol. An exit interface is the interface used to send a packet in the direction of the destination network. A routing protocol is used to exchange routing updates between two or more adjacent routers."
+  },
+  {
+    "n": 43,
+    "q": "Consider the following command:\nip route 192.168.10.0 255.255.255.0 10.10.10.2 5\nWhat does the 5 at the end of the command signify?",
+    "o": [
+      "metric",
+      "exit interface",
+      "administrative distance",
+      "maximum number of hops to the 192.168.10.0/24 network"
+    ],
+    "a": [
+      2
+    ],
+    "why": "The 5 at the end of the command signifies administrative distance. This value is added to floating static routes or routes that only appear in the routing table when the preferred route has gone down. The 5 at the end of the command signifies administrative distance configured for the static route. This value indicates that the floating static route will appear in the routing table when the preferred route (with an administrative distance less than 5) is down."
+  },
+  {
+    "n": 44,
+    "q": "When would it be more beneficial to use a dynamic routing protocol instead of static routing?",
+    "o": [
+      "in an organization with a smaller network that is not expected to grow in size",
+      "on a stub network that has a single exit point",
+      "in an organization where routers suffer from performance issues",
+      "on a network where there is a lot of topology changes"
+    ],
+    "a": [
+      3
+    ],
+    "why": "Dynamic routing protocols consume more router resources, are suitable for larger networks, and are more useful on networks that are growing and changing."
+  },
+  {
+    "n": 45,
+    "q": "Which route would be used to forward a packet with a source IP address of 192.168.10.1 and a destination IP address of 10.1.1.1?",
+    "o": [
+      "C 192.168.10.0/30 is directly connected, GigabitEthernet0/1",
+      "S 10.1.0.0/16 is directly connected, GigabitEthernet0/0",
+      "O 10.1.1.0/24 [110/65] via 192.168.200.2, 00:01:20, Serial0/1/0",
+      "S* 0.0.0.0/0 [1/0] via 172.16.1.1"
+    ],
+    "a": [
+      2
+    ],
+    "why": "Even though OSPF has a higher administrative distance value (less trustworthy), the best match is the route in the routing table that has the most number of far left matching bits."
+  },
+  {
+    "n": 46,
+    "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, as a backup route to a static route in the routing table, the \"distance\" command is used with ......",
+    "o": [
+      "an administrative distance of 2.",
+      "a destination host route with a /128 prefix.",
+      "the next-hop address of two different adjacent routers.",
+      "the \"show ipv6 route static\" command."
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 47,
+    "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, as a backup route to a static route in the routing table, the \"distance\" command is used with ......",
+    "o": [
+      "an administrative distance of 2.",
+      "a destination host route with a /128 prefix.",
+      "the \"show ipv6 route static\" command.",
+      "the interface type and interface number."
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 48,
+    "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, the installation of the route can be verified with ......",
+    "o": [
+      "the \"show ipv6 route static\" command.",
+      "a destination host route with a /128 prefix.",
+      "an administrative distance of 2.",
+      "the interface type and interface number."
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 49,
+    "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, it is first necessary to configure ......",
+    "o": [
+      "the \"ipv6 unicast-routing\" command.",
+      "the next-hop address of two different adjacent routers.",
+      "an administrative distance of 2.",
+      "a directly connected multiaccess network."
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 50,
+    "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, it is first necessary to configure ......",
+    "o": [
+      "the \"ipv6 unicast-routing\" command.",
+      "the next-hop address of two different adjacent routers.",
+      "an administrative distance of 2.",
+      "an IPv6 link-local address on the adjacent router."
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 51,
+    "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, the next-hop address can be ......",
+    "o": [
+      "an IPv6 link-local address on the adjacent router.",
+      "the interface type and interface number.",
+      "the \"show ipv6 route static\" command.",
+      "a destination host route with a /128 prefix."
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 52,
+    "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, the next-hop address can be ......",
+    "o": [
+      "an IPv6 link-local address on the adjacent router.",
+      "the interface type and interface number.",
+      "the \"show ipv6 route static\" command.",
+      "::/0."
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 53,
+    "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, a fully-specified configuration should be used with ......",
+    "o": [
+      "a directly connected multiaccess network.",
+      "::/0.",
+      "the \"ipv6 unicast-routing\" command.",
+      "the next-hop address of two different adjacent routers."
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 54,
+    "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, the installation of the route can be verified with ......",
+    "o": [
+      "the \"show ipv6 route static\" command.",
+      "the interface type and interface number.",
+      "the \"ipv6 unicast-routing\" command.",
+      "the next-hop address of two different adjacent routers."
+    ],
+    "a": [
+      0
+    ]
+  },
+  {
+    "n": 55,
+    "q": "Refer to the exhibit. Which set of commands will configure static routes that will allow the Park and the Alta routers to a) forward packets to each LAN and b) direct all other traffic to the Internet?",
+    "img": "images/srwe-cp5-q55.png",
+    "alt": "Exhibit for question 55",
+    "o": [
+      "Park(config)# ip route 0.0.0.0 0.0.0.0 192.168.14.1\nAlta(config)# ip route 10.0.234.0 255.255.255.0 192.168.14.2\nAlta(config)# ip route 0.0.0.0 0.0.0.0 s0/0/0",
+      "Park(config)# ip route 0.0.0.0 0.0.0.0 192.168.14.1\nAlta(config)# ip route 10.0.234.0 255.255.255.0 192.168.14.2\nAlta(config)# ip route 198.18.222.0 255.255.255.255 s0/0/0",
+      "Park(config)# ip route 172.16.67.0 255.255.255.0 192.168.14.1\nPark(config)# ip route 0.0.0.0 0.0.0.0 192.168.14.1\nAlta(config)# ip route 10.0.234.0 255.255.255.0 192.168.14.2",
+      "Park(config)# ip route 172.16.67.0 255.255.255.0 192.168.14.1\nAlta(config)# ip route 10.0.234.0 255.255.255.0 192.168.14.2\nAlta(config)# ip route 0.0.0.0 0.0.0.0 s0/0/1"
+    ],
+    "a": [
+      0
+    ],
+    "why": "The LAN connected to the router Park is a stub network, therefore, a default route should be used to forward network traffic destined to non-local networks. The router Alta connects to both the internet and the Park router, it would require two static routes configured, one toward the internet and the other toward the LAN connected to the router Park."
+  }
+], {});
