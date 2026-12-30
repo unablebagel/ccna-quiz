@@ -1775,7 +1775,7 @@ const addEnsaExam = (after, exam) => {
 // Insert 2.2.3 Check Your Understanding - The Wildcard Masks inside Module 2 (before 2.7 Module Quiz).
 (() => {
   const { quizzes } = COURSES.find(c => c.course === "ENSA");
-  const idx = quizzes.findIndex(z => z.title === "2.7 Module Quiz");
+  const idx = quizzes.findIndex(z => z.title.startsWith("2.7"));
   quizzes.splice(idx < 0 ? quizzes.length : idx, 0, {
   "module": "Module 2: Single-Area OSPFv2 Configuration",
   "title": "2.2.3 Check Your Understanding - The Wildcard Masks",
@@ -9535,7 +9535,7 @@ addEnsaExam(14, {
 
 COURSES.find(c => c.course === "ENSA").quizzes.push({
   "module": "Module 15: CCNA 200-301 Exam v1.1 Supplemental Module",
-  "title": "15.1.6 Check Your Understanding",
+  "title": "15.1.6 Check Your Understanding - AI and Machine Learning",
   "questions": [
     {
       "n": 1,
@@ -9822,7 +9822,7 @@ COURSES.find(c => c.course === "ENSA").quizzes.push({
 
 COURSES.find(c => c.course === "ENSA").quizzes.push({
   "module": "Module 15: CCNA 200-301 Exam v1.1 Supplemental Module",
-  "title": "15.8.2 Module Quiz",
+  "title": "15.8.2 Module Quiz - CCNA 200-301 Exam v1.1 Supplemental",
   "questions": [
     {
       "n": 1,

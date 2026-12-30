@@ -4,7 +4,7 @@ window.COURSES = [
   "quizzes": [
    {
     "module": "Module 1: Basic Device Configuration",
-    "title": "1.5.11 Questions",
+    "title": "1.5.11 Check Your Understanding - Verify Directly Connected Networks",
     "questions": [
      {
       "q": "Which command will display a summary of all IPv6-enabled interfaces on a router that includes the IPv6 address and operational status?",
@@ -86,7 +86,7 @@ window.COURSES = [
    },
    {
     "module": "Module 1: Basic Device Configuration",
-    "title": "1.6.4 Module Quiz",
+    "title": "1.6.4 Module Quiz - Basic Device Configuration",
     "questions": [
      {
       "q": "Which tasks can be accomplished by using the command history feature? (Choose two.)",
@@ -251,7 +251,7 @@ window.COURSES = [
    },
    {
     "module": "Module 2: Switching Concepts",
-    "title": "2.2.4 Switching Domains",
+    "title": "2.2.4 Check Your Understanding - Switching Domains",
     "questions": [
      {
       "q": "Which port speed will be autonegotiated between a host with a 1 Gbps NIC connecting to a Cisco Catalyst 2960 switch with a 100 Mbps port?",
@@ -297,7 +297,7 @@ window.COURSES = [
    },
    {
     "module": "Module 2: Switching Concepts",
-    "title": "2.3.2 Module Quiz",
+    "title": "2.3.2 Module Quiz - Switching Concepts",
     "questions": [
      {
       "q": "Which statement is true about broadcast and collision domains?",
@@ -489,7 +489,7 @@ window.COURSES = [
    },
    {
     "module": "Module 3: VLANs",
-    "title": "3.1.5 Overview of VLANs",
+    "title": "3.1.5 Check Your Understanding - Overview of VLANs",
     "questions": [
      {
       "q": "True or False? VLANs improve network performance by segmenting broadcast domains.",
@@ -557,7 +557,7 @@ window.COURSES = [
    },
    {
     "module": "Module 3: VLANs",
-    "title": "3.2.9 Multi-Switch VLANs",
+    "title": "3.2.9 Check Your Understanding - VLANs in a Multi-Switch Environment",
     "questions": [
      {
       "q": "Exhibit: PC1-PC3 are on a left switch and PC4-PC6 on a right switch, joined through a middle switch. PC1 and PC4 are in VLAN 10, PC2 and PC5 in VLAN 20, PC3 and PC6 in VLAN 30. PC1 sends an ARP broadcast frame. Which PC will receive it?",
@@ -607,7 +607,7 @@ window.COURSES = [
    },
    {
     "module": "Module 3: VLANs",
-    "title": "3.5.6 Dynamic Trunking Protocol",
+    "title": "3.5.6 Check Your Understanding - Dynamic Trunking Protocol",
     "questions": [
      {
       "q": "True or false? DTP is an open standard IEEE protocol that specifies auto negotiation of switch trunk links.",
@@ -662,7 +662,7 @@ window.COURSES = [
    },
    {
     "module": "Module 3: VLANs",
-    "title": "3.6.4 Module Quiz",
+    "title": "3.6.4 Module Quiz - VLANs",
     "questions": [
      {
       "q": "What happens to a port that is associated with VLAN 10 when the administrator deletes VLAN 10 from the switch?",
@@ -868,7 +868,7 @@ window.COURSES = [
    },
    {
     "module": "Module 4: Inter-VLAN Routing",
-    "title": "4.1.5 Inter-VLAN Routing",
+    "title": "4.1.5 Check Your Understanding - Inter-VLAN Routing Operation",
     "questions": [
      {
       "q": "Refer to the three scenario diagrams (A: a Layer 3 switch with virtual VLAN interfaces; B: legacy routing; C: router-on-a-stick). Which statements best describe the types of inter-VLAN routing? (Choose all that apply.)",
@@ -891,7 +891,7 @@ window.COURSES = [
    },
    {
     "module": "Module 4: Inter-VLAN Routing",
-    "title": "4.4.7 Troubleshoot Inter-VLAN",
+    "title": "4.4.7 Check Your Understanding - Troubleshoot Inter-VLAN Routing",
     "questions": [
      {
       "q": "Which command verifies that the subinterfaces are in the routing table?",
@@ -953,7 +953,7 @@ window.COURSES = [
    },
    {
     "module": "Module 4: Inter-VLAN Routing",
-    "title": "4.5.4 Module Quiz",
+    "title": "4.5.4 Module Quiz - Inter-VLAN Routing",
     "questions": [
      {
       "q": "A PC is to access a web server on another network. Which inter-VLAN method will provide the highest bandwidth at Layer 3 and also provide a default gateway for the PC?",
@@ -1156,7 +1156,7 @@ window.COURSES = [
    },
    {
     "module": "Module 5: STP Concepts",
-    "title": "5.1.10 Purpose of STP",
+    "title": "5.1.10 Check Your Understanding - Purpose of STP",
     "questions": [
      {
       "q": "Which statement describes STP?",
@@ -1203,7 +1203,7 @@ window.COURSES = [
    },
    {
     "module": "Module 5: STP Concepts",
-    "title": "5.2.12 STP Operations",
+    "title": "5.2.12 Check Your Understanding - STP Operations",
     "questions": [
      {
       "q": "By default (without any configuration), what determines which switch is the root bridge?",
@@ -1300,7 +1300,7 @@ window.COURSES = [
    },
    {
     "module": "Module 5: STP Concepts",
-    "title": "5.3.6 Evolution of STP",
+    "title": "5.3.6 Check Your Understanding - Evolution of STP",
     "questions": [
      {
       "q": "Which three STP port states are merged into the RSTP discarding state? (Choose three.)",
@@ -1348,7 +1348,7 @@ window.COURSES = [
    },
    {
     "module": "Module 5: STP Concepts",
-    "title": "5.4.2 Module Quiz STP",
+    "title": "5.4.2 Module Quiz - STP",
     "questions": [
      {
       "q": "Which port state will switch ports immediately move to when configured for PortFast?",
@@ -1545,7 +1545,7 @@ window.COURSES = [
    },
    {
     "module": "Module 6: EtherChannel",
-    "title": "6.1.10 EtherChannel Operation",
+    "title": "6.1.10 Check Your Understanding - EtherChannel Operation",
     "questions": [
      {
       "q": "Which are benefits of EtherChannel technology? (Choose all that apply.)",
@@ -1633,7 +1633,7 @@ window.COURSES = [
    },
    {
     "module": "Module 6: EtherChannel",
-    "title": "6.4.4 Module Quiz EtherChannel",
+    "title": "6.4.4 Module Quiz - EtherChannel",
     "questions": [
      {
       "q": "An EtherChannel using LACP was formed between S1 and S2. Which mode combination could be used?",
@@ -1851,7 +1851,7 @@ window.COURSES = [
    },
    {
     "module": "Module 7: DHCPv4",
-    "title": "7.1.5 DHCPv4 Concepts",
+    "title": "7.1.5 Check Your Understanding - DHCPv4 Concepts",
     "questions": [
      {
       "q": "Which message does a DHCPv4 client send to start getting a lease?",
@@ -1898,7 +1898,7 @@ window.COURSES = [
    },
    {
     "module": "Module 7: DHCPv4",
-    "title": "7.4.4 Module Quiz DHCPv4",
+    "title": "7.4.4 Module Quiz - DHCPv4",
     "questions": [
      {
       "q": "During which two steps does a booting DHCP client use broadcast messages? (Choose two.)",
@@ -2103,7 +2103,7 @@ window.COURSES = [
    },
    {
     "module": "Module 8: SLAAC and DHCPv6",
-    "title": "8.1.5 IPv6 GUA Assignment",
+    "title": "8.1.5 Check Your Understanding - IPv6 GUA Assignment",
     "questions": [
      {
       "q": "Which address type is created automatically on a host interface when no RAs are received?",
@@ -2133,7 +2133,7 @@ window.COURSES = [
    },
    {
     "module": "Module 8: SLAAC and DHCPv6",
-    "title": "8.2.7 SLAAC",
+    "title": "8.2.7 Check Your Understanding - SLAAC",
     "questions": [
      {
       "q": "Which two ICMPv6 messages are used in the SLAAC process? (Choose two.)",
@@ -2205,7 +2205,7 @@ window.COURSES = [
    },
    {
     "module": "Module 8: SLAAC and DHCPv6",
-    "title": "8.3.6 DHCPv6",
+    "title": "8.3.6 Check Your Understanding - DHCPv6",
     "questions": [
      {
       "q": "What destination UDP port do DHCPv6 clients use to send DHCPv6 messages?",
@@ -2274,7 +2274,7 @@ window.COURSES = [
    },
    {
     "module": "Module 8: SLAAC and DHCPv6",
-    "title": "8.4.9 DHCPv6 Server",
+    "title": "8.4.9 Check Your Understanding - Configure DHCPv6 Server",
     "questions": [
      {
       "q": "Which three DHCPv6 roles can a router perform? (Choose all that apply.)",
@@ -2373,7 +2373,7 @@ window.COURSES = [
    },
    {
     "module": "Module 8: SLAAC and DHCPv6",
-    "title": "8.5.3 Module Quiz",
+    "title": "8.5.3 Module Quiz - SLAAC and DHCPv6",
     "questions": [
      {
       "q": "How does an IPv6 client ensure that it has a unique address after it configures its IPv6 address using the SLAAC allocation method?",
@@ -2552,7 +2552,7 @@ window.COURSES = [
    },
    {
     "module": "Module 9: FHRP Concepts",
-    "title": "9.1.5 FHRP",
+    "title": "9.1.5 Check Your Understanding - First Hop Redundancy Protocols",
     "questions": [
      {
       "q": "What type of device routes traffic destined to network segments beyond the source network segment for which the sending node may not have explicit routing information?",
@@ -2624,7 +2624,7 @@ window.COURSES = [
    },
    {
     "module": "Module 9: FHRP Concepts",
-    "title": "9.2.4 HSRP",
+    "title": "9.2.4 Check Your Understanding - HSRP",
     "questions": [
      {
       "q": "What is the default HSRP priority?",
@@ -2680,7 +2680,7 @@ window.COURSES = [
    },
    {
     "module": "Module 9: FHRP Concepts",
-    "title": "9.3.2 Module Quiz",
+    "title": "9.3.2 Module Quiz - FHRP Concepts",
     "questions": [
      {
       "q": "What is the purpose of HSRP?",
@@ -2852,7 +2852,7 @@ window.COURSES = [
    },
    {
     "module": "Module 10: LAN Security Concepts",
-    "title": "10.1.6 Endpoint",
+    "title": "10.1.6 Check Your Understanding - Endpoint Security",
     "questions": [
      {
       "q": "Which attack encrypts the data on hosts in an attempt to extract a monetary payment from the victim?",
@@ -2913,7 +2913,7 @@ window.COURSES = [
    },
    {
     "module": "Module 10: LAN Security Concepts",
-    "title": "10.2.7 Access Control",
+    "title": "10.2.7 Check Your Understanding - Access Control",
     "questions": [
      {
       "q": "Which AAA component is responsible for collecting and reporting usage data for auditing and billing purposes?",
@@ -2969,7 +2969,7 @@ window.COURSES = [
    },
    {
     "module": "Module 10: LAN Security Concepts",
-    "title": "10.3.4 L2 Threats",
+    "title": "10.3.4 Check Your Understanding - Layer 2 Security Threats",
     "questions": [
      {
       "q": "Which of the following mitigation techniques are used to protect Layer 3 through Layer 7 of the OSI Model? (Choose three.)",
@@ -3043,7 +3043,7 @@ window.COURSES = [
    },
    {
     "module": "Module 10: LAN Security Concepts",
-    "title": "10.4.4 MAC Table",
+    "title": "10.4.4 Check Your Understanding - MAC Address Table Attacks",
     "questions": [
      {
       "q": "What is the behavior of a switch as a result of a successful MAC address table attack?",
@@ -3088,7 +3088,7 @@ window.COURSES = [
    },
    {
     "module": "Module 10: LAN Security Concepts",
-    "title": "10.5.11 LAN Attacks",
+    "title": "10.5.11 Check Your Understanding - LAN Attacks",
     "questions": [
      {
       "q": "A threat actor changes the MAC address of the threat actor's device to the MAC address of the default gateway. What type of attack is this?",
@@ -3184,7 +3184,7 @@ window.COURSES = [
    },
    {
     "module": "Module 10: LAN Security Concepts",
-    "title": "10.6.2 Module Quiz",
+    "title": "10.6.2 Module Quiz - LAN Security Concepts",
     "questions": [
      {
       "q": "What two protocols are supported on Cisco devices for AAA communications? (Choose two.)",
@@ -3394,7 +3394,7 @@ window.COURSES = [
    },
    {
     "module": "Module 11: Switch Security Configuration",
-    "title": "11.6.4 Module Quiz",
+    "title": "11.6.4 Module Quiz - Switch Security Configuration",
     "questions": [
      {
       "q": "What is a recommended best practice when dealing with the native VLAN?",
@@ -3603,7 +3603,7 @@ window.COURSES = [
    },
    {
     "module": "Module 12: WLAN Concepts",
-    "title": "12.1.7 Check Understanding",
+    "title": "12.1.7 Check Your Understanding - Introduction to Wireless",
     "questions": [
      {
       "q": "Which of the following wireless networks typically uses lower powered transmitters for short ranges?",
@@ -3675,7 +3675,7 @@ window.COURSES = [
    },
    {
     "module": "Module 12: WLAN Concepts",
-    "title": "12.2.7 Check Understanding",
+    "title": "12.2.7 Check Your Understanding - WLAN Components",
     "questions": [
      {
       "q": "True or False: Laptops that do not have an integrated wireless NIC can only be attached to the network through a wired connection.",
@@ -3744,7 +3744,7 @@ window.COURSES = [
    },
    {
     "module": "Module 12: WLAN Concepts",
-    "title": "12.3.8 Check Understanding",
+    "title": "12.3.8 Check Your Understanding - WLAN Operation",
     "questions": [
      {
       "q": "Which wireless topology mode is used by two devices to connect in a peer-to-peer network?",
@@ -3812,7 +3812,7 @@ window.COURSES = [
    },
    {
     "module": "Module 12: WLAN Concepts",
-    "title": "12.4.6 Check Understanding",
+    "title": "12.4.6 Check Your Understanding - CAPWAP Operation",
     "questions": [
      {
       "q": "What IP versions does CAPWAP support?",
@@ -3928,7 +3928,7 @@ window.COURSES = [
    },
    {
     "module": "Module 12: WLAN Concepts",
-    "title": "12.5.4 Check Understanding",
+    "title": "12.5.4 Check Your Understanding - Channel Management",
     "questions": [
      {
       "q": "Which of the following modulation techniques rapidly switches a signal among frequency channels?",
@@ -3999,7 +3999,7 @@ window.COURSES = [
    },
    {
     "module": "Module 12: WLAN Concepts",
-    "title": "12.6.6 Check Understanding",
+    "title": "12.6.6 Check Your Understanding - WLAN Threats",
     "questions": [
      {
       "q": "Which of the following is most likely NOT the source of a wireless DoS attack?",
@@ -4042,7 +4042,7 @@ window.COURSES = [
    },
    {
     "module": "Module 12: WLAN Concepts",
-    "title": "12.7.9 Check Understanding",
+    "title": "12.7.9 Check Your Understanding - Secure WLANs",
     "questions": [
      {
       "q": "What are the best ways to secure WLANs? (Choose two.)",
@@ -4116,7 +4116,7 @@ window.COURSES = [
    },
    {
     "module": "Module 12: WLAN Concepts",
-    "title": "12.8.2 Module Quiz",
+    "title": "12.8.2 Module Quiz - WLAN Concepts",
     "questions": [
      {
       "q": "In the context of mobile devices, what does the term tethering involve?",
@@ -4314,7 +4314,7 @@ window.COURSES = [
    },
    {
     "module": "Module 13: WLAN Configuration",
-    "title": "13.5.4 Module Quiz",
+    "title": "13.5.4 Module Quiz - WLAN Configuration",
     "questions": [
      {
       "q": "A user is configuring a wireless access point and wants to prevent any neighbors from discovering the network. What action does the user need to take?",
@@ -4518,7 +4518,7 @@ window.COURSES = [
    },
    {
     "module": "Module 14: Routing Concepts",
-    "title": "14.1.7 Check Your Understanding",
+    "title": "14.1.7 Check Your Understanding - Path Determination",
     "questions": [
      {
       "q": "What table does a router use to determine how to forward an IP packet?",
@@ -4578,7 +4578,7 @@ window.COURSES = [
    },
    {
     "module": "Module 14: Routing Concepts",
-    "title": "14.2.4 Check Your Understanding",
+    "title": "14.2.4 Check Your Understanding - Packet Forwarding",
     "questions": [
      {
       "q": "If a router needs to send an ARP Request for the destination IPv4 address of the packet, this means the packet will be forwarded:",
@@ -4619,7 +4619,7 @@ window.COURSES = [
    },
    {
     "module": "Module 14: Routing Concepts",
-    "title": "14.4.13 Check Your Understanding",
+    "title": "14.4.13 Check Your Understanding - IP Routing Table",
     "questions": [
      {
       "q": "Which routing table principle is not correct?",
@@ -4701,7 +4701,7 @@ window.COURSES = [
    },
    {
     "module": "Module 14: Routing Concepts",
-    "title": "14.5.6 Check Your Understanding",
+    "title": "14.5.6 Check Your Understanding - Dynamic and Static Routing",
     "questions": [
      {
       "q": "Which type of routing automatically adapts to topology changes?",
@@ -4756,7 +4756,7 @@ window.COURSES = [
    },
    {
     "module": "Module 14: Routing Concepts",
-    "title": "14.6.2 Module Quiz",
+    "title": "14.6.2 Module Quiz - Routing Concepts",
     "questions": [
      {
       "q": "Which feature on a Cisco router permits the forwarding of traffic for which there is no specific route?",
@@ -4971,7 +4971,7 @@ window.COURSES = [
    },
    {
     "module": "Module 15: IP Static Routing",
-    "title": "15.1.8 Check Your Understanding",
+    "title": "15.1.8 Check Your Understanding - Static Routes",
     "questions": [
      {
       "q": "Which two methods can be used to identify the next hop in a static route? (Choose two.)",
@@ -5018,7 +5018,7 @@ window.COURSES = [
    },
    {
     "module": "Module 15: IP Static Routing",
-    "title": "15.6.4 Module Quiz",
+    "title": "15.6.4 Module Quiz - IP Static Routing",
     "questions": [
      {
       "q": "A network administrator configures a router by the command ip route 0.0.0.0 0.0.0.0 209.165.200.226. What is the purpose of this command?",
@@ -5222,7 +5222,7 @@ window.COURSES = [
    },
    {
     "module": "Module 16: Troubleshoot Static and Default Routes",
-    "title": "16.1.2 Check Your Understanding",
+    "title": "16.1.2 Check Your Understanding - Packet Processing with Static Routes",
     "questions": [
      {
       "q": "Refer to the exhibit. True or False? R1 must encapsulate received packets into new frames before forwarding them to R2. (Exhibit: R1 connects to R2 over a serial link 172.16.2.0/24.)",
@@ -5263,7 +5263,7 @@ window.COURSES = [
    },
    {
     "module": "Module 16: Troubleshoot Static and Default Routes",
-    "title": "16.3.4 Module Quiz",
+    "title": "16.3.4 Module Quiz - Troubleshoot Static and Default Routes",
     "questions": [
      {
       "q": "Which sequence correctly identifies the order of the steps that a router will perform when it receives a packet on an Ethernet interface?",
@@ -5693,7 +5693,7 @@ window.COURSES = [
    },
    {
     "module": "Module 1: Single-Area OSPFv2 Concepts",
-    "title": "1.4 Module Quiz",
+    "title": "1.4.2 Module Quiz - Single-Area OSPFv2 Concepts",
     "questions": [
      {
       "q": "What is a function of OSPF hello packets?",
@@ -5947,7 +5947,7 @@ window.COURSES = [
    },
    {
     "module": "Module 2: Single-Area OSPFv2 Configuration",
-    "title": "2.7 Module Quiz",
+    "title": "2.7.5 Module Quiz - Single-Area OSPFv2 Configuration",
     "questions": [
      {
       "q": "Which criterion is preferred by the router to choose a router ID?",
@@ -6834,7 +6834,7 @@ window.COURSES = [
    },
    {
     "module": "Module 3: Network Security Concepts",
-    "title": "3.11 Module Quiz",
+    "title": "3.11.3 Module Quiz - Network Security Concepts",
     "questions": [
      {
       "q": "The IT department is reporting that a company web server is receiving an abnormally high number of web page requests from different locations simultaneously. Which type of security attack is occurring?",
@@ -7215,7 +7215,7 @@ window.COURSES = [
    },
    {
     "module": "Module 4: ACL Concepts",
-    "title": "4.5 Module Quiz",
+    "title": "4.5.2 Module Quiz - ACL Concepts",
     "questions": [
      {
       "q": "Which two conditions would cause a router to drop a packet? (Choose two.)",
@@ -7374,7 +7374,7 @@ window.COURSES = [
    },
    {
     "module": "Module 5: ACLs for IPv4 Configuration",
-    "title": "5.5 Module Quiz",
+    "title": "5.5.4 Module Quiz - ACLs for IPv4 Configuration",
     "questions": [
      {
       "q": "The computers used by the network administrators for a school are on the 10.7.0.0/27 network. Which two commands are needed at a minimum to apply an ACL that will ensure that only devices that are used by the network administrators will be allowed Telnet access to the routers? (Choose two.)",
@@ -7643,7 +7643,7 @@ window.COURSES = [
    },
    {
     "module": "Module 6: NAT for IPv4",
-    "title": "6.8 Module Quiz",
+    "title": "6.8.4 Module Quiz - NAT for IPv4",
     "questions": [
      {
       "q": "Which two statements accurately describe an advantage or a disadvantage when deploying NAT for IPv4 in a network? (Choose two.)",
@@ -8097,7 +8097,7 @@ window.COURSES = [
    },
    {
     "module": "Module 7: WAN Concepts",
-    "title": "7.6 Module Quiz",
+    "title": "7.6.3 Module Quiz - WAN Concepts",
     "questions": [
      {
       "q": "A company is expanding its business to other countries. All branch offices must remain connected to corporate headquarters at all times. Which network technology is required to support this scenario?",
@@ -8559,7 +8559,7 @@ window.COURSES = [
    },
    {
     "module": "Module 8: VPN and IPsec Concepts",
-    "title": "8.4 Module Quiz",
+    "title": "8.4.2 Module Quiz - VPN and IPsec Concepts",
     "questions": [
      {
       "q": "Which two statements describe a remote access VPN? (Choose two.)",
@@ -8793,7 +8793,7 @@ window.COURSES = [
    },
    {
     "module": "Module 9: QoS Concepts",
-    "title": "9.2 Check Your Understanding",
+    "title": "9.2.6 Check Your Understanding - Traffic Characteristics",
     "questions": [
      {
       "q": "Which type of traffic tends to consume a large portion of network capacity?",
@@ -9087,7 +9087,7 @@ window.COURSES = [
    },
    {
     "module": "Module 9: QoS Concepts",
-    "title": "9.6 Module Quiz",
+    "title": "9.6.2 Module Quiz - QoS Concepts",
     "questions": [
      {
       "q": "What is the term used to indicate a variation of delay?",
@@ -9438,7 +9438,7 @@ window.COURSES = [
    },
    {
     "module": "Module 10: Network Management",
-    "title": "10.8 Module Quiz",
+    "title": "10.8.4 Module Quiz - Network Management",
     "questions": [
      {
       "q": "What are two reasons for an administrator to issue the copy running-config tftp command on a switch or router? (Choose two.)",
@@ -9763,7 +9763,7 @@ window.COURSES = [
    },
    {
     "module": "Module 11: Network Design",
-    "title": "11.3 Check Your Understanding",
+    "title": "11.3.8 Check Your Understanding - Switch Hardware",
     "questions": [
      {
       "q": "Which category of switch is used to aggregate traffic at the edge of the network?",
@@ -9847,7 +9847,7 @@ window.COURSES = [
    },
    {
     "module": "Module 11: Network Design",
-    "title": "11.4 Check Your Understanding",
+    "title": "11.4.4 Check Your Understanding - Router Hardware",
     "questions": [
      {
       "q": "This type of router provides fast performance with high security for data centers, campus, and branch networks.",
@@ -9922,7 +9922,7 @@ window.COURSES = [
    },
    {
     "module": "Module 11: Network Design",
-    "title": "11.5 Module Quiz",
+    "title": "11.5.3 Module Quiz - Network Design",
     "questions": [
      {
       "q": "Which cost-effective physical network topology design is recommended when building a three-tier campus network that connects three buildings?",
@@ -10125,7 +10125,7 @@ window.COURSES = [
    },
    {
     "module": "Module 12: Network Troubleshooting",
-    "title": "12.1 Check Your Understanding",
+    "title": "12.1.9 Check Your Understanding - Network Documentation",
     "questions": [
      {
       "q": "Which topology diagram displays IP addresses?",
@@ -10456,7 +10456,7 @@ window.COURSES = [
    },
    {
     "module": "Module 12: Network Troubleshooting",
-    "title": "12.6 Module Quiz",
+    "title": "12.6.4 Module Quiz - Network Troubleshooting",
     "questions": [
      {
       "q": "Which statement describes the physical topology for a LAN?",
@@ -11007,7 +11007,7 @@ window.COURSES = [
    },
    {
     "module": "Module 13: Network Virtualization",
-    "title": "13.6 Module Quiz",
+    "title": "13.6.3 Module Quiz - Network Virtualization",
     "questions": [
      {
       "q": "A company uses a cloud-based payroll system. Which cloud computing technology is this company using?",
@@ -11203,7 +11203,7 @@ window.COURSES = [
    },
    {
     "module": "Module 14: Network Automation",
-    "title": "14.1 Check Your Understanding",
+    "title": "14.1.4 Check Your Understanding - Benefits of Automation",
     "questions": [
      {
       "q": "You use online banking to pay a bill.",
@@ -11633,7 +11633,7 @@ window.COURSES = [
    },
    {
     "module": "Module 14: Network Automation",
-    "title": "14.7 Module Quiz",
+    "title": "14.7.2 Module Quiz - Network Automation",
     "questions": [
      {
       "q": "What is JSON?",

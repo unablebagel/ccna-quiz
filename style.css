@@ -66,3 +66,7 @@ progress { width: 100%; height: .5rem; accent-color: var(--accent); margin: .5re
 .match.wrong { background: var(--bad-bg); border-color: var(--bad); }
 select { font: inherit; min-height: 2.75rem; padding: .3rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
 .match.wrong b { color: var(--good); }
+.progress-list { display: flex; flex-direction: column; gap: .6rem; }
+.progress-item { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between; padding-top: .6rem; border-top: 1px solid var(--line); }
+.progress-item:first-child { padding-top: 0; border-top: 0; }
+.active-tag { color: var(--accent); font-weight: 600; }

@@ -41,15 +41,34 @@ const FIXED = /^(true|false|both|neither|none|all)\b/i;
 let prefs = { course: "SRWE", mode: "practice", shuffle: true, ...load("prefs", {}) };
 let scores = load("scores", {});   // quiz id -> best percent
 let missed = load("missed", {});   // question id -> 1
-let run = load("run", null);       // quiz in progress
-if (run && !run.ids.every(id => questions[id])) run = null;
+let runs = load("runs", {});       // run key -> quiz in progress
+// Migrate legacy single-run storage if present.
+const legacyRun = load("run", null);
+if (legacyRun && !legacyRun.finished && legacyRun.ids?.every(id => questions[id])) {
+  const k = legacyRun.quizId ?? `custom:${legacyRun.name}`;
+  if (!runs[k]) runs[k] = { ...legacyRun, key: k, updated: Date.now() };
+  save("run", null);
+}
+for (const [k, r] of Object.entries(runs)) {
+  if (!r || r.finished || !r.ids?.every(id => questions[id])) delete runs[k];
+}
+save("runs", runs);
+let run = null;                    // currently open quiz
 let openModules = new Set();
 
-const saveRun = () => save("run", run);
+const saveRuns = () => save("runs", runs);
+const saveRun = () => {
+  if (!run) return;
+  run.updated = Date.now();
+  if (run.finished) delete runs[run.key];
+  else runs[run.key] = run;
+  saveRuns();
+};
+const runAnswered = r => (r.mode === "exam" ? r.picks.filter(isAnswered) : r.checked.filter(Boolean)).length;
 
-function start(name, ids, quizId = null) {
+function start(name, ids, quizId = null, key = quizId ?? `custom:${name}`) {
   run = {
-    name, quizId, mode: prefs.mode, pos: 0, finished: false,
+    key, name, quizId, mode: prefs.mode, pos: 0, finished: false, updated: Date.now(),
     ids: prefs.shuffle ? shuffle(ids) : [...ids],
     picks: ids.map(() => []), checked: ids.map(() => false),
   };
@@ -96,11 +115,20 @@ function renderHome() {
   const modules = Map.groupBy ? Map.groupBy(course.quizzes, z => z.module)
     : course.quizzes.reduce((m, z) => m.set(z.module, [...(m.get(z.module) ?? []), z]), new Map());
 
+  const activeRuns = Object.values(runs).sort((a, b) => (b.updated ?? 0) - (a.updated ?? 0));
+
   show(`
     <h1 tabindex="-1">CCNA Quiz Practice</h1>
-    ${run && !run.finished ? `<section class="card row between">
-      <div><h2>${esc(run.name)}</h2><span class="muted">In progress, question ${run.pos + 1} of ${run.ids.length}</span></div>
-      <button class="primary" data-act="resume">Resume</button></section>` : ""}
+    ${activeRuns.length ? `<section class="card" aria-label="Quizzes in progress">
+      <h2 style="margin-bottom:.6rem">In progress (${activeRuns.length})</h2>
+      <div class="progress-list">${activeRuns.map(r => `<div class="progress-item">
+        <div><strong>${esc(r.name)}</strong><br>
+          <span class="muted">Question ${r.pos + 1} of ${r.ids.length} · ${runAnswered(r)} answered · ${r.mode}</span></div>
+        <div class="row">
+          <button class="primary" data-act="resume" data-v="${esc(r.key)}">Resume</button>
+          <button data-act="discard" data-v="${esc(r.key)}" aria-label="Discard ${esc(r.name)}">Discard</button>
+        </div>
+      </div>`).join("")}</div></section>` : ""}
     <div class="row" role="group" aria-label="Course">
       ${COURSES.map(c => toggle("course", c.course, COURSE_NAMES[c.course], c === course)).join("")}
     </div>
@@ -122,9 +150,20 @@ function renderHome() {
       const done = list.filter(z => z.id in scores).length;
       return `<details data-module="${esc(name)}" ${openModules.has(name) ? "open" : ""}>
         <summary>${esc(name)}<span class="muted">${done}/${list.length} done</span></summary>
-        ${list.map(z => `<button class="quiz" data-act="quiz" data-v="${esc(z.id)}"><span>${esc(z.title)}</span>
-          <span class="muted">${z.id in scores ? `Best ${scores[z.id]}%` : `${z.qids.length} question${z.qids.length > 1 ? "s" : ""}`}</span></button>`).join("")}
-        ${list.length > 1 ? `<button class="quiz" data-act="module" data-v="${esc(name)}"><span>Whole module</span><span class="muted">${total} questions</span></button>` : ""}
+        ${list.map(z => {
+          const active = runs[z.id];
+          const meta = active
+            ? `In progress (${runAnswered(active)}/${active.ids.length})`
+            : z.id in scores ? `Best ${scores[z.id]}%` : `${z.qids.length} question${z.qids.length > 1 ? "s" : ""}`;
+          return `<button class="quiz" data-act="quiz" data-v="${esc(z.id)}"><span>${esc(z.title)}</span>
+          <span class="muted${active ? " active-tag" : ""}">${meta}</span></button>`;
+        }).join("")}
+        ${list.length > 1 ? (() => {
+          const mKey = `module:${course.course}/${name}`;
+          const active = runs[mKey];
+          const meta = active ? `In progress (${runAnswered(active)}/${active.ids.length})` : `${total} questions`;
+          return `<button class="quiz" data-act="module" data-v="${esc(name)}"><span>Whole module</span><span class="muted${active ? " active-tag" : ""}">${meta}</span></button>`;
+        })() : ""}
       </details>`;
     }).join("")}
     <p class="muted">Scores are saved in this browser only.</p>`, "h1");
@@ -222,13 +261,20 @@ const courseIds = () => courseQuizzes().flatMap(z => z.qids);
 
 const actions = {
   home: renderHome,
-  resume: renderQuestion,
+  resume: v => { if (runs[v]) { run = runs[v]; renderQuestion(); } else renderHome(); },
+  discard: v => {
+    if (!runs[v] || !confirm(`Discard progress for "${runs[v].name}"?`)) return;
+    delete runs[v];
+    if (run?.key === v) run = null;
+    saveRuns();
+    renderHome();
+  },
   course: v => { setPref("course", v); openModules.clear(); renderHome(); },
   mode: v => { setPref("mode", v); renderHome(); },
-  quiz: v => begin(quizzes[v].title, quizzes[v].qids, v),
-  module: v => begin(v, courseQuizzes().filter(z => z.module === v).flatMap(z => z.qids)),
-  mixed: v => begin(`${prefs.course}: ${v} random questions`, shuffle(courseIds()).slice(0, +v)),
-  missed: () => begin(`${prefs.course}: missed questions`, courseIds().filter(id => missed[id])),
+  quiz: v => begin(v, quizzes[v].title, quizzes[v].qids, v),
+  module: v => begin(`module:${prefs.course}/${v}`, v, courseQuizzes().filter(z => z.module === v).flatMap(z => z.qids)),
+  mixed: v => begin(`mixed:${prefs.course}/${v}`, `${prefs.course}: ${v} random questions`, shuffle(courseIds()).slice(0, +v)),
+  missed: () => begin(`missed:${prefs.course}`, `${prefs.course}: missed questions`, courseIds().filter(id => missed[id])),
   prev: () => move(run.pos - 1),
   next: () => move(run.pos + 1),
   goto: v => move(+v),
@@ -237,13 +283,13 @@ const actions = {
     const blank = run.picks.filter(p => !isAnswered(p)).length;
     if (!blank || confirm(`${blank} question${blank > 1 ? "s are" : " is"} not answered. Finish anyway?`)) finish();
   },
-  again: () => start(run.name, run.ids, run.quizId),
+  again: () => start(run.name, run.ids, run.quizId, run.key),
   "retry-wrong": () => start(run.name.replace(/( \(retry\))?$/, " (retry)"),
-    run.ids.filter((id, i) => !isRight(questions[id], run.picks[i]))),
+    run.ids.filter((id, i) => !isRight(questions[id], run.picks[i])), null, `retry:${run.key}`),
 };
-function begin(...args) {
-  const started = run && !run.finished && run.picks.some(p => p.length);
-  if (!started || confirm(`Replace your quiz in progress (${run.name})?`)) start(...args);
+function begin(key, name, ids, quizId = null) {
+  if (runs[key]) { run = runs[key]; return renderQuestion(); }
+  start(name, ids, quizId, key);
 }
 
 app.addEventListener("click", e => {
