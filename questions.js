@@ -5423,7 +5423,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "The adjacency database is responsible for creating the neighbor table."
      },
      {
       "q": "Which of the following OSPF components is responsible for computing the cost of each route?",
@@ -5436,7 +5437,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The Dijkstra algorithm is responsible for computing the cost for each route."
      },
      {
       "q": "Which of the following OSPF components is associated with the topology table?",
@@ -5449,7 +5451,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The Link-state database is responsible for creating the topology table."
      },
      {
       "q": "Which of the following OSPF components is associated with the routing table?",
@@ -5462,7 +5465,8 @@ window.COURSES = [
       ],
       "a": [
        4
-      ]
+      ],
+      "why": "The Forwarding database is responsible for creating the routing table."
      },
      {
       "q": "What is the correct order in the steps for Link-State operation?",
@@ -5474,7 +5478,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "The correct order for the link-state operation is:\n* Establish Neighbor Adjacencies\n* Exchange Link-State Advertisements\n* Build the Topology Table\n* Execute the SPF Algorithm\n* Choose the Best Route"
      }
     ]
    },
@@ -5493,7 +5498,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The Type 2 DBD packet contains an abbreviated list of the LSDB of the sending router."
      },
      {
       "q": "Which of the following OSPF packets is used by routers to announce new information?",
@@ -5506,7 +5512,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "The Type 4 LSU packet is used by routers to announce new information."
      },
      {
       "q": "Which of the following OSPF packets is used by routers to request more information?",
@@ -5519,7 +5526,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "The Type 3 LSR packet is used by routers to request more information."
      },
      {
       "q": "Which of the following OSPF packets is responsible for establishing and maintaining adjacency with other OSPF routers?",
@@ -5532,7 +5540,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The Type 1 Hello packet is responsible for establishing and maintaining adjacency with other OSPF routers."
      },
      {
       "q": "Which of the following OSPF packets is used to confirm receipt of an LSA?",
@@ -5545,7 +5554,8 @@ window.COURSES = [
       ],
       "a": [
        4
-      ]
+      ],
+      "why": "The Type 5 LSAck packet is used to confirm receipt of another OSPF packet type."
      },
      {
       "q": "Which of the following is used with the Hello Packet to uniquely identify the originating router?",
@@ -5558,7 +5568,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The Router ID uses an 8-bit field in the OSPFv2 hello packet."
      }
     ]
    },
@@ -5579,7 +5590,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "In the Two-Way State on multiaccess networks, the routers elect a Designated Router (DR) and a Backup Designated Router (BDR)."
      },
      {
       "q": "During this OSPF state, routers send each other DBD packets.",
@@ -5594,7 +5606,8 @@ window.COURSES = [
       ],
       "a": [
        4
-      ]
+      ],
+      "why": "In the Exchange State, routers send each other DBD packets."
      },
      {
       "q": "An OSPF router enters this state when it has received a Hello packet from a neighbor, containing the sending Router ID.",
@@ -5609,7 +5622,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "In the Init State, Hello packets are received from neighbors, containing the sending Router ID."
      },
      {
       "q": "During this OSPF state on point-to-point networks, the routers decide which router initiates the exchange of DBD packets.",
@@ -5624,7 +5638,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "In the ExStart State on point-to-point networks, the routers decide which router initiates the exchange of DBD packets."
      },
      {
       "q": "During this OSPF state, routers have converged link-state databases.",
@@ -5639,7 +5654,8 @@ window.COURSES = [
       ],
       "a": [
        6
-      ]
+      ],
+      "why": "In the Full State, routers have converged."
      },
      {
       "q": "During this OSPF state, no Hello packets are received.",
@@ -5654,7 +5670,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "In the Down State, no Hello packets are received."
      },
      {
       "q": "During this OSPF state, routes are processed using the SPF algorithm.",
@@ -5669,7 +5686,8 @@ window.COURSES = [
       ],
       "a": [
        6
-      ]
+      ],
+      "why": "In the Full State, routes are processed using the SPF algorithm."
      }
     ]
    },
@@ -5687,7 +5705,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 1.3.0 - The OSPF hello packet serves three primary functions: discover OSPF neighbors and establish adjacencies, advertise parameters that OSPF neighbors must agree on, and elect the DR and BDR."
      },
      {
       "q": "Which OSPF packet contains the different types of link-state advertisements?",
@@ -5700,7 +5719,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 1.2.0 - Link-state update (LSU) packets contain different types of link-state advertisements (LSAs). The LSUs are used to reply to link-state requests (LSRs) and to announce new information."
      },
      {
       "q": "Which three statements describe features of the OSPF topology table? (Choose three.)",
@@ -5716,7 +5736,8 @@ window.COURSES = [
        0,
        2,
        4
-      ]
+      ],
+      "why": "Topic 1.1.0 - The topology table on an OSPF router is a link-state database (LSDB) that lists information about all other routers in the network, and represents the network topology. All routers within an area have identical link-state databases, and the table can be viewed using the show ip ospf database command. The EIGRP topology table contains feasible successor routes. This concept is not used by OSPF. The SPF algorithm uses the LSDB to produce the unique routing table for each router which contains the lowest cost route entries for known networks."
      },
      {
       "q": "What does an OSPF area contain?",
@@ -5728,7 +5749,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 1.1.0 - An OSPF area contains one set of link-state information, although each router within the area will process that information individually to form its own SPF tree. OSPF process IDs are locally significant and are created by the administrator. Router IDs uniquely identify each router."
      },
      {
       "q": "A router is participating in an OSPFv2 domain. What will always happen if the dead interval expires before the router receives a hello packet from an adjacent DROTHER OSPF router?",
@@ -5740,7 +5762,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 1.2.0 - On Cisco routers the default dead interval is 4 times the hello interval, and this timer has expired in this case. SPF does not determine the state of neighbor routers; it determines which routes become routing table entries. A DR/DBR election will not always automatically run; this depends on the type of network and on whether or not the router no longer up was a DR or BDR."
      },
      {
       "q": "What is the order of packet types used by an OSPF router to establish convergence?",
@@ -5752,7 +5775,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 1.2.0 - An OSPF router progresses in this order to convergence, using the following packets:\n1. Hello packet, used for OSPF election and establishing neighbor adjacencies\n2. DBD packet, used to synchronize databases with neighbors\n3. LSR packet, used to request more information in synchronizing databases\n4. LSU packet, used to send link-state updates to neighbors\n5. LSAck packet, used to acknowledge receipt of an LSU"
      },
      {
       "q": "What is a feature of the OSPF routing protocol?",
@@ -5764,7 +5788,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 1.1.0 - OSPF uses the SPF algorithm to choose the best path. Routing changes trigger routing updates (no 30-second updates). In IPv4, OSPF uses MD5 authentication between two neighboring OSPF routers. In IPv6, OSPFv3 does not include any authentication capabilities of its own. Instead it relies entirely on IPsec to secure communications between neighbors. Routers can be grouped into areas to support a hierarchical system.​"
      },
      {
       "q": "What is used to create the OSPF neighbor table?",
@@ -5776,7 +5801,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 1.1.0 - The adjacency database is used to create the OSPF neighbor table. The link-state database is used to create the topology table, and the forwarding database is used to create the routing table."
      },
      {
       "q": "What is identical on all OSPF routers within a single area?",
@@ -5788,7 +5814,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 1.1.0 - When the LSP flooding process completes, all OSPF routers will learn the same link-state information in the routing area. This information is used to build a complete link-state database, which will be the same on all OSPF routers within that specific area."
      },
      {
       "q": "What function is performed by the OSPF designated router?",
@@ -5800,7 +5827,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 1.3.0 - OSPF designated routers are elected on multiaccess networks to disseminate LSAs to other OSPF routers. By having a single router disseminate LSAs, the exchanging of LSAs is more efficient."
      },
      {
       "q": "What are two reasons for creating an OSPF network with multiple areas? (Choose two.)",
@@ -5814,7 +5842,8 @@ window.COURSES = [
       "a": [
        2,
        3
-      ]
+      ],
+      "why": "Topic 1.1.0 - If a router is not running OSPF, it is not configurable with an OSPF area. OSPF areas have no direct relationship with the Internet. Routers that run OSPF can connect to the Internet, but multiple OSPF areas are not required for this purpose. OSPF areas help to decrease the demand for router memory and processing power by limiting OSPF protocol traffic, keeping link-state databases small, and requiring fewer SPF recalculations. Multiarea OSPF requires additional steps to configure and therefore does not simplify the configuration process."
      },
      {
       "q": "At which OSPF state are neighbor routers converged and able to exchange routing updates?",
@@ -5826,7 +5855,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 1.3.0 - OSPF neighbors that reach the Full state are converged and can exchange routing information."
      },
      {
       "q": "The OSPF hello timer has been set to 15 seconds on a router in a point-to-point network. By default, what is the dead interval on this router?",
@@ -5838,7 +5868,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 1.2.0 - By default, the dead interval is calculated as 4 times the hello interval."
      },
      {
       "q": "What happens immediately after two OSPF routers have exchanged hello packets and have formed a neighbor adjacency?",
@@ -5849,8 +5880,9 @@ window.COURSES = [
        "They exchange abbreviated lists of their LSDBs."
       ],
       "a": [
-       1
-      ]
+       3
+      ],
+      "why": "Topic 1.2.0 - During the exchange of hello packets, OSPF routers negotiate the election process and set the OSPF parameters. DBD packets are exchanged after that step has been completed. DBD packets contain abbreviated lists of link-state information. After that information has been exchanged, OSPF routers exchange Type 3 LSR packets to request further information."
      },
      {
       "q": "Which statement is correct about multiarea OSPF?",
@@ -5862,7 +5894,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 1.1.0 - A company with one large autonomous system or AS can be divided into smaller areas. When this occurs and the OSPF routing protocol is implemented, the design is called multi-area OSPF. Multi-area OSPF decreases the frequency of the SPF calculation, thus lightening the load on the router. In a single area OSPF design, all the routers are located in area 0 or the backbone area."
      }
     ]
    },
@@ -5878,7 +5911,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The router ID is explicitly configured using the OSPF router-id rid router configuration mode command."
      },
      {
       "q": "Which of the following applies to the router ID? (Choose two)",
@@ -5892,7 +5926,8 @@ window.COURSES = [
       "a": [
        2,
        3
-      ]
+      ],
+      "why": "If the router ID is not explicitly configured, the router chooses the highest IPv4 address of any of the configured loopback interfaces."
      },
      {
       "q": "Which of the following is the order of precedence for choosing the router ID?",
@@ -5905,7 +5940,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "If no loopback interfaces are configured, then the router chooses the highest active IPv4 address of any of its physical interfaces."
      }
     ]
    },
@@ -5923,7 +5959,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 2.1.0 - The preferred order of criteria for Cisco routers to identify the router ID is: an explicitly configured router using the router-id rid command; the IP address of any configured loopback interface; and the IP address of any active interface on the router (it does not have to be an OSPF-enabled interface)."
      },
      {
       "q": "Which wildcard mask would be used to advertise the 192.168.5.96/27 network as part of an OSPF configuration?",
@@ -5935,7 +5972,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 2.2.0 - The wildcard mask can be found by subtracting the subnet mask from 255.255.255.255."
      },
      {
       "q": "The following three networks are directly connected to an OSPF router; 192.168.0.0/24, 192.168.1.0/24, and 192.168.2.0/24. Which OSPF network command would advertise only the 192.168.1.0 network to neighbors?",
@@ -5947,7 +5985,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 2.2.0 - To advertise only the 192.168.1.0/24 network the wildcard mask used in the network command must match the first 24-bits exactly. To match bits exactly, a wildcard mask uses a binary zero. This means that the first 24-bits of the wildcard mask must be zero. The low order 8-bits can all be set to 1."
      },
      {
       "q": "Which three parameters should match in order for a pair of routers to form an adjacency when running OSPFv2? (Choose three.)",
@@ -5963,7 +6002,8 @@ window.COURSES = [
        2,
        3,
        5
-      ]
+      ],
+      "why": "Topic 2.6.0 - For a couple of routers that are running OSPFv2 to form an adjacency, the following parameters must match: subnet mask, network type, hello and dead timers, a corresponding network command, and the authentication information."
      },
      {
       "q": "What are two features of the OSPF routing protocol? (Choose two.)",
@@ -5977,7 +6017,8 @@ window.COURSES = [
       "a": [
        2,
        3
-      ]
+      ],
+      "why": "Topic 2.4.0 - Characteristics of OSPF include the following:\n- Interior gateway protocol\n- Link-state\n- Classless\n- Cost metric based on bandwidth\n- Dijkstra algorithm\n- Builds topological map\n- Event-driven updates\n- Hierarchical design\n- Requires additional memory, CPU processing, and more initial bandwidth than other protocols"
      },
      {
       "q": "A router with two LAN interfaces, two WAN interfaces, and one configured loopback interface is operating with OSPF as its routing protocol. What does the router OSPF process use to assign the router ID?",
@@ -5990,7 +6031,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 2.1.0 - OSPF requires a unique router ID on each router. The router ID can be configured manually with the # router-id command. If this command is not issued, then the OSPF process will use the highest IPv4 address on an active interface as the router ID, with preference give to loopback interfaces."
      },
      {
       "q": "Which verification command would identify the specific interfaces on a router that were configured with the passive-interface command?",
@@ -6002,7 +6044,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 2.2.0 - The show ip protocols command will identify interfaces that are configured as passive."
      },
      {
       "q": "Which command, if applied on an OSPF router, would give a Gigabit Ethernet interface a lower cost than a Fast Ethernet interface?",
@@ -6014,7 +6057,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 2.4.0 - OSPF uses the formula; Cost = 100,000,000 / bandwidth. Because OSPF will only use integers as cost, any bandwidth of 100 Mb/s or greater will all equal a cost of 1. To change this behavior, a new reference bandwidth can be configured. The new reference bandwidth will need to be larger than 100,000,000. In this case it needs to be 1,000,000,000. This is accomplished with the command auto-cost reference-bandwidth 1000, which means multiply the unit Mb/s by 1000. The result is 1,000,000,000."
      },
      {
       "q": "A network administrator has just changed the router ID on a router that is working in an OSPFv2 environment. What should the administrator do to reset the adjacencies and use the new router ID?",
@@ -6026,7 +6070,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 2.1.0 - If the router ID has changed on a working router, the OSPFv2 process must be cleared for the new router ID to take effect."
      },
      {
       "q": "Which command can be used to view the OSPF hello and dead time intervals?",
@@ -6038,7 +6083,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 2.4.0 - The OSPF hello and dead timers can be configured per interface. Hence, the correct command used to view the timers is the show ip ospf interface command. Adding the interface name and number to the command displays output for a specific interface."
      },
      {
       "q": "What does the SPF algorithm consider to be the best path to a network?",
@@ -6050,7 +6096,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 2.4.0 - Link-state protocols use accumulated cost to reach destination networks. The shortest path is not always the path with the least number of hops but instead the overall fastest pathway."
      },
      {
       "q": "What is one use of the router ID in OSPF routing?",
@@ -6062,7 +6109,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 2.3.0 - The OSPF router ID uniquely identifies each router within an OSPF area, and allows each router to participate in the election process in that area. On multiaccess networks, if there is no router priority value configured on the routers, and if there is a tie in the election, the router with the highest router ID is elected DR. The router priority value is a value chosen by the administrator and manually configured on the router. The administrator can manually configure the router ID, or the router can automatically assign itself its highest IPv4 loopback or physical address as the router ID. That interface has to be up but does not have to be participating in the OSPF process."
      },
      {
       "q": "What is the first criterion used by OPSF routers to elect a DR?",
@@ -6074,7 +6122,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 2.3.0 - When electing a DR, the router with the highest OSPF priority becomes the DR. If all routers have the same priority, then the router with the highest router ID is elected."
      },
      {
       "q": "Which command could be used on a router to ensure that an OSPF adjacency is formed with another router?",
@@ -6088,7 +6137,8 @@ window.COURSES = [
       "a": [
        3
       ],
-      "check": 1
+      "check": 1,
+      "why": "Topic 2.6.0 - The show ip ospf neighbor command is a common command to use when an expected route does not appear in the routing table from the OSPFv2 routing protocol."
      },
      {
       "q": "A router in an OSPF enterprise network has a default static route that has been configured via the interface that connects to the ISP. Which command would the network administrator apply on this router so that other routers in the OSPF network will use this default route?",
@@ -6100,7 +6150,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 2.5.0 - When an OSPF router is configured with a static route first and the default-information originate router configuration command is applied, the router declares itself to be the source of the default route information and propagates the default static route in OSPF updates to all other routers in the OSPF area."
      }
     ]
    },
@@ -6118,7 +6169,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "An asset is anything of value to the organization. It includes people, equipment, resources, and data."
      },
      {
       "q": "Which security term is used to describe a weakness in a system, or its design, that could be exploited by a threat?",
@@ -6130,7 +6182,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "A vulnerability is a weakness in a system, or its design, that could be exploited by a threat."
      },
      {
       "q": "Which security term is used to describe a potential danger to a company’s assets, data, or network functionality?",
@@ -6142,7 +6195,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "A threat is a potential danger to a company’s assets, data, or network functionality."
      },
      {
       "q": "Which security term is used to describe a mechanism that takes advantage of a vulnerability?",
@@ -6154,7 +6208,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "An exploit is a mechanism that takes advantage of a vulnerability."
      },
      {
       "q": "Which security term is used to describe the counter-measure for a potential threat or risk?",
@@ -6166,7 +6221,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Mitigation is the counter-measure for a potential threat or risk."
      },
      {
       "q": "Which security term is used to describe the likelihood of a threat to exploit the vulnerability of an asset, with the aim of negatively affecting an organization?",
@@ -6178,7 +6234,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Risk is the likelihood of a threat to exploit the vulnerability of an asset, with the aim of negatively affecting an organization."
      }
     ]
    },
@@ -6194,8 +6251,9 @@ window.COURSES = [
        "Black Hat"
       ],
       "a": [
-       0
-      ]
+       1
+      ],
+      "why": "* Scenarios 3, 5, and 6 describe a White Hat hacker. These ethical hackers use their programming skills for good, ethical, and legal purposes.\n* Scenario 1 describe a Gray Hat hacker. These hackers commit crimes and do arguably unethical things, but not for personal gain or to cause damage. Gray hat hackers may disclose a vulnerability to the affected organization after having compromised their network.\n* Scenarios 2 and 4 describe a Black Hat hacker. These hackers are unethical criminals who compromise computer and network security for personal gain, or for malicious reasons, such as attacking networks."
      },
      {
       "q": "Which type of hacker is described in the scenario: From my laptop, I transferred $10 million to my bank account using victim account numbers and PINs after viewing recordings of victims entering the numbers.",
@@ -6206,7 +6264,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "* Scenarios 3, 5, and 6 describe a White Hat hacker. These ethical hackers use their programming skills for good, ethical, and legal purposes.\n* Scenario 1 describe a Gray Hat hacker. These hackers commit crimes and do arguably unethical things, but not for personal gain or to cause damage. Gray hat hackers may disclose a vulnerability to the affected organization after having compromised their network.\n* Scenarios 2 and 4 describe a Black Hat hacker. These hackers are unethical criminals who compromise computer and network security for personal gain, or for malicious reasons, such as attacking networks."
      },
      {
       "q": "Which type of hacker is described in the scenario: My job is to identify weaknesses in my company’s network.",
@@ -6217,7 +6276,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "* Scenarios 3, 5, and 6 describe a White Hat hacker. These ethical hackers use their programming skills for good, ethical, and legal purposes.\n* Scenario 1 describe a Gray Hat hacker. These hackers commit crimes and do arguably unethical things, but not for personal gain or to cause damage. Gray hat hackers may disclose a vulnerability to the affected organization after having compromised their network.\n* Scenarios 2 and 4 describe a Black Hat hacker. These hackers are unethical criminals who compromise computer and network security for personal gain, or for malicious reasons, such as attacking networks."
      },
      {
       "q": "Which type of hacker is described in the scenario: I used malware to compromise several corporate systems to steal credit card information. I then sold that information to the highest bidder.",
@@ -6228,7 +6288,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "* Scenarios 3, 5, and 6 describe a White Hat hacker. These ethical hackers use their programming skills for good, ethical, and legal purposes.\n* Scenario 1 describe a Gray Hat hacker. These hackers commit crimes and do arguably unethical things, but not for personal gain or to cause damage. Gray hat hackers may disclose a vulnerability to the affected organization after having compromised their network.\n* Scenarios 2 and 4 describe a Black Hat hacker. These hackers are unethical criminals who compromise computer and network security for personal gain, or for malicious reasons, such as attacking networks."
      },
      {
       "q": "Which type of hacker is described in the scenario: During my research for security exploits, I stumbled across a security vulnerability on a corporate network that I am authorized to access.",
@@ -6240,7 +6301,8 @@ window.COURSES = [
       "a": [
        0
       ],
-      "check": 1
+      "check": 1,
+      "why": "* Scenarios 3, 5, and 6 describe a White Hat hacker. These ethical hackers use their programming skills for good, ethical, and legal purposes.\n* Scenario 1 describe a Gray Hat hacker. These hackers commit crimes and do arguably unethical things, but not for personal gain or to cause damage. Gray hat hackers may disclose a vulnerability to the affected organization after having compromised their network.\n* Scenarios 2 and 4 describe a Black Hat hacker. These hackers are unethical criminals who compromise computer and network security for personal gain, or for malicious reasons, such as attacking networks."
      },
      {
       "q": "Which type of hacker is described in the scenario It is my job to work with technology companies to fix a flaw with DNS.",
@@ -6252,7 +6314,8 @@ window.COURSES = [
       "a": [
        0
       ],
-      "check": 1
+      "check": 1,
+      "why": "* Scenarios 3, 5, and 6 describe a White Hat hacker. These ethical hackers use their programming skills for good, ethical, and legal purposes.\n* Scenario 1 describe a Gray Hat hacker. These hackers commit crimes and do arguably unethical things, but not for personal gain or to cause damage. Gray hat hackers may disclose a vulnerability to the affected organization after having compromised their network.\n* Scenarios 2 and 4 describe a Black Hat hacker. These hackers are unethical criminals who compromise computer and network security for personal gain, or for malicious reasons, such as attacking networks."
      }
     ]
    },
@@ -6271,7 +6334,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Encryption Tools use algorithm schemes to encode the data. This prevents unauthorized access to the encrypted data."
      },
      {
       "q": "Which penetration testing tool is used by black hats to reverse engineer binary files when writing exploits? They are also used by white hats when analyzing malware.",
@@ -6284,7 +6348,8 @@ window.COURSES = [
       ],
       "a": [
        4
-      ]
+      ],
+      "why": "Debuggers are used by black hats to reverse engineer binary files when writing exploits. They are also used by white hats when analyzing malware."
      },
      {
       "q": "Which penetration testing tool is used to probe and test a firewall’s robustness?",
@@ -6297,7 +6362,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Packet Crafting Tools are used to probe and test a firewall’s robustness using specially crafted forged packets."
      },
      {
       "q": "Which penetration testing tool is used by white hat hackers to sniff out any trace of evidence existing in a computer?",
@@ -6310,7 +6376,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Forensic Tools are used by white hat hackers to sniff out any trace of evidence existing in a computer."
      },
      {
       "q": "Which penetration testing tool identifies whether a remote host is susceptible to a security attack?",
@@ -6323,7 +6390,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Vulnerability Exploitation Tools identify whether a remote host is vulnerable to a security attack."
      }
     ]
    },
@@ -6342,7 +6410,8 @@ window.COURSES = [
       ],
       "a": [
        4
-      ]
+      ],
+      "why": "A worm executes arbitrary code and installs copies of itself in the memory of the infected computer. The main purpose of this malware is to automatically replicate from system to system across the network."
      },
      {
       "q": "Which malware is non-self-replicating type of malware? It often contains malicious code that is designed to look like something else, such as a legitimate application or file. It attacks the device from within.",
@@ -6355,7 +6424,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "A Trojan horse is non-self-replicating type of malware. It often contains malicious code that is designed to look like something else, such as a legitimate application or file. It attacks the device from within."
      },
      {
       "q": "Which malware is used to gather information about a user and then, without the user's consent, sends the information to another entity?",
@@ -6368,7 +6438,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Spyware is similar to adware but is used to gather information about the user and then send it to threat actors without the user’s consent. Spyware can be a low threat, gathering browsing data, or it can be a high threat capturing personal and financial information."
      },
      {
       "q": "Which malware typically displays annoying pop-ups to generate revenue for its author?",
@@ -6381,7 +6452,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Adware is usually distributed by downloading online software. It can display unsolicited advertising using pop-up web browser windows, new toolbars, or unexpectedly redirect a webpage to a different website."
      },
      {
       "q": "Which malware is installed on a compromised system and provides privileged access to the threat actor?",
@@ -6394,7 +6466,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Rootkits are used by threat actors to gain administrator account-level access to a computer. They are very difficult to detect because they can alter firewall, antivirus protection, system files, and even OS commands to conceal their presence."
      },
      {
       "q": "Which malware denies access to the infected computer system and demands payment before the restriction is removed?",
@@ -6407,7 +6480,8 @@ window.COURSES = [
       ],
       "a": [
        4
-      ]
+      ],
+      "why": "Ransomware typically denies a user access to their files by encrypting the files and then displaying a message demanding a ransom for the decryption key."
      }
     ]
    },
@@ -6425,7 +6499,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Tailgating is a social engineering attack where a threat actor quickly follows an authorized person into a secure location to gain access to a secure area."
      },
      {
       "q": "What type of attack is a password attack?",
@@ -6437,7 +6512,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Password attacks are a form of access attack in which the threat actor attempts to discover critical system passwords using various methods. Password attacks are very common and can be launched using a variety of password cracking tools."
      },
      {
       "q": "What type of attack is port scanning?",
@@ -6449,7 +6525,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Port scanning is a reconnaissance attack in which a threat actor uses a tool like Nmap to scan for open ports on discovered active IP addresses."
      },
      {
       "q": "What type of attack is man-in-the-middle?",
@@ -6461,7 +6538,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Man-in-the-Middle is an access attack in which the threat actor is positioned in between two legitimate entities in order to read or modify the data that passes between the two parties."
      },
      {
       "q": "What type of attack is address spoofing?",
@@ -6473,7 +6551,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Spoofing is an access attack in which the threat actor device attempts to pose as another device by falsifying data. Common spoofing attacks include IP spoofing, MAC spoofing, and DHCP spoofing."
      }
     ]
    },
@@ -6492,7 +6571,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "An MiTM attack is when threat actors position themselves between a source and destination to transparently monitor, capture, and control the communication."
      },
      {
       "q": "Which attack is being used when threat actors gain access to the physical network, and then use an MiTM attack to capture and manipulate a legitimate user’s traffic?",
@@ -6505,7 +6585,8 @@ window.COURSES = [
       ],
       "a": [
        4
-      ]
+      ],
+      "why": "A session hijacking attack is when threat actors gain access to the physical network, and then use an MiTM attack to capture and manipulate traffic, hijacking a legitimate user’s session."
      },
      {
       "q": "Which attack is being used when threat actors initiate a simultaneous, coordinated attack from multiple source machines?",
@@ -6518,7 +6599,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "In an amplification attack, the threat actor forwards ICMP echo request messages to many hosts. These messages contain the source IP address of the victim. All of these hosts then reply to the spoofed IP address of the victim to overwhelm it, creating a reflection attack."
      },
      {
       "q": "Which attack is being used when threat actors use pings to discover subnets and hosts on a protected network, to generate flood attacks, and to alter host routing tables?",
@@ -6531,7 +6613,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "In ICMP attacks, threat actors use pings to discover subnets and hosts on a protected network, to generate flood attacks, and to alter host routing tables,"
      },
      {
       "q": "Which attack being used is when a threat actor creates packets with false source IP address information to either hide the identity of the sender, or to pose as another legitimate user?",
@@ -6544,7 +6627,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "An example of an address spoofing attack is when a threat actor creates packets with false source IP address information to either hide the identity of the sender, or to pose as another legitimate user. The threat actor can then gain access to otherwise inaccessible data or circumvent security configurations."
      }
     ]
    },
@@ -6563,7 +6647,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "The TCP SYN flood attack exploits the TCP three-way handshake."
      },
      {
       "q": "Two hosts have established a TCP connection and are exchanging data. A threat actor sends a TCP segment with the RST bit set to both hosts informing them to immediately stop using the TCP connection. Which attack is this?",
@@ -6576,7 +6661,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "A TCP reset attack can be used to terminate TCP communications between two hosts using a pair of FIN and ACK segments from each endpoint."
      },
      {
       "q": "Which attack is being used when the threat actor spoofs the IP address of one host, predicts the next sequence number, and sends an ACK to the other host?",
@@ -6589,7 +6675,8 @@ window.COURSES = [
       ],
       "a": [
        4
-      ]
+      ],
+      "why": "TCP session hijacking is where the threat actor spoofs the IP address of one host, predicts the next sequence number, and sends an ACK to the other host. If successful, the threat actor could send data to, but not receive data from, the target device."
      },
      {
       "q": "A program sends a flood of UDP packets from a spoofed host to a server on the subnet sweeping through all the known UDP ports looking for closed ports. This will cause the server to reply with an ICMP port unreachable message. Which attack is this?",
@@ -6602,7 +6689,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "A UDP flood attack sends a flood of UDP packets to the target’s closed ports causing the target to reply with ICMP port unreachable messages. Because there are many closed ports on the server, this creates a lot of traffic on the segment, which uses up most of the bandwidth. The result is very similar to a DoS attack."
      }
     ]
    },
@@ -6621,7 +6709,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "A firewall, such as Cisco’s ASA firewall, ensures that internal traffic can go out and come back, but external traffic cannot initiate connections to inside hosts."
      },
      {
       "q": "Which network security device contains a secure database of who is authorized to access and manage network devices?",
@@ -6634,7 +6723,8 @@ window.COURSES = [
       ],
       "a": [
        4
-      ]
+      ],
+      "why": "A AAA server contains a secure database of who is authorized to access and manage network devices."
      },
      {
       "q": "Which network security device filters known and suspicious internet malware sites?",
@@ -6647,7 +6737,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "An ESA and a WSA filter known and suspicious internet malware sites."
      },
      {
       "q": "Which network security device is used to provide secure services with corporate sites and remote access support for remote users using secure encrypted tunnels?",
@@ -6660,7 +6751,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "A VPN security device provides secure services with corporate sites and remote access support for remote users using secure encrypted tunnels."
      },
      {
       "q": "Which network security device monitors incoming and outgoing traffic looking for malware, network attack signatures, and if it recognizes a threat, it can immediately stop it?",
@@ -6673,7 +6765,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "An IPS monitors incoming and outgoing traffic looking for malware, network attack signatures, and more. If it recognizes a threat, it can immediately stop it."
      }
     ]
    },
@@ -6692,7 +6785,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Triple DES or 3DES repeats an algorithm process three times and is considered very trustworthy when implemented using very short key lifetimes."
      },
      {
       "q": "Which encryption method encrypts plaintext one byte or one bit at a time?",
@@ -6705,7 +6799,8 @@ window.COURSES = [
       ],
       "a": [
        4
-      ]
+      ],
+      "why": "A stream cipher encrypts one byte or one bit at time."
      },
      {
       "q": "Which encryption method uses the same key to encrypt and decrypt data?",
@@ -6718,7 +6813,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Symmetric encryption methods use the same key to encrypt and decrypt data."
      },
      {
       "q": "Which encryption method is a stream cipher and is used to secure web traffic in SSL and TLS?",
@@ -6731,7 +6827,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The Rivest cipher is a stream cipher that is used to secure web traffic in SSL and TLS."
      }
     ]
    },
@@ -6750,7 +6847,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 3.5.0 - Phishing, spyware, and social engineering are security attacks that collect network and user information. Adware consists, typically, of annoying popup windows. Unlike a DDoS attack, none of these attacks generate large amounts of data traffic that can restrict access to network services."
      },
      {
       "q": "What causes a buffer overflow?",
@@ -6763,7 +6861,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 3.5.0 - By sending too much data to a specific area of memory, adjacent memory locations are overwritten, which causes a security issue because the program in the overwritten memory location is affected."
      },
      {
       "q": "Which objective of secure communications is achieved by encrypting data?",
@@ -6775,7 +6874,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 3.10.0 - When data is encrypted, it is scrambled to keep the data private and confidential so that only authorized recipients can read the message. A hash function is another way of providing confidentiality."
      },
      {
       "q": "What type of malware has the primary objective of spreading across the network?",
@@ -6787,7 +6887,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 3.4.0 - The main purpose of a worm is to self-replicate and propagate across the network. A virus is a type of malicious software that needs a user to spread. A trojan horse is not self-replicating and disguises itself as a legitimate application when it is not. A botnet is a series of zombie computers working together to wage a network attack. ​"
      },
      {
       "q": "What three items are components of the CIA triad? (Choose three.)",
@@ -6803,7 +6904,8 @@ window.COURSES = [
        1,
        3,
        4
-      ]
+      ],
+      "why": "Topic 3.9.0 - The CIA triad contains three components: confidentiality, integrity, and availability. It is a guideline for information security for an organization."
      },
      {
       "q": "Which cyber attack involves a coordinated attack from a botnet of zombie computers?",
@@ -6815,7 +6917,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 3.5.0 - DDoS is a distributed denial-of-services attack. A DDoS attack is launched from multiple coordinated sources. The sources of the attack are zombie hosts that the cybercriminal has built into a botnet. When ready, the cybercriminal instructs the botnet of zombies to attack the chosen target."
      },
      {
       "q": "What specialized network device is responsible for enforcing access control policies between networks?",
@@ -6827,7 +6930,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 3.9.0 - Firewalls are used to permit or block traffic between networks according to access control policies."
      },
      {
       "q": "To which category of security attacks does man-in-the-middle belong?",
@@ -6839,7 +6943,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 3.5.0 - With a man-in-the-middle attack, a threat actor is positioned in between two legitimate entities in order to read, modify, or redirect the data that passes between the two parties."
      },
      {
       "q": "What is the role of an IPS?",
@@ -6851,7 +6956,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 3.9.0 - For detecting malicious activity, an IPS uses a set of rules called signatures to detect patterns in network traffic."
      },
      {
       "q": "Which type of DNS attack involves the cybercriminal compromising a parent domain and creating multiple subdomains to be used during the attacks?",
@@ -6863,7 +6969,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 3.8.0 - Two threats to DNS are DNS shadowing and DNS tunneling attacks. DNS shadowing attacks compromise a parent domain and then the cybercriminal creates subdomains to be used in attacks. DNS tunneling attacks build botnets to bypass traditional security solutions. Three threats to DNS open resolvers are cache poisoning, amplification and reflection, and resource utilization attacks."
      },
      {
       "q": "Which two types of hackers are typically classified as grey hat hackers? (Choose two.)",
@@ -6877,7 +6984,8 @@ window.COURSES = [
       "a": [
        1,
        4
-      ]
+      ],
+      "why": "Topic 3.2.0 - Grey hat hackers may do unethical or illegal things, but not for personal gain or to cause damage. Hacktivists use their hacking as a form of political or social protest, and vulnerability brokers hack to uncover weaknesses and report them to vendors. Depending on the perspective one possesses, state-sponsored hackers are either white hat or black hat operators. Script kiddies create hacking scripts to cause damage or disruption. Cyber criminals use hacking to obtain financial gain by illegal means."
      },
      {
       "q": "What is a significant characteristic of virus malware?",
@@ -6889,7 +6997,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 3.4.0 - A virus is malicious code that is attached to a legitimate program or executable file, and requires specific activation, which may include user actions or a time-based event. When activated, a virus can infect the files it has not yet infected, but does not automatically propagate itself to other systems. Self-propagation is a feature of worms. In addition to being distributed over the Internet, viruses are also spread by USB memory sticks, CDs, and DVDs."
      },
      {
       "q": "A cleaner attempts to enter a computer lab but is denied entry by the receptionist because there is no scheduled cleaning for that day. What type of attack was just prevented?",
@@ -6902,7 +7011,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 3.5.0 - Social engineering is when a person attempts to manipulate another individual to gain access to information or resources to which they are not entitled."
      }
     ]
    },
@@ -6920,7 +7030,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The sequential list of permit and deny statements in an ACL are called access control entries (ACEs)."
      },
      {
       "q": "Which packet filtering statement is true?",
@@ -6932,7 +7043,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Standard ACLs filter at Layer 3 only."
      },
      {
       "q": "Which statement about the operation of a standard ACL is incorrect?",
@@ -6944,7 +7056,9 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "note": "NetAcad's own answer key mistakenly marks another option, though its explanation confirms ACLs have an implicit deny (not permit) at the end.",
+      "why": "If there is no matching ACE in the ACL, the packet is discarded because of the implicit deny ACE automatically applied to all ACLs."
      }
     ]
    },
@@ -6963,7 +7077,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The wildcard mask that would permit only host 10.10.10.1 is 0.0.0.0."
      },
      {
       "q": "Which wildcard mask would permit only hosts from the 10.10.0.0/16 network?",
@@ -6976,7 +7091,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "The wildcard mask that would permit only hosts from the 10.10.0.0/16 network is 0.0.255.255."
      },
      {
       "q": "Which wildcard mask would permit all hosts?",
@@ -6989,7 +7105,8 @@ window.COURSES = [
       ],
       "a": [
        4
-      ]
+      ],
+      "why": "The wildcard mask that would permit all hosts is 255.255.255.255."
      },
      {
       "q": "Which wildcard mask would permit all hosts from the 192.168.10.0/24 network?",
@@ -7002,7 +7119,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "The wildcard mask that would permit all hosts from the 192.168.10.0/24 network is 0.0.0.255."
      }
     ]
    },
@@ -7021,7 +7139,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Four ALCs, two IPv4, and two IPv6, can be configured per interface."
      },
      {
       "q": "Which of the following is an ACL best practice?",
@@ -7033,7 +7152,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "A best practice is to write out what you want an ACL to do before configuring the ACL."
      }
     ]
    },
@@ -7049,7 +7169,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "A standard ACL filters on source IPv4 addresses. An extended ACL filters on source and destination IPv4 address, protocol, and TCP/UDP ports."
      },
      {
       "q": "Which statement about ACLs is true?",
@@ -7061,7 +7182,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Named ACLs can be standard or extended."
      },
      {
       "q": "Where should a standard ACL be placed?",
@@ -7073,7 +7195,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Standard ACLs should be located as close to the destination as possible."
      },
      {
       "q": "Where should an extended ACL be placed?",
@@ -7085,7 +7208,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Extended ACLs should be located as close to the source as possible."
      }
     ]
    },
@@ -7105,7 +7229,8 @@ window.COURSES = [
       "a": [
        2,
        4
-      ]
+      ],
+      "why": "Topic 4.1.0 - Routers will drop any packets for which no routing table destination can be found. ACLs are not required on interfaces, but if one exists and the IP address of the source in the packet does not match that permitted in a standard ACL, the packet will be dropped. ACLs can contain multiple permit and deny ACEs, but generally should contain at least one permit ACE, because ACLs contain an implicit deny ACE at the end."
      },
      {
       "q": "A network administrator configures an ACL with the command R1(config)# access-list 1 permit 172.16.0.0 0.0.15.255. Which two IP addresses will match this ACL statement? (Choose two.)",
@@ -7119,7 +7244,8 @@ window.COURSES = [
       "a": [
        0,
        1
-      ]
+      ],
+      "why": "Topic 4.2.0 - The wildcard mask indicates that any IP address within the range of 172.16.0.0 to 172.16.15.255 matches."
      },
      {
       "q": "Which two statements describe appropriate general guidelines for configuring and applying ACLs? (Choose two.)",
@@ -7133,7 +7259,8 @@ window.COURSES = [
       "a": [
        1,
        2
-      ]
+      ],
+      "why": "Topic 4.1.0 - An interface can only have one ACL per direction. Standard ACLs filter only on the source address, so they are normally placed closest to the destination. Extended ACLs filter on source and destination addresses and port numbers. They are commonly placed closest to the source to reduce traffic across the network or networks. A single ACL can be applied to multiple interfaces."
      },
      {
       "q": "What single access list statement matches all of the following networks? 192.168.16.0 192.168.17.0 192.168.18.0 192.168.19.0",
@@ -7145,7 +7272,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 4.2.0 - The ACL statement access-list 10 permit 192.168.16.0 0.0.3.255 will match all four network prefixes. All four prefixes have the same 22 high order bits. These 22 high order bits are matched by the network prefix and wildcard mask of 192.168.16.0 0.0.3.255."
      },
      {
       "q": "Which three statements describe ACL processing of packets? (Choose three.)",
@@ -7161,7 +7289,8 @@ window.COURSES = [
        0,
        1,
        4
-      ]
+      ],
+      "why": "Topic 4.1.0 - When a packet comes into a router that has an ACL configured on the interface, the router compares the condition of each ACE to determine if the defined criteria has been met. If met, the router takes the action defined in the ACE (allows the packet through or discards it). If the defined criteria has not been met, the router proceeds to the next ACE. An implicit deny any statement is at the end of every standard ACL."
      },
      {
       "q": "A network administrator is configuring an ACL to restrict access to certain servers in the data center. The intent is to apply the ACL to the interface connected to the data center LAN. What happens if the ACL is incorrectly applied to an interface in the inbound direction instead of the outbound direction?",
@@ -7173,7 +7302,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 4.4.0 - Always test an ACL to ensure that it performs as it was designed. Applying an ACL that is applied using the ip access-group in command instead of using the ip access-group out command is not going to work as designed."
      },
      {
       "q": "Which scenario would cause an ACL misconfiguration and deny all traffic?",
@@ -7185,7 +7315,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 4.1.0 - Having all ACEs with deny statements denies all traffic because there is an implicit deny any command at the end of every standard ACL."
      },
      {
       "q": "In applying an ACL to a router interface, which traffic is designated as outbound?",
@@ -7197,7 +7328,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 4.1.0 - Inbound and outbound are interpreted from the point of view of the router. Traffic that is designated in an inbound ACL will be denied or permitted when coming into that router interface from a source. Traffic that is designated in an outbound ACL will be denied or permitted when going out the interface to the destination."
      },
      {
       "q": "When creating an ACL, which keyword should be used to document and interpret the purpose of the ACL statement on a Cisco device?",
@@ -7209,7 +7341,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 4.3.0 - In order to document the purpose of an ACL and identify its function more easily, the remark keyword is used when building the ACL. The established keyword is used to allow connections that were initially sourced from the current device. The eq operator is used to specify a port number for denying or permitting traffic. The description keyword is used when configuring and documenting interfaces."
      },
      {
       "q": "Which location is recommended for extended numbered or extended named ACLs?",
@@ -7221,7 +7354,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 4.4.0 - Extended ACLs are normally placed as close to the source as possible. Standard ACLs are placed as close to the destination as possible because a standard ACL only has the source IP address listed as part of the ACE."
      },
      {
       "q": "Which range represents all the IP addresses that are affected when network 10.120.160.0 with a wildcard mask of 0.0.7.255 is used in an ACE?",
@@ -7233,7 +7367,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 4.2.0 - A wildcard mask of 0.0.7.255 means that the first 5 bits of the 3rd octet must remain the same but the last 3 bits can have values from 000 to 111. The last octet has a value of 255, which means the last octet can have values from all zeros to all 1s."
      }
     ]
    },
@@ -7254,7 +7389,8 @@ window.COURSES = [
       "a": [
        0,
        3
-      ]
+      ],
+      "why": "Topic 5.3.0 - Numbered and named access lists can be used on vty lines to control remote access. The first ACL command, access-list 5 permit 10.7.0.0 0.0.0.31, allows traffic that originates from any device on the 10.7.0.0/27 network. The second ACL command, access-class 5 in, applies the access list to a vty line."
      },
      {
       "q": "Consider the configured access list. R1# show access-lists extended IP access list 100 deny tcp host 10.1.1.2 host 10.1.1.1 eq telnet deny tcp host 10.1.2.2 host 10.1.2.1 eq telnet permit ip any any (15 matches) What are two characteristics of this access list? (Choose two.)",
@@ -7270,7 +7406,8 @@ window.COURSES = [
        0,
        3
       ],
-      "check": 1
+      "check": 1,
+      "why": "Topic 5.4.0 - The access list stops Telnet traffic from the 10.1.1.2 device to the 10.1.1.1 device. It also stops Telnet traffic from 10.1.2.2 device to 10.1.2.1. All other TCP/IP-based transmissions are allowed. The access list is working because there have been 15 matches on the last ACE."
      },
      {
       "q": "Which command will verify the number of packets that are permitted or denied by an ACL that restricts SSH access?",
@@ -7282,7 +7419,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 5.2.0 - The show-access lists command will display each line of an access list and the number of matches to each statement. The show running-config command will show the statements as they were configured, but provides no information on matches. The show ip ssh command gives general information about the SSH configuration."
      },
      {
       "q": "Which access list statement permits HTTP traffic that is sourced from host 10.1.129.100 port 4300 and destined to host 192.168.30.10?",
@@ -7295,7 +7433,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 5.4.0 - The HTTP protocol uses port 80 and is designated in an ACL using the eq 80 parameter or by using eq www. The first IP address listed in an ACL is the source address along with the appropriate wildcard mask. With a source IP address of 10.1.128.0 and a wildcard mask of 0.0.1.255, then IP addresses from 10.1.128.0 to 10.1.129.255 are permitted."
      },
      {
       "q": "When configuring router security, which statement describes the most effective way to use ACLs to control Telnet traffic that is destined to the router itself?",
@@ -7307,7 +7446,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 5.3.0 - Because someone from outside the router is trying to use a protocol such as Telnet or SSH to gain access to the router, the ACL direction has to be inward into the router through the vty lines."
      },
      {
       "q": "What packets would match the access control list statement that is shown below? access-list 110 permit tcp 172.16.0.0 0.0.0.255 any eq 22",
@@ -7319,7 +7459,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 5.4.0 - The statement, access-list 110 permit tcp 172.16.0.0 0.0.0.255 any eq 22, will match traffic on port 22, which is SSH, that is sourced from network 172.16.0.0/24 with any destination."
      },
      {
       "q": "Consider the access list command applied outbound on a router serial interface. access-list 100 deny icmp 192.168.10.0 0.0.0.255 any echo reply What is the effect of applying this access list command?",
@@ -7330,8 +7471,9 @@ window.COURSES = [
        "No traffic will be allowed outbound on the serial interface."
       ],
       "a": [
-       1
-      ]
+       3
+      ],
+      "why": "Topic 5.1.0 - At the end of every extended access list is an implicit deny ip any any statement so that no traffic will be allowed to be sent out the serial interface."
      },
      {
       "q": "Consider the following output for an ACL that has been applied to a router via the access-class in command. What can a network administrator determine from the output that is shown? R1# <output omitted> Standard IP access list 2 10 permit 192.168.10.0, wildcard bits 0.0.0.255 (2 matches) 20 deny any (1 match)",
@@ -7343,7 +7485,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 5.3.0 - The access-class command is used only on VTY ports. VTY ports support Telnet and/or SSH traffic. The match permit ACE is how many attempts were allowed using the VTY ports. The match deny ACE shows that a device from a network other than 192.168.10.0 was not allowed to access the router through the VTY ports."
      },
      {
       "q": "Which two commands will configure a standard ACL? (Choose two.)",
@@ -7357,7 +7500,8 @@ window.COURSES = [
       "a": [
        1,
        4
-      ]
+      ],
+      "why": "Topic 5.1.0 - Standard access lists have the syntax of access-list and a number between 1 and 99 followed by the permit or deny keyword and the source IP address (that includes a wildcard mask)."
      },
      {
       "q": "To facilitate the troubleshooting process, which inbound ICMP message should be permitted on an outside interface?",
@@ -7370,7 +7514,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 5.4.0 - By allowing the ICMP echo reply message inbound to the organization, internal users are allowed to ping external addresses (and the reply message allowed to return)."
      },
      {
       "q": "What two ACEs could be used to deny IP traffic from a single source host 10.1.1.1 to the 192.168.0.0/16 network? (Choose two.)",
@@ -7385,7 +7530,8 @@ window.COURSES = [
       "a": [
        0,
        3
-      ]
+      ],
+      "why": "Topic 5.4.0 - There are two ways to identify a single host in an access list entry. One, is to use the host keyword with the host IP address, the other is to use a wildcard mask of 0.0.0.0 with the host IP address. The source of the traffic to be inspected by the access list goes first in the syntax and the destination goes last."
      },
      {
       "q": "An administrator has configured an access list on R1 to allow SSH administrative access from host 172.16.1.100. Which command correctly applies the ACL?",
@@ -7397,7 +7543,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 5.3.0 - Administrative access over SSH to the router is through the vty lines. Therefore, the ACL must be applied to those lines in the inbound direction. This is accomplished by entering line configuration mode and issuing the access-class command."
      }
     ]
    },
@@ -7439,7 +7586,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "1. The IPv4 address of PC1 is a NAT Inside Local address.\n2. R1 translates the IPv4 address for PC1 to a NAT Outside Local address.\n3. The IPv4 address of the remote web server is a NAT Outside Global address."
      }
     ]
    },
@@ -7455,7 +7603,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The correct answer is True. NAT hides the IPv4 addresses of inside hosts from the outside network."
      },
      {
       "q": "True or False? With NAT overload, each inside local IP address is translated to a unique inside global IP address on a one-for-one basis.",
@@ -7465,7 +7614,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The correct answer is False. NAT with overload (PAT) allows many internal hosts to share a single, or very few, public IPv4 addresses."
      },
      {
       "q": "True or False? The use of NAT makes end-to-end traceability between source and destination easier.",
@@ -7475,7 +7625,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The correct answer is False. With NAT, end-to-end traceability is lost, making it more difficult to trace packets and to perform troubleshooting."
      },
      {
       "q": "True or False? Tunneling protocols such as IPsec do not work well through NAT.",
@@ -7485,7 +7636,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The correct answer is True. NAT complicates the use of tunneling protocols, such as IPsec, because NAT modifies values in the headers, causing integrity checks to fail."
      }
     ]
    },
@@ -7506,7 +7658,8 @@ window.COURSES = [
       "a": [
        4,
        5
-      ]
+      ],
+      "why": "Topic 6.3.0 - Network Address Translation (NAT) is a technology that is implemented within IPv4 networks. One application of NAT is to use private IP addresses inside a network and use NAT to share a few public IP addresses for many internal hosts. In this way it provides a solution to slow down the IPv4 address depletion. However, since NAT hides the actual IP addresses that are used by end devices, it may cause problems for some applications that require end-to-end connectivity."
      },
      {
       "q": "A network administrator wants to examine the active NAT translations on a border router. Which command would perform the task?",
@@ -7518,7 +7671,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 6.5.0 - The clear ip nat translations command clears all dynamic address translation entries from the NAT translation table. The debug ip nat command is used to verify the operation of NAT. The show ip nat statistics command displays information about the total number of active translations, NAT configuration parameters, the number of addresses in the pool, and the number that have been allocated. The show ip nat translations command displays the active NAT translations."
      },
      {
       "q": "What are two tasks to perform when configuring static NAT? (Choose two.)",
@@ -7532,7 +7686,8 @@ window.COURSES = [
       "a": [
        1,
        2
-      ]
+      ],
+      "why": "Topic 6.4.0 - There is no server involved when using NAT. The outside global address will change for each destination the inside host will try to reach. A NAT pool is only configured for dynamic NAT implementations."
      },
      {
       "q": "What is a disadvantage of NAT?",
@@ -7544,7 +7699,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 6.3.0 - Many Internet protocols and applications depend on end-to-end addressing from the source to the destination. Because parts of the header of the IP packets are modified, the router needs to alter the checksum of the IPv4 packets. Using a single public IP address allows for the conservation of legally registered IP addressing schemes. If an addressing scheme needs to be modified, it is cheaper to use private IP addresses."
      },
      {
       "q": "What is one advantage of using NAT at the edge of the network?",
@@ -7556,7 +7712,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 6.3.0 - When NAT is used, the inside network can be addressed with RFC 1918 private addresses and the outside address is provided by the ISP. When changing to a new ISP, the hosts on the inside network do not have to have their addresses changed. NAT prevents end-to-end IPv4 traceability, making troubleshooting more difficult. Performance can be adversely affected with NAT, as the router needs to change the IP, and possibly TCP/UDP headers on each packet. Dynamic NAT does not allow outside devices to easily initiate connections to inside devices unless an outbound connection has already been made."
      },
      {
       "q": "What benefit does NAT64 provide?",
@@ -7568,7 +7725,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 6.7.0 - NAT64 is a temporary IPv6 transition strategy that allows sites to use IPv6 addresses and still be able to connect to IPv4 networks. This is accomplished by translating the IPv6 addresses into IPv4 addresses before sending the packets onto the IPv4 network."
      },
      {
       "q": "What address translation is performed by static NAT?",
@@ -7580,7 +7738,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 6.2.0 - There are four terms to describe NAT addresses; inside local, inside global, outside local, and outside global. Static NAT will perform a one-to-one translation of an inside local address to an inside global address."
      },
      {
       "q": "Using NAT terminology, what is the address of the source host on a private network as seen from inside the network?",
@@ -7592,7 +7751,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 6.1.0 - There are four types of NAT addresses. In NAT terminology these are applied from the perspective of the host that has the address being translated.\n- Inside local address - the address of the source host as seen from inside the network\n- Inside global address - the address of the source host as seen from the Internet\n- Outside local address - the address of Internet hosts as seen from inside the network\n- Outside global address - the address of Internet hosts as seen from outside the network"
      },
      {
       "q": "Which statement accurately describes dynamic NAT?",
@@ -7604,7 +7764,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 6.2.0 - Dynamic NAT provides a dynamic mapping of inside local to inside global IP addresses. NAT is merely the one-to-one mapping of one address to another address without taking into account whether the address is public or private. DHCP is automatic assignment of IP addresses to hosts. DNS is mapping host names to IP addresses."
      },
      {
       "q": "Why is NAT not needed in IPv6?",
@@ -7616,7 +7777,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 6.7.0 - The large number of public IPv6 addresses eliminates the need for NAT. Sites from the largest enterprises to single households can get public IPv6 network addresses. This avoids some of the NAT-induced application problems that are experienced by applications that require end-to-end connectivity."
      },
      {
       "q": "A company designs its network so that the PCs in the internal network are assigned IP addresses from DHCP servers, and the packets that are sent to the Internet are translated through a NAT-enabled router. What type of NAT enables the router to populate the translation table from a pool of unique public addresses, as the PCs send packets through the router to the Internet?",
@@ -7628,7 +7790,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 6.2.0 - ARP is the address resolution protocol and is used to obtain the MAC address of the destination device. Static NAT is a one-to-one mapping between the local and global addresses of a device. PAT, otherwise known as NAT overload, maps multiple private IP addresses to a singular public address or group of addresses. Dynamic NAT uses a pool of public IP addresses and assigns them to requesting devices on a first-come, first-served basis. In the case of dynamic NAT, each device would have a unique public IP address from the pool of public IP addresses as the source IP address in the packets that they send."
      },
      {
       "q": "What is a security feature of using NAT on a network?",
@@ -7640,7 +7803,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 6.3.0 - Network Address Translation (NAT) translates private addresses into public addresses for use on public networks. This feature prevents outside devices from seeing the actual IP addresses that are used by the internal hosts."
      },
      {
       "q": "When dynamic NAT without overloading is being used, what happens if seven users attempt to access a public server on the Internet when only six addresses are available in the NAT pool?",
@@ -7652,7 +7816,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 6.5.0 - If all the addresses in the NAT pool have been used, a device must wait for an available address before it can access the outside network."
      },
      {
       "q": "A company has been assigned the 203.0.113.0/27 block of IP addresses by the ISP. The company has over 6000 internal devices. What type of NAT would be most appropriate for the employee workstations of the company?",
@@ -7666,7 +7831,8 @@ window.COURSES = [
       "a": [
        4
       ],
-      "check": 1
+      "check": 1,
+      "why": "Topic 6.6.0 - Static NAT is used by companies that have end devices such as servers that need an external public IP address. Dynamic NAT is used by companies that own a block of public IP addresses. Port forwarding is not a type of NAT. Instead, port forwarding is a technique that is used to reach a private IP address from an external network. PAT is commonly used by home networks and small businesses. PAT or overloading can also be done by using a pool of addresses."
      },
      {
       "q": "Which version of NAT allows many hosts inside a private network to simultaneously use a single inside global address for connecting to the Internet?",
@@ -7678,7 +7844,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 6.2.0 - PAT allows many hosts on a private network to share one single public address by mapping sessions to TCP/UDP port numbers."
      }
     ]
    },
@@ -7698,7 +7865,8 @@ window.COURSES = [
       "a": [
        1,
        2
-      ]
+      ],
+      "why": "A WAN provides networking services over large geographical areas for a fee."
      },
      {
       "q": "Which topology type describes the virtual connection between source to destination?",
@@ -7710,7 +7878,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "A logical topology describes the virtual connection between source and destination."
      },
      {
       "q": "Which type of WAN network design is the most fault-tolerant?",
@@ -7723,7 +7892,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "A fully meshed topology is the most fault-tolerant WAN topology."
      },
      {
       "q": "Which is a type of WAN carrier connection that provides redundancy?",
@@ -7733,7 +7903,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Dual-carrier WAN connections provide redundancy."
      }
     ]
    },
@@ -7752,7 +7923,8 @@ window.COURSES = [
       "a": [
        1,
        3
-      ]
+      ],
+      "why": "The WAN OSI Layer 1 describes the electrical, mechanical, and operational components needed to transmit bits, and includes protocols such as SDH, SONET, and DWDM."
      },
      {
       "q": "Which WAN term defines the point where the subscriber connects to the service providers network.",
@@ -7764,8 +7936,9 @@ window.COURSES = [
        "Point-of-Presence (POP)"
       ],
       "a": [
-       2
-      ]
+       4
+      ],
+      "why": "The POP defines the point where the subscriber connects to the service provider network."
      },
      {
       "q": "Which two devices operate in a similar manner to the voiceband modem but use higher broadband frequencies and transmission speeds. (Choose two.)",
@@ -7779,7 +7952,8 @@ window.COURSES = [
       "a": [
        0,
        2
-      ]
+      ],
+      "why": "Cable modems and DSL modems operate in a similar manner to the voiceband modem but use higher broadband frequencies and transmission speeds."
      },
      {
       "q": "Which communication method is used in all WAN connections?",
@@ -7791,7 +7965,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "The serial communication method is used in all WAN connections."
      },
      {
       "q": "Which two WAN connectivity options are circuit-switched technologies? (Choose two.)",
@@ -7805,7 +7980,8 @@ window.COURSES = [
       "a": [
        3,
        4
-      ]
+      ],
+      "why": "PSTN and ISDN are two WAN circuit-switched connectivity options."
      },
      {
       "q": "Which two WAN connectivity options are packet-switched technologies? (Choose two.)",
@@ -7818,7 +7994,8 @@ window.COURSES = [
       "a": [
        0,
        1
-      ]
+      ],
+      "why": "Ethernet WANs and Frame Relay are two WAN packet-switched connectivity options."
      },
      {
       "q": "Which service provider fiber-optic technology increases the data-carrying capacity using different wavelengths?",
@@ -7829,7 +8006,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "DWDM is a service provider fiber-optic technology that increases the data-carrying capacity using different wavelengths."
      }
     ]
    },
@@ -7848,7 +8026,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Leased lines use T-Carrier or E-Carrier lines."
      },
      {
       "q": "Which two traditional WAN connectivity options are circuit-switched? (Choose two.)",
@@ -7862,7 +8041,8 @@ window.COURSES = [
       "a": [
        2,
        4
-      ]
+      ],
+      "why": "ISDN and PSTN are WAN circuit-switched connectivity options."
      },
      {
       "q": "Which two traditional WAN connectivity options are packet-switched? (Choose two.)",
@@ -7876,7 +8056,8 @@ window.COURSES = [
       "a": [
        0,
        1
-      ]
+      ],
+      "why": "ATM and Frame Relay are WAN packet-switched connectivity options."
      }
     ]
    },
@@ -7895,7 +8076,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Metro Ethernet is based on Ethernet LAN technology."
      },
      {
       "q": "Which is a service provider WAN solution that uses labels to direct the flow of packets through the provider network?",
@@ -7908,7 +8090,8 @@ window.COURSES = [
       ],
       "a": [
        4
-      ]
+      ],
+      "why": "MPLS is a service provider WAN solution that uses labels to direct the flow of packets through the provider network."
      }
     ]
    },
@@ -7926,7 +8109,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 7.1.0 - A WAN connects multiple LANs that are in geographically separated locations. A MAN connects multiple LANs in a large campus or in a city. WLAN is a wireless LAN that covers a rather small geographic area."
      },
      {
       "q": "What is the recommended technology to use over a public WAN infrastructure when a branch office is connected to the corporate site?",
@@ -7938,7 +8122,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 7.5.0 - ISDN and ATM are Layer 1 and 2 technologies that are typically used on private WANs. Municipal WiFi is a wireless public WAN technology. Corporate communications over public WANs should use VPNs for security."
      },
      {
       "q": "Which medium do service providers use to transmit data over WAN connections with SONET, SDH, and DWDM?",
@@ -7950,7 +8135,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 7.5.0 - Technologies such as SONET, SDH, and DWDM are designed to run over fiber optic cables."
      },
      {
       "q": "Which statement describes a characteristic of a WAN?",
@@ -7962,7 +8148,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 7.1.0 - WANs are used to interconnect the enterprise LAN to remote branch site LANs and telecommuter sites. A WAN is owned by a service provider. Although WAN connections are typically made through serial interfaces, not all serial links are connected to a WAN. LANs, not WANs, provide end-user network connectivity in an organization."
      },
      {
       "q": "Which type of network would be used by a company to connect locations across the country?",
@@ -7974,7 +8161,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 7.1.0 - A wide-area network (WAN) provides network connectivity over a wide geographical area compared to a local-area network (LAN) that is usually limited to connecting devices in a room or building. A storage-area network (SAN) contains storage media such as hard drive disk arrays that provide storage for applications and servers. A wireless LAN (WLAN) provides connectivity for wireless devices in a limited space."
      },
      {
       "q": "A small company with 10 employees uses a single LAN to share information between computers. Which type of connection to the Internet would be appropriate for this company?",
@@ -7986,7 +8174,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 7.1.0 - For this small office, an appropriate connection to the Internet would be through a common broadband service called Digital Subscriber Line (DSL), available from their local telephone service provider. With so few employees, bandwidth is not a significant problem. If the company were bigger, with branch offices in remote sites, private lines would be more appropriate. Virtual Private Networks would be used if the company had employees who needed to connect to the company via Internet."
      },
      {
       "q": "To which two layers of the OSI model do WAN technologies provide services? (Choose two.)",
@@ -8001,7 +8190,8 @@ window.COURSES = [
       "a": [
        2,
        4
-      ]
+      ],
+      "why": "Topic 7.2.0 - WAN operations focus primarily on the physical layer and the data link layer of the OSI model."
      },
      {
       "q": "A customer needs a metropolitan area WAN connection that provides high-speed, dedicated bandwidth between two sites. Which type of WAN connection would best fulfill this need?",
@@ -8013,7 +8203,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 7.3.0 - MPLS can use a variety of underlying technologies such as T- and E-Carriers, Carrier Ethernet, ATM, Frame Relay, and DSL, all of which support lower speeds than an Ethernet WAN. Neither a circuit-switched network, such as the public switched telephone network (PSTN) or Integrated Service Digital Network (ISDN), nor a packet-switched network, is considered high speed."
      },
      {
       "q": "An intercity bus company wants to offer constant Internet connectivity to the users traveling on the buses. Which two types of WAN infrastructure would meet the requirements? (Choose two.)",
@@ -8027,7 +8218,8 @@ window.COURSES = [
       "a": [
        1,
        4
-      ]
+      ],
+      "why": "Topic 7.5.0 - Public cellular networks provide a highly mobile Internet connection at high data rates."
      },
      {
       "q": "An enterprise has four branches. The headquarters needs full connectivity to all branches. The branches do not need to be connected directly to each other. Which WAN topology is most suitable?",
@@ -8040,7 +8232,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 7.1.0 - A point-to-point topology only connects two nodes. A bus is a legacy topology for LANs. Mesh and full mesh topologies have more connectivity than needed (all or most of the branches will be connected to each other). A hub and spoke design will connect the headquarters to all its branches, as desired."
      },
      {
       "q": "What is a characteristic of a WAN?",
@@ -8052,7 +8245,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 7.1.0 - A WAN operates beyond the geographic scope of a LAN and it is owned by a service provider. WANs are used to interconnect the enterprise LAN to remote LANs in branch sites and telecommuter sites. WAN service providers include carriers such as a telephone network, cable company, or satellite service. It is not feasible to connect LANs across a country, or around the world, with physical cables."
      },
      {
       "q": "What are two common types of circuit-switched WAN technologies? (Choose two.)",
@@ -8066,7 +8260,8 @@ window.COURSES = [
       "a": [
        2,
        4
-      ]
+      ],
+      "why": "Topic 7.2.0 - The two most common types of circuit-switched WAN technologies are the public switched telephone network (PSTN) and the integrated services digital network (ISDN). Frame Relay and ATM are packet-switched WAN technologies. DSL is a WAN technology that offers broadband Internet access."
      },
      {
       "q": "A new corporation needs a data network that must meet certain requirements. The network must provide a low cost connection to sales people dispersed over a large geographical area. Which two types of WAN infrastructure would meet the requirements? (Choose two.)",
@@ -8080,7 +8275,8 @@ window.COURSES = [
       "a": [
        0,
        2
-      ]
+      ],
+      "why": "Topic 7.1.0 - VPNs over the Internet provide low cost, secure connections to remote users. VPNs are deployed over the Internet public infrastructure."
      }
     ]
    },
@@ -8098,7 +8294,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "VPNs provide scalability, which allows organizations to use the internet, making it easy to add new users without adding significant infrastructure."
      },
      {
       "q": "Which VPN benefit allows an enterprise to increase the bandwidth for remote sites without necessarily adding more equipment or WAN links?",
@@ -8110,7 +8307,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "VPNs reduce the connectivity costs for remote sites and users while simultaneously increasing remote connection bandwidth."
      },
      {
       "q": "Which VPN benefit uses advanced encryption and authentication protocols to protect data from unauthorized access?",
@@ -8122,7 +8320,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "VPNs provide the highest level of security available, by using advanced encryption and authentication protocols that protect data from unauthorized access."
      },
      {
       "q": "Which type of VPN is used to connect a mobile user?",
@@ -8134,7 +8333,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "A remote-access VPN is dynamically created to establish a secure connection between a client, such as a mobile user, and a VPN terminating device."
      },
      {
       "q": "Which VPN solutions are typically managed by an enterprise? (Choose three)",
@@ -8150,7 +8350,8 @@ window.COURSES = [
        2,
        3,
        5
-      ]
+      ],
+      "why": "Enterprise-managed VPNs include IPsec, GRE over IPsec, DMVPN, VTI, client-based IPsec, and clientless SSL."
      }
     ]
    },
@@ -8168,7 +8369,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "A clientless VPN is secured using a web browser SSL connection. The SSL connection is first established, and then HTTP data is exchanged over the connection. SSL and HTTP combined are called HTTPS."
      },
      {
       "q": "Which feature describes SSL VPNs?",
@@ -8180,7 +8382,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "SSL VPNs only require a web browser to connect and can use one-way authentication. However, they are typically limited to web-based applications and file sharing."
      },
      {
       "q": "What type of protocol is GRE?",
@@ -8192,7 +8395,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "GRE is carrier protocol that encapsulates the original passenger protocol for transport through a tunnel. Typically used for multicast or broadcast traffic, GRE does not provide security."
      },
      {
       "q": "What type of VPN enables an enterprise to rapidly scale secure access across the organization?",
@@ -8204,7 +8408,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "DMVPN can be used with multiple VPNs in an easy, dynamic, and scalable manner. DMVPN simplifies the VPN tunnel configuration and provides a flexible option to connect a central site with branch sites."
      },
      {
       "q": "What type of VPN enables an enterprise to emulate an Ethernet multiaccess LAN with remote sites?",
@@ -8216,7 +8421,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "In a Layer 2 MPLS VPN, the provider deploys a Virtual Private LAN Service (VPLS) to emulate an Ethernet multiaccess LAN segment over the MPLS network. No routing is involved. The customer’s routers effectively belong to the same multiaccess network."
      }
     ]
    },
@@ -8240,7 +8446,8 @@ window.COURSES = [
        4,
        5,
        6
-      ]
+      ],
+      "why": "IPsec can protect traffic from Layer 4 through Layer 7."
      },
      {
       "q": "Which IPsec function uses pre-shared passwords, digital certificates, or RSA certificates?",
@@ -8253,7 +8460,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Authentication uses pre-shared passwords, digital certificates, or RSA certificates."
      },
      {
       "q": "True or False: The IPsec framework must be updated each time a new standard is developed.",
@@ -8263,7 +8471,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The correct answer is False: IPsec is not bound to any specific rules for secure communications. This flexibility of the framework allows IPsec to easily integrate new security technologies without updating the existing IPsec standards."
      },
      {
       "q": "Which choices are packet encapslation options suported by IPsec? (Choose two.)",
@@ -8279,7 +8488,8 @@ window.COURSES = [
       "a": [
        1,
        3
-      ]
+      ],
+      "why": "The IPsec Protocol function of the IPsec framework can use AH, ESP, or AH+ESP."
      },
      {
       "q": "Which choices provide for the Confidentiality function in the IPsec framework? (Choose three.)",
@@ -8296,7 +8506,8 @@ window.COURSES = [
        0,
        1,
        5
-      ]
+      ],
+      "why": "The Confidentiality function of the IPsec framework can use 3DES, AES, and SEAL. The confidentiality function of the IPsec framework can also use DES, although DES is no longer recommended."
      },
      {
       "q": "Which choices provide for the Integrity function in the IPsec framework? (Choose two.)",
@@ -8312,7 +8523,8 @@ window.COURSES = [
       "a": [
        3,
        6
-      ]
+      ],
+      "why": "The Integrity function of the IPsec framework can use MD5 and SHA."
      },
      {
       "q": "Which choices are available for the Authentication function in the IPsec framework? (Choose two.)",
@@ -8328,7 +8540,8 @@ window.COURSES = [
       "a": [
        3,
        4
-      ]
+      ],
+      "why": "The Authentication function of the IPsec framework can use PSK and RSA."
      },
      {
       "q": "Which Diffie-Hellman group choices are no longer recommended?",
@@ -8339,7 +8552,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "DH groups 1, 2, and 5 should no longer be used."
      }
     ]
    },
@@ -8359,7 +8573,8 @@ window.COURSES = [
       "a": [
        2,
        3
-      ]
+      ],
+      "why": "Topic 8.2.0 - Remote access VPNs can be used to support the needs of telecommuters and mobile users by allowing them to connect securely to company networks over the Internet. To connect hosts to the VPN server on the corporate network, the remote access VPN tunnel is dynamically built by client software that runs on the hosts."
      },
      {
       "q": "The use of 3DES within the IPsec framework is an example of which of the five IPsec building blocks?",
@@ -8372,7 +8587,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 8.3.0 - The IPsec framework consists of five building blocks. Each building block performs a specific securty function via specific protocols. The function of providing confidentiality is provided by protocols such as DES, 3DES, and AES."
      },
      {
       "q": "Which type of VPN may require the Cisco VPN Client software?",
@@ -8384,7 +8600,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 8.2.0 - With a remote-access VPN, the client peer may need special VPN client software installed."
      },
      {
       "q": "Which technique is necessary to ensure a private transfer of data using a VPN?",
@@ -8396,7 +8613,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 8.3.0 - Confidential and secure transfers of data with VPNs require data encryption."
      },
      {
       "q": "What are the two fundamental Dynamic Multipoint VPN tunnel types? (Choose two.)",
@@ -8410,7 +8628,8 @@ window.COURSES = [
       "a": [
        0,
        2
-      ]
+      ],
+      "why": "Topic 8.2.0 - The two fundamental DMVPN designs include:\n- Spoke-to-spoke\n- Hub-to-spoke"
      },
      {
       "q": "What are two reasons a company would use a VPN? (Choose two.)",
@@ -8424,7 +8643,8 @@ window.COURSES = [
       "a": [
        1,
        3
-      ]
+      ],
+      "why": "Topic 8.2.0 - Organizations use VPNs to have a reliable secure method to connect remote users, branch offices, and suppliers to the company network. To implement VPNs, a VPN gateway is necessary."
      },
      {
       "q": "True or False? All VPNs securely transmit clear text across the Internet.",
@@ -8434,7 +8654,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 8.1.0 - A VPN is secure (private) when encrypted traffic is sent over a public network, such as the Internet."
      },
      {
       "q": "Which solution allows workers to telecommute effectively and securely?",
@@ -8446,7 +8667,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 8.2.0 - Telecommuters using remote-access VPNs can securely connect to their corporate networks from anywhere by creating an encrypted tunnel, allowing them to effectively complete their work. They may connect using a variety of access technologies, including dial-up and DSL connections. These connections, however, are not secure without the use of VPN technology.​"
      },
      {
       "q": "Which VPN type is a service provider managed VPN?",
@@ -8458,7 +8680,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 8.1.0 - VPNs can be managed and deployed as:\n- Enterprise VPNs - Enterprise managed VPNs are a common solution for securing enterprise traffic across the internet. Site-to-site and remote access VPNs are examples of enterprise managed VPNs.\n- Service Provider VPNs - Service provider managed VPNs are created and managed over the provider network. Layer 2 and Layer 3 MPLS are examples of service provider managed VPNs. Other legacy WAN solutions include Frame Relay and ATM VPNs."
      },
      {
       "q": "Which IPsec framework protocol provides data integrity and data authentication, but does not provide data confidentiality?",
@@ -8470,7 +8693,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 8.3.0 - Authentication Header (AH) is IP protocol 51 and does not provide data confidentiality. The data payload is not encrypted. Encapsulating Security Payload (ESP) is IP protocol 50 and provides data confidentiality, integrity, and authentication. The DH algorithm is used in IPsec to negotiate a shared secret key for the peers."
      },
      {
       "q": "What algorithm is used to provide data integrity of a message through the use of a calculated hash value?",
@@ -8482,7 +8706,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 8.3.0 - The IPsec framework uses various protocols and algorithms to provide data confidentiality, data integrity, authentication, and secure key exchange. To ensure that data is not intercepted and modified (data integrity), Hashed Message Authentication Code (HMAC) is used. AES is an encryption protocol and provides data confidentiality. DH (Diffie-Hellman) is an algorithm that is used for key exchange. RSA is an algorithm that is used for authentication."
      },
      {
       "q": "Which statement describes the effect of key length in deterring an attacker from hacking through an encryption key?",
@@ -8494,7 +8719,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 8.3.0 - While preventing brute-force attacks and other forced decryption concerns, the longer the key length, the harder it is to break. A 64-bit key can take one year to break with a sophisticated computer, while a 128-bit key may take 1019 years to decrypt. Different encryption algorithms will provide varying key lengths for implementation."
      },
      {
       "q": "What is a type of VPN that is generally transparent to the end user?",
@@ -8506,7 +8732,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 8.1.0 - With site-to-site VPNs, internal hosts have no knowledge that a VPN exists. Remote access VPNs support a client/server architecture, where the VPN client (remote host) gains secure access to the enterprise network via a VPN server device at the network edge. Public and private are not VPN types."
      }
     ]
    },
@@ -8523,7 +8750,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Propagation delay is variable and is the amount of time for frames to traverse the links between source and destination nodes."
      },
      {
       "q": "What happens when congestion occurs?",
@@ -8534,7 +8762,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Packet loss is the result of excessive network congestion."
      },
      {
       "q": "What is the fixed amount of time it takes to transmit a frame from the NIC to the wire?",
@@ -8545,7 +8774,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Serialization delay is a fixed amount of time it takes to transmit a frame onto the wire."
      },
      {
       "q": "What is caused by variation in delay?",
@@ -8556,7 +8786,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Jitter is caused by variations in delay."
      }
     ]
    },
@@ -8573,7 +8804,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Data traffic can consume a large portion of network capacity due to some TCP applications."
      },
      {
       "q": "Which type of traffic requires at least 384 Kbs of bandwidth?",
@@ -8584,7 +8816,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Video has a one-way requirement of at least 384 Kbs of bandwidth."
      },
      {
       "q": "Which type of traffic is unpredictable, inconsistent, and bursty?",
@@ -8595,7 +8828,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Video traffic can be unpredictable, inconsistent, and bursty."
      },
      {
       "q": "Which type of traffic can be predictable and smooth?",
@@ -8606,7 +8840,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Voice traffic can be predictable and smooth but is also sensitive to delay and dropped packets."
      },
      {
       "q": "Which type of traffic cannot be retransmitted if lost?",
@@ -8617,7 +8852,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Voice traffic cannot be retransmitted if lost because it uses UDP."
      },
      {
       "q": "Which type of traffic must receive a higher UDP priority?",
@@ -8628,7 +8864,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Voice traffic is sensitive to delay and dropped packets; therefore, it needs a higher UDP priority."
      }
     ]
    },
@@ -8646,7 +8883,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "WFQ schedules low volume interactive traffic to the front of queues to reduce response time."
      },
      {
       "q": "Which queuing algorithm provides support for user-defined traffic classes?",
@@ -8658,7 +8896,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "CBWFQ provides support for user-defined traffic classes."
      },
      {
       "q": "Which queuing algorithm is effective for large links that have little delay and minimal congestion?",
@@ -8670,7 +8909,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "FIFO is effective for links that have high bandwidth and little delay or congestion."
      },
      {
       "q": "Which queuing algorithm classifies traffic into different flows based on packet header addressing?",
@@ -8682,7 +8922,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "WFQ classifies traffic into flows based on addressing in the packet header."
      },
      {
       "q": "Which queuing algorithm allows delay-sensitive data such as voice to be sent before packets in other queues?",
@@ -8694,7 +8935,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "LLQ prioritizes delay-sensitive traffic and sends it before packets in other queues."
      },
      {
       "q": "Which queuing algorithm applies priority, or weights, to identify traffic and classify it?",
@@ -8706,7 +8948,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "WFQ applies weights traffic and classifies it into flows."
      }
     ]
    },
@@ -8723,7 +8966,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The integrated services QoS model provides per-request policy admission control."
      },
      {
       "q": "Which QoS model requires no special QoS mechanisms?",
@@ -8734,7 +8978,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The best effort QoS model does not require special QoS mechanisms."
      },
      {
       "q": "Which QoS model provides many different levels of quality?",
@@ -8745,7 +8990,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "The differentiated services QoS model provides different levels of quality."
      },
      {
       "q": "Which QoS model uses explicit end-to-end resource admission control?",
@@ -8756,7 +9002,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The integrated services QoS model provides explicit end-to-end resource admission control."
      },
      {
       "q": "Which QoS model is the most scalable?",
@@ -8767,7 +9014,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Of the QoS models, differentiated services is the most scalable."
      }
     ]
    },
@@ -8784,7 +9032,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Traffic policing drops excess traffic when it reaches a configured maximum rate."
      },
      {
       "q": "Which determines what class of traffic packets or frames belong to?",
@@ -8795,7 +9044,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Classification determines the class to which packets or frames belong."
      },
      {
       "q": "Which adds a value to the packet header?",
@@ -8806,7 +9056,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The QoS marking mechanism adds a value to the packet header."
      },
      {
       "q": "Which provides buffer management and allows TCP traffic to throttle back before buffers are exhausted?",
@@ -8817,7 +9068,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "The WRED algorithm throttles back TCP traffic before buffers become exhausted."
      },
      {
       "q": "Which retains excess packets in a queue and then schedules the excess for later transmission over increments of time?",
@@ -8828,7 +9080,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Traffic shaping retains excess packets in a queue and then schedules the excess for later transmission over increments of time."
      }
     ]
    },
@@ -8846,7 +9099,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 9.1.0 - Jitter is a phenomenon caused by a variation in delay. Delay (or latency) is the time it takes for the packet to arrive at its destination. Jitter describes how the voice packets arrive at the destination at varying intervals (not in a steady, consistent stream)."
      },
      {
       "q": "A network engineer performs a ping test and receives a value that shows the time it takes for a packet to travel from a source to a destination device and return. Which term describes the value?",
@@ -8858,7 +9112,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 9.1.0 - Latency refers to the time it takes for a packet to travel from a source device to a destination device. Jitter is the variation in the latency values of received packets. Bandwidth is the measurement of how much traffic is transmitted in a single second. Priority is the preferential treatment of specific classes of traffic."
      },
      {
       "q": "What role do network devices play in the IntServ QoS model?",
@@ -8870,7 +9125,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 9.4.0 - The IntServ QoS model uses resource reservation to guarantee bandwidth and packet-loss rates from end to end. IntServ uses a connection-oriented approach to ensure that available resources are sufficient in the network for the traffic to have a specific level of QoS."
      },
      {
       "q": "Which device would be classified as a trusted endpoint?",
@@ -8882,7 +9138,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 9.5.0 - Trusted endpoints are devices that have the capability to mark application traffic at Layer 2 or Layer 3. Trusted endpoints include the following:\n- IP phones\n- Wireless access points\n- Videoconferencing gateways and systems\n- IP conferencing stations and more"
      },
      {
       "q": "Under which condition does congestion occur on a converged network with voice, video, and data traffic?",
@@ -8894,7 +9151,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 9.1.0 - Network congestion is caused by devices requesting more bandwidth than is available on a network. Congestion causes traffic to be temporarily queued or ultimately dropped."
      },
      {
       "q": "Which type of traffic does Cisco recommend be placed in the strict priority queue (PQ) when low latency queuing (LLQ) is being used?",
@@ -8906,7 +9164,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 9.3.0 - Cisco recommends that only voice traffic be placed in the priority queue (PQ) when using the low latency queuing (LLQ) method. All other traffic types are to be placed in other traffic queues and will be forwarded after voice traffic."
      },
      {
       "q": "Which model is the only QoS model with no mechanism to classify packets?",
@@ -8918,7 +9177,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 9.4.0 - The best-effort model has no mechanism to classify packets and treats all networks packets equally. A voice packet would be treated in the same manner as an email packet."
      },
      {
       "q": "What happens when the memory queue of a device fills up and new network traffic is received?",
@@ -8930,7 +9190,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 9.1.0 - Packets received by a network device experiencing congestion cannot be transmitted until previous packets have been processed. If the queue is full, the network device will begin to drop packets as new traffic arrives."
      },
      {
       "q": "What are two characteristics of voice traffic? (Choose two.)",
@@ -8944,7 +9205,8 @@ window.COURSES = [
       "a": [
        0,
        3
-      ]
+      ],
+      "why": "Topic 9.2.0 - Voice traffic does not consume much in the way of network resources, such as bandwidth. However, it is very sensitive to delay and dropped packets. For good voice quality, the amount of latency should be less than 150 milliseconds and packet loss less than 1%."
      },
      {
       "q": "Which QoS model is very resource intensive and provides the highest guarantee of QoS?",
@@ -8956,7 +9218,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 9.4.0 - The IntServ QoS model uses resource reservation and admission control mechanisms to schedule network resources."
      },
      {
       "q": "What happens when an edge router using IntServ QoS determines that the data pathway cannot support the level of QoS requested?",
@@ -8968,7 +9231,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 9.4.0 - When the IntServ QoS model is being used, if network devices along a data path can reserve the required bandwidth, the originating application can begin transmitting. If the requested resource reservation cannot be allocated along the path, the originating application does not send any data."
      },
      {
       "q": "In QoS models, which type of traffic is commonly provided the most preferential treatment over all other application traffic?",
@@ -8980,7 +9244,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 9.2.0 - Voice traffic from IP phones is commonly provided preferential treatment over all other application traffic such as email, web traffic, and file transfers."
      },
      {
       "q": "Which queuing mechanism supports user-defined traffic classes?",
@@ -8992,7 +9257,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 9.3.0 - Class-based weighted fair queuing (CBWFQ) goes beyond weighted fair queuing (WFC) by providing support for user-defined traffic classes. With CBWFQ, an administrator can use access control lists to define different traffic classes. Once traffic is classified, it receives is own queue for the egress interface."
      },
      {
       "q": "What mechanism compensates for jitter in an audio stream by buffering packets and then replaying them outbound in a steady stream?",
@@ -9004,7 +9270,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 9.1.0 - Jitter on the network can cause audio problems that can be heard and which are distracting in voice conversations. To compensate for the effects of jitter, a mechanism called a playout delay buffer is used. The playout delay buffer receives and buffers voice packets and then retransmits them in a steady stream with the jitter removed."
      }
     ]
    },
@@ -9020,7 +9287,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Cisco Discovery Protocol (CDP) is a Cisco proprietary Layer 2 protocol that is enabled by default and used to gather information about Cisco devices."
      },
      {
       "q": "Which protocol works with network devices, such as routers, switches, and wireless LAN access points across multiple manufacturers’ devices?",
@@ -9030,7 +9298,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "LLDP is a vendor-neutral neighbor discovery protocol that advertises identity and capabilities of a device and receives the information from other physically-connected Layer 2 devices."
      }
     ]
    },
@@ -9046,8 +9315,9 @@ window.COURSES = [
        "Both"
       ],
       "a": [
-       0
-      ]
+       1
+      ],
+      "why": "SNMPv3 includes authentication to determine that the message is from a valid source."
      },
      {
       "q": "Which SNMP version provides services for security models?",
@@ -9058,7 +9328,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Both SNMPv2 and SNMPv3 provide for services for security models."
      },
      {
       "q": "Which SNMP version does not provide encrypted management messages?",
@@ -9068,8 +9339,9 @@ window.COURSES = [
        "Both"
       ],
       "a": [
-       2
-      ]
+       0
+      ],
+      "why": "SNMPv2 does not provide authentication of the source nor message encryption."
      },
      {
       "q": "Which SNMP version is supported by Cisco IOS software?",
@@ -9079,9 +9351,10 @@ window.COURSES = [
        "Both"
       ],
       "a": [
-       0
+       2
       ],
-      "check": 1
+      "check": 1,
+      "why": "Both SNMPv2 and SNMPv3 are supported by the Cisco IOS."
      },
      {
       "q": "Which SNMP version includes expanded error codes with types?",
@@ -9091,8 +9364,9 @@ window.COURSES = [
        "Both"
       ],
       "a": [
-       2
-      ]
+       0
+      ],
+      "why": "Error return codes in SNMPv2c include the error type."
      },
      {
       "q": "Which SNMP version uses community-based forms of security?",
@@ -9102,8 +9376,9 @@ window.COURSES = [
        "Both"
       ],
       "a": [
-       2
-      ]
+       0
+      ],
+      "why": "SNMPv2c uses a community-based form of security."
      },
      {
       "q": "Which SNMP version is used for interoperability and includes message integrity reporting?",
@@ -9113,8 +9388,9 @@ window.COURSES = [
        "Both"
       ],
       "a": [
-       2
-      ]
+       1
+      ],
+      "why": "SNMPv3 includes message integrity to ensure that a packet was not tampered with in transit."
      }
     ]
    },
@@ -9176,7 +9452,8 @@ window.COURSES = [
       "a": [
        3,
        4
-      ]
+      ],
+      "why": "Topic 10.6.0 - The copy running-config tftp command is used to copy the current configuration file to a TFTP server."
      },
      {
       "q": "What information can be gathered about a neighbor device from the show cdp neighbors detail command that cannot be found with the show cdp neighbors command?",
@@ -9188,7 +9465,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 10.1.0 - The show cdp neighbors detail command will display the IP address of the neighbor. The show cdp neighbors command displays the platform, capabilities, and name of neighbors, but does not specify IP addresses."
      },
      {
       "q": "When SNMPv1 or SNMPv2 is being used, which feature provides secure access to MIB objects?",
@@ -9200,7 +9478,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 10.4.0 - SNMPv1 and SNMPv2 use community strings to control access to the MIB. SNMPv3 uses encryption, message integrity, and source validation."
      },
      {
       "q": "What command must be issued on a Cisco router that will serve as an authoritative NTP server?",
@@ -9212,7 +9491,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 10.3.0 - Routers that will serve as NTP masters must be configured with the ntp master command. A client is configured with the ntp server command so that the client can locate the NTP master. The ntp broadcast client command allows NTP to use to broadcast messages. The clock set command is used to set the time on a router."
      },
      {
       "q": "Which protocol or service can be configured to send unsolicited messages to alert the network administrator about a network event such as an extremely high CPU utilization on a router?",
@@ -9224,7 +9504,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 10.4.0 - SNMP can be used to collect and store information such as device CPU utilization. Syslog is used to access and store system messages. Cisco developed NetFlow for the purpose of gathering statistics on packets that are flowing through Cisco routers and multilayer switches. NTP is used to allow network devices to synchronize time settings."
      },
      {
       "q": "Which statement describes a syslog message severity level?",
@@ -9236,7 +9517,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 10.5.0 - The syslog severity levels increase in severity as the level number gets smaller. Level 0 is the highest severity level and indicates an emergency situation that can render a system unusable. Syslog severity level 7 is used for debugging messages."
      },
      {
       "q": "What is an SNMP management agent?",
@@ -9248,7 +9530,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 10.4.0 - A management station is used by an administrator for monitoring. An MIB is a database of monitoring information. The Simple Network Management Protocol is the communications protocol that is used between the management station and the management agents. Management agents run the software that enables administrators to gather network performance data."
      },
      {
       "q": "What are two characteristics of SNMP community strings? (Choose two.)",
@@ -9262,7 +9545,8 @@ window.COURSES = [
       "a": [
        3,
        4
-      ]
+      ],
+      "why": "Topic 10.4.0 - There are two types of SNMP community strings, read-only and read-write. The read-only community string allows the manager to get information from the agent and the read-write allows the manager to get or set information in the agent."
      },
      {
       "q": "A network administrator issues the copy tftp running-config command on a router. What is the administrator trying to achieve?",
@@ -9274,7 +9558,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 10.6.0 - The running configuration file is located in RAM. The position of the keyword tftp within the command indicates that the source of the file will be the tftp server, and the keyword running-config indicates that the file will be placed in the RAM of the router."
      },
      {
       "q": "What is a characteristic of the MIB?",
@@ -9286,7 +9571,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 10.4.0 - SNMP set, get, and trap messages are used to access and manipulate the information contained in the MIB. This information is organized hierarchically so that SNMP can access it quickly. Each piece of information within the MIB is given an object ID (OID), that is organized based on RFC standards into a hierarchy of OIDs. The MIB tree for any given device includes branches with variables common to many networking devices and branches with variables specific to that device or vendor.​"
      },
      {
       "q": "What data would be saved and where would the data be placed if a network administrator issued the following command? (Choose two.) R1# copy startup-config tftp",
@@ -9301,7 +9587,8 @@ window.COURSES = [
       "a": [
        2,
        4
-      ]
+      ],
+      "why": "Topic 10.6.0 - The syntax for the command is copy source destination. The source of startup-config is the configuration saved in NVRAM. The destination of tftp is a TFTP server."
      },
      {
       "q": "Which command would a network engineer use to restore the IOS image c1900-universalk9-mz.SPA.152-4.M3.bin to a router?",
@@ -9313,7 +9600,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 10.7.0 - The command syntax to restore an IOS image is copy source destination, where, in this case,source is a TFTP server and destination is the router flash memory. The image name (source filename) is entered at a new prompt after the initial copy command is issued, not as a parameter of the copy command."
      },
      {
       "q": "Why would a network administrator issue the show cdp neigbors command on a router?",
@@ -9325,7 +9613,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 10.1.0 - The show cdp neighbors command provides information on directly connected Cisco devices including Device ID, local interface, capability, platform, and port ID of the remote device."
      },
      {
       "q": "What are SNMP trap messages?",
@@ -9337,7 +9626,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 10.4.0 - A GET request is a message that is used by the NMS to query the device for data. A SET request is a message that is used by the NMS to change configuration variables in the agent device. An NMS periodically polls the SNMP agents residing on managed devices, by querying the device for data by using the GET request."
      }
     ]
    },
@@ -9355,7 +9645,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "A network that is always accessible is a resilient network."
      },
      {
       "q": "Which characteristic of a network allows it to expand and provide on-demand services?",
@@ -9367,7 +9658,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Networks that are modular have the ability to expand and provide on-demand services."
      },
      {
       "q": "Which term describes the ability of a network to use all available network resources and to provide data load sharing?",
@@ -9379,7 +9671,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Flexible networks have the ability to use all available network resources and to provide data load sharing."
      },
      {
       "q": "Which network layer provides fault isolation and high-speed backbone switch connectivity?",
@@ -9390,7 +9683,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Fault isolation and high-speed backbone switching are characteristics of the network Core."
      },
      {
       "q": "Which network layer provides direct, switched network connectivity to the user?",
@@ -9401,7 +9695,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "The access layer provides direct, switched network connectivity to the user."
      },
      {
       "q": "Which network layer integrates with the backbone and users to provide intelligent switching, routing, and security?",
@@ -9412,7 +9707,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The distribution layer integrates with the backbone and users to provide intelligent switching, routing, and security."
      }
     ]
    },
@@ -9433,7 +9729,8 @@ window.COURSES = [
        0,
        2,
        3
-      ]
+      ],
+      "why": "A hierarchical design, devices that limit broadcasts and filter traffic, and using modular equipment are all examples of scalable network design strategies."
      },
      {
       "q": "True or false? OSPF is well-suited for larger networks because it can be deployed using a hierarchical design.",
@@ -9443,7 +9740,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The correct answer is True. Multiarea OSPF networks must have a backbone area, which is area 0."
      },
      {
       "q": "What are three important features that should be considered for implementation in a well-designed, scalable network? (Choose three.)",
@@ -9458,7 +9756,8 @@ window.COURSES = [
        1,
        2,
        4
-      ]
+      ],
+      "why": "Scalable networks will most likely include redundant links, multiple links, and modular equipment."
      }
     ]
    },
@@ -9476,7 +9775,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Service provider switches aggregate traffic at the network edge."
      },
      {
       "q": "Field replaceable line cards are a feature found on which type of switch?",
@@ -9488,7 +9788,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Modular switches feature interchangeable field-replaceable line cards."
      },
      {
       "q": "This is the term used to describe switches that can be interconnected and managed as one larger single switch.",
@@ -9500,7 +9801,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Stackable switches are interconnected to function as a single large switch."
      },
      {
       "q": "This is the term used to describe the number of ports available on a single switch.",
@@ -9512,7 +9814,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Port density refers to the number of ports on a single switch."
      },
      {
       "q": "This is the term used to describe how much data a switch can process per second.",
@@ -9524,7 +9827,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Forwarding rate refers to how much data a switch can process per second."
      },
      {
       "q": "Which type of switch supports routing protocols and can forward IP packets at close to Layer 2 forwarding rates?",
@@ -9536,7 +9840,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Multilayer switches are able to route packets and use application-specific integrated circuits (ASICs) to quickly forward IP packets."
      }
     ]
    },
@@ -9555,7 +9860,8 @@ window.COURSES = [
       "a": [
        1
       ],
-      "check": 1
+      "check": 1,
+      "why": "Network edge routers are designed for fast performance with high security for data centers, campus, and branch networks."
      },
      {
       "q": "This type of router provides end-to-end delivery of subscriber services.",
@@ -9568,7 +9874,8 @@ window.COURSES = [
       "a": [
        2
       ],
-      "check": 1
+      "check": 1,
+      "why": "Service provider routers are designed for end-to-end delivery of subscriber services."
      },
      {
       "q": "This type of router provides simple network configuration and management for LANs and WANs.",
@@ -9581,7 +9888,8 @@ window.COURSES = [
       "a": [
        0
       ],
-      "check": 1
+      "check": 1,
+      "why": "Branch routers provide simple network configuration and management for LANs and WANs."
      },
      {
       "q": "This type of router is designed to provide enterprise-class features in rugged and harsh environments.",
@@ -9593,7 +9901,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Industrial routers provide enterprise-class features in rugged and harsh environments."
      },
      {
       "q": "This type of router delivers next-generation internet experience across all devices and locations.",
@@ -9606,7 +9915,8 @@ window.COURSES = [
       "a": [
        2
       ],
-      "check": 1
+      "check": 1,
+      "why": "Service provider routers deliver next-generation internet experience across all devices and locations."
      }
     ]
    },
@@ -9624,7 +9934,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 11.1.0 - For efficiency, scalability, and cost-effectiveness, building an extended star topology from a centralized site to all other campus sites is recommended. A mesh topology is much more expensive, and bus and dual ring topologies are more difficult to troubleshoot and maintain."
      },
      {
       "q": "How much traffic is a 48-port gigabit switch capable of switching when operating at full wire speed?",
@@ -9636,7 +9947,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 11.3.0 - A switch operating at full wire speed is capable of switching the cumulative amount of each port on the switch. A 48-port gigabit switch could forward (48 x 1 Gb/s = 48 Gb/s) of data. Forwarding rates are determined based on the capabilities of each switch."
      },
      {
       "q": "What is the term that is used for the area of a network that is affected when a device or network service experiences problems?",
@@ -9648,7 +9960,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 11.2.0 - A failure domain is a portion of the network that is affected when a device or service fails or experiences problems."
      },
      {
       "q": "Which type of router would an enterprise use to allow customers to access content anytime and anyplace, regardless of whether they are at home or work?",
@@ -9659,8 +9972,9 @@ window.COURSES = [
        "Service provider routers"
       ],
       "a": [
-       3
-      ]
+       0
+      ],
+      "why": "Topic 11.4.0 - Network edge routers provide customer interactivity, personalization, and mobility. Wherever customers can access an Internet connection, they can access their content. Branch routers provide simple network configuration and management while maintaining highly available networks. Modular routers are used to provide greater flexibility in which interfaces are used during network design and installation. Service provider routers provide end-to-end scalable solutions. Customers do not remotely access or connect directly to a service provider router."
      },
      {
       "q": "Which design feature will limit the size of a failure domain in an enterprise network?",
@@ -9672,7 +9986,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 11.2.0 - In order to best limit the of a failure domain, routers or multilayer switches can be deployed in pairs. The failure of a single device should not cause the network to go down. Installing redundant power supplies may protect a single device from a power failure, but if that device suffers from another type of problem, a redundant device would have been a better solution. Purchasing enterprise equipment that handles large flows of traffic will not provide extra reliability in times of an outage. If a collapsed core design is used, the core and distribution are collapsed into a single device, increasing the chance of a devastating outage."
      },
      {
       "q": "What is a function of the distribution layer?",
@@ -9684,7 +9999,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 11.1.0 - The distribution layer interacts between the access layer and the core by aggregating access layer connections in wiring closets, providing intelligent routing and switching, and applying access policies to access the rest of the network. Fault isolation and high-speed backbone connectivity are the primary functions of the core layer. The main function of the access layer is to provide network access to the user."
      },
      {
       "q": "What is the function of PoE pass-through?",
@@ -9696,7 +10012,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 11.3.0 - PoE or Power over Ethernet allows devices such as wireless access-points and IP phones to receive power from PoE enabled switch ports. PoE pass-through allows a switch to receive power from an upstream switch and pass it through to PoE devices."
      },
      {
       "q": "Which function is supplied by the access layer in a three-layer network design?",
@@ -9709,7 +10026,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 11.1.0 - The main purpose of devices in the access layer is to supply network access to end users. Distribution layer devices provide services such as routing and policy functions. The core layer provides high-speed backbone connectivity."
      },
      {
       "q": "Which action should be taken when planning for redundancy on a hierarchical network design?",
@@ -9721,7 +10039,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 11.2.0 - One method of implementing redundancy is path redundancy, which means installing alternate physical paths for data to traverse the network. Redundant links in a switched network support high availability and can be used for load balancing, thus reducing congestion on the network."
      },
      {
       "q": "What is a collapsed core in a network design?",
@@ -9733,7 +10052,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 11.1.0 - A collapsed core design is appropriate for a small, single building business. This type of design uses two layers (the collapsed core and distribution layers consolidated into one layer and the access layer). Larger businesses use the traditional three-tier switch design model."
      },
      {
       "q": "What is the name of the layer in the Cisco borderless switched network design that is considered to be the backbone used for high-speed connectivity and fault isolation?",
@@ -9746,7 +10066,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 11.1.0 - The three layers of the Cisco borderless switch network design are access, distribution, and core. The access layer switches are the ones used to connect end devices to the network. The distribution layer switches accept connections from access layer switches and provides switching, routing, and access policy functions. The core layer is called the backbone and core switches commonly have high-speed redundant connections."
      },
      {
       "q": "Which technology is required when switched networks are designed to include redundant links?",
@@ -9758,7 +10079,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 11.2.0 - Spanning Tree Protocol (STP) is required when switched networks include redundant Layer 2 links. VLANs, VPNs, and link aggregation are not related to link redundancy in network design."
      },
      {
       "q": "Which feature could be used in a network design to increase the bandwidth by combining multiple physical links into a single logical link?",
@@ -9770,7 +10092,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 11.2.0 - VLANs create several groups of users which use a single physical link. Trunk ports are single physical links. Subinterfaces allow one physical link to be used to create several logical links. EtherChannel provides the ability to combine multiple physical links into a single logical link."
      },
      {
       "q": "Which statement describes a characteristic of Cisco Catalyst 2960 switches?",
@@ -9782,7 +10105,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 11.3.0 - Cisco Catalyst 2960 switches support one active switched virtual interface (SVI) with IOS versions prior to 15.x. They are commonly used as access layer switches and they are fixed configuration switches."
      },
      {
       "q": "Which network design solution will best extend access layer connectivity to host devices?",
@@ -9794,7 +10118,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 11.2.0 - EtherChannel allows more data to be moved at the access layer, but does not provide network expansion. Redundancy is used to provide failover solutions but does not focus on network expansion. Routing protocols are not used to provide network expansion at the access layer. Wireless connectivity provides network access to a large number of users at the access layer."
      }
     ]
    },
@@ -9812,7 +10137,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The logical topology diagram displays IP address information."
      },
      {
       "q": "Which document could be referenced to identify the OS on a server?",
@@ -9823,7 +10149,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The end-system documentation would provide host information."
      },
      {
       "q": "Which three statements will a network baseline answer? (Choose three.)",
@@ -9839,7 +10166,8 @@ window.COURSES = [
        0,
        3,
        4
-      ]
+      ],
+      "why": "A network baseline should show how the network operates during a normal day and what parts of the network are the least used and most heavily used,"
      },
      {
       "q": "True or False? A network baseline never ends and continually gathers information on a yearly basis.",
@@ -9850,7 +10178,8 @@ window.COURSES = [
       "a": [
        1
       ],
-      "check": 1
+      "check": 1,
+      "why": "The correct answer is False. The network baseline answers how the network performs during a normal or average day, and what part of the network is most (or least) heavily used."
      },
      {
       "q": "Which command could be used to get detailed information about directly connected Cisco neighbor devices?",
@@ -9862,7 +10191,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The show cdp neighbor command is used to get detailed information about directly connected Cisco neighbor devices."
      }
     ]
    },
@@ -9882,7 +10212,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The three troubleshooting stages in the correct order are gather symptoms, isolate the problem, and implement corrective action."
      },
      {
       "q": "In which step of the seven-step troubleshooting process, would you create a rollback plan identifying how to quickly reverse a solution?",
@@ -9897,7 +10228,8 @@ window.COURSES = [
       ],
       "a": [
        6
-      ]
+      ],
+      "why": "You would create a rollback plan identifying how to quickly reverse a solution during the Test Hypothesis step."
      },
      {
       "q": "Which are recommendations to be used when communicate with a user?",
@@ -9909,7 +10241,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Recommendations when talking to a user include always be considerate and empathize with users, always listen or read carefully what the user is saying and speak at a technical level they can understand."
      },
      {
       "q": "During the gathering information step, which command would display the configured protocols and the global and interface-specific status of any configured Layer 3 protocol?",
@@ -9922,7 +10255,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "The show protocols command would display the configured protocols and the global and interface-specific status of any configured Layer 3 protocol."
      },
      {
       "q": "What is the highest OSI layer that should be considered when troubleshooting routers and Layer 3 switches?",
@@ -9935,7 +10269,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "The OSI transport layer should be considered when troubleshooting routers and Layer 3 switches."
      },
      {
       "q": "Which structured troubleshooting method should be used when a cabling problem is suspected?",
@@ -9949,7 +10284,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The bottom-up approach should be used when a cabling problem is suspected."
      },
      {
       "q": "Which structured troubleshooting method should be used when a software orientated problem occurs?",
@@ -9963,7 +10299,8 @@ window.COURSES = [
       ],
       "a": [
        5
-      ]
+      ],
+      "why": "The top-down troubleshooting approach should be used when a software orientated problem occurs."
      }
     ]
    },
@@ -9981,7 +10318,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "A knowledge base is an on-line vendor resource that can be used as a source of information when troubleshooting a network."
      },
      {
       "q": "Which tool is useful to investigate packet content while flowing through the network?",
@@ -9993,7 +10331,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "A protocol analyzer is useful to investigate packet content while flowing through the network."
      },
      {
       "q": "Which hardware troubleshooting tool is a multifunctional handheld device used to test and certify copper and fiber cables for different services and standards?",
@@ -10006,7 +10345,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "A cable analyzer is a multifunctional handheld device used to test and certify copper and fiber cables for different services and standards."
      },
      {
       "q": "Cisco IOS log messages fall into one of eight levels. Which syslog logging level is used to log the highest severity level?",
@@ -10019,7 +10359,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The highest syslog severity level is 0 (Emergencies)."
      }
     ]
    },
@@ -10039,7 +10380,8 @@ window.COURSES = [
       "a": [
        3
       ],
-      "check": 1
+      "check": 1,
+      "why": "You are troubleshooting the physical layer (i.e., OSI Layer 1) to find the cause of network transmission errors due to late collisions, short frames, and jabber."
      },
      {
       "q": "Which OSI layer are you troubleshooting when investigating a spanning-tree loop?",
@@ -10052,7 +10394,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "You are troubleshooting the data link layer (I.e., OSI Layer 2) when troubleshooting a spanning-tree loop problem."
      },
      {
       "q": "Which OSI layer are you troubleshooting when investigating a routing protocol loop?",
@@ -10065,7 +10408,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "You are troubleshooting the network layer (i.e., OSI Layer 3) when investigating a routing protocol loop."
      },
      {
       "q": "Which OSI layer are you troubleshooting when investigating an extended ACL related problem?",
@@ -10078,7 +10422,8 @@ window.COURSES = [
       ],
       "a": [
        4
-      ]
+      ],
+      "why": "You are troubleshooting the transport layer (i.e., OSI Layer 4) when investigating an ACL problem."
      },
      {
       "q": "Which OSI layer are you troubleshooting when investigating a DNS related problem?",
@@ -10091,7 +10436,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "You are troubleshooting the application layer (i.e., OSI Layer 7) when investigating a DNS problem."
      },
      {
       "q": "Which IOS command can be used to test if other network protocols are working?",
@@ -10103,7 +10449,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "You can use the Telnet command to test other network protocols."
      }
     ]
    },
@@ -10121,7 +10468,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 12.1.0 - A physical topology defines the way in which computers and other network devices are connected to a network."
      },
      {
       "q": "A network engineer is troubleshooting a network problem where users cannot access the FTP server at the same IP address where a website can be successfully accessed. Which troubleshooting method would be the best to apply in this case?",
@@ -10133,7 +10481,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 12.2.0 - The fact that some application layer services provided by a network device are operating successfully but others are not means that the lower OSI or TCP/IP layers are functional with the problem likely to be in the application layer."
      },
      {
       "q": "A computer technician performed a number of actions to correct a problem. Some actions did not solve the problem, but eventually a solution was found. What should be documented?",
@@ -10145,7 +10494,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 12.2.0 - Everything that was done to solve a problem should be documented, including failed attempts and the eventual solution. A description of the problem would have been previously documented."
      },
      {
       "q": "A network engineer is troubleshooting a network problem and can successfully ping between two devices. However, Telnet between the same two devices does not work. Which OSI layers should the administrator investigate next?",
@@ -10157,7 +10507,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 12.4.0 - A successful ping indicates that everything is working on the physical, data link, and network layer. All of the other layers should be investigated."
      },
      {
       "q": "While designing changes to a data center because of a new IoE implementation, a network administrator has the job of diagramming the new physical topology of the area. What should be included in the physical topology diagram?",
@@ -10169,7 +10520,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 12.1.0 - A physical topology diagram should document the locations of physical devices and their connections."
      },
      {
       "q": "A network technician is troubleshooting an email connection problem. Which question to the end-user will provide clear information to better define the problem?",
@@ -10181,7 +10533,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 12.2.0 - To efficiently establish exactly when the user first experienced email problems, an open-ended question should be asked so that the user can state the day and time that the problem was first noticed. Closed questions only require a yes or no answer which will require further questions to determine the actual time of the problem."
      },
      {
       "q": "Which troubleshooting tool can be used to pinpoint the distance to a break in a network cable?",
@@ -10193,7 +10546,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 12.3.0 - Cable testers that include time-domain reflectometers (TDRs) can be used to find the location of breaks in cables by sending signals along the cable and waiting for them to be reflected back."
      },
      {
       "q": "Which troubleshooting software is an example of a network management system tool?",
@@ -10205,7 +10559,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 12.3.0 - WhatsUp Gold is a network management system tool. Both LANsurveyor and CyberGauge are baselining tool. Wireshark is a protocol analyzer."
      },
      {
       "q": "What is the purpose of establishing a network baseline?",
@@ -10217,7 +10572,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 12.1.0 - Establishing a network baseline is a tool for monitoring and troubleshooting network performance. A network baseline is a record of normal network performance over time. The performance information (or snapshot) is taken at regular and pre-determined intervals. During monitoring and troubleshooting, the current performance can be compared with the baseline in order to identify the anomalies."
      },
      {
       "q": "After which step in the network troubleshooting process would one of the layered troubleshooting methods be used?",
@@ -10229,7 +10585,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 12.2.0 - A layered troubleshooting approach (top-down, bottom-up, or divide-and-conquer) is used to gather hardware and software symptoms from the suspect devices."
      },
      {
       "q": "A company is setting up a web site with SSL technology to protect the authentication credentials required to access the web site. A network engineer needs to verify that the setup is correct and that the authentication is indeed encrypted. Which tool should be used?",
@@ -10241,7 +10598,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 12.3.0 - To verify that the authentication is indeed encrypted, the authentication process needs to be captured and investigated, which can be accomplished through a protocol analyzer, such as Wireshark. A baselining tool is used for automating the network documentation and baselining process. A fault-management tool is used to manage the fault tolerance of network devices . A cable analyzer is used to test and certify copper and fiber cables for different services and standards."
      },
      {
       "q": "When should a network performance baseline be measured?",
@@ -10253,7 +10611,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 12.1.0 - The purpose of a network performance baseline is to record the characteristics of a network during normal operations. This can be used as a standard to determine when a network is performing abnormally. Measurements that are performed during particular circumstances (such as main network device restart or after working hours) will result in an inaccurate set of characteristics for the purpose of a baseline. A DoS attack might cause abnormal network performance, but once it is blocked, network performance should return to normal, so there is no immediate need to measure performance in order to establish a baseline."
      },
      {
       "q": "A networked PC is having trouble accessing the Internet, but can print to a local printer and ping other computers in the area. Other computers on the same network are not having any issues. What is the problem?",
@@ -10265,7 +10624,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 12.5.0 - Since other computers on the same network work properly, the default gateway router has a default route and the link between the workgroup switch and the router works. An incorrectly configured switch port VLAN would not cause these symptoms."
      },
      {
       "q": "A technician installed a network adapter in a computer and wants to test network connectivity. The ping command can receive responses from workstations on the same subnet but not from remote workstations. What could be causing the problem?",
@@ -10277,7 +10637,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 12.5.0 - The default gateway is the interface IP address of the router that is connected to the local network. The function of the router is to enable communication among different networks. If the default gateway is not set or is incorrect, packets that are destined to other networks will not be able to reach the router, and hence there will be no communication to hosts that are located in other networks."
      },
      {
       "q": "What network troubleshooting capability is provided by a cable analyzer?",
@@ -10289,7 +10650,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 12.3.0 - Cable analyzers are multifunctional handheld devices that are used to test and certify copper and fiber cables for different services and standards."
      }
     ]
    },
@@ -10306,7 +10668,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Platform as a Service (PaaS) provides programmers access to the development tool and services used to deliver applications."
      },
      {
       "q": "Which cloud service provides users with access to services such as email, communications, and Office 365 delivered over the internet?",
@@ -10317,7 +10680,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Software as a Service (SaaS) provides users with access to services such as email, communications, and Office 365 delivered over the internet."
      },
      {
       "q": "Which cloud service provides IT managers with access to network equipment, virtualized services, and a supporting network infrastructure?",
@@ -10328,7 +10692,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Infrastructure as a Service (IaaS) provides IT managers with access to network equipment, virtualized services, and a supporting network infrastructure."
      },
      {
       "q": "Which cloud model represents two or more clouds where each part remains a distinctive object, but both are connected using a single architecture?",
@@ -10340,7 +10705,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "The hybrid cloud model represents two or more clouds where each part remains a distinctive object, but both are connected using a single architecture."
      },
      {
       "q": "Which cloud model is used to meet the needs of a specific industry, such as healthcare or media?",
@@ -10352,7 +10718,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "The community cloud model is used to meet the needs of a specific industry, such as healthcare or media."
      }
     ]
    },
@@ -10370,7 +10737,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Virtualization separates the OS from the hardware."
      },
      {
       "q": "What device uses all the RAM, processing power, and hard drive space devoted to one service?",
@@ -10382,7 +10750,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "A dedicated server uses all the RAM, processing power, and hard drive space devoted to one service."
      },
      {
       "q": "Which technology is a program, firmware, or hardware that adds an abstraction layer on top of the physical hardware?",
@@ -10394,7 +10763,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "A hypervisor is a program, firmware, or hardware that adds an abstraction layer on top of the physical hardware."
      },
      {
       "q": "What are the major advantages of virtualization? (Choose three)",
@@ -10409,7 +10779,8 @@ window.COURSES = [
        0,
        3,
        4
-      ]
+      ],
+      "why": "Major advantages of virtualization include:\n* Less equipment is required\n* Less energy is consumed\n* Less space is required\n* Easier prototyping\n* Faster server provisioning\n* Increased server uptime\n* Improved disaster recovery\n* Legacy support"
      },
      {
       "q": "Which technology is installed on top of the existing OS to create and run VM instances?",
@@ -10421,7 +10792,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Type 2 hypervisor is a virtualization technology that is installed on top of the existing OS to create and run VM instances."
      }
     ]
    },
@@ -10437,7 +10809,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The correct answer is False. A Type 1 hypervisor is installed directly on the server or networking hardware and is called the bare metal approach."
      },
      {
       "q": "True of False. A Type 1 hypervisor requires a management console to manage the hypervisor.",
@@ -10447,7 +10820,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The correct answer is True. When a Type 1 hypervisor is booted, only basic information is displayed, such as the OS version, the amount of RAM, and the IP address. Use a management console to access a Type 1 hypervisor."
      },
      {
       "q": "True or False. Management consoles prevent server over allocation.",
@@ -10456,8 +10830,9 @@ window.COURSES = [
        "False"
       ],
       "a": [
-       0
-      ]
+       1
+      ],
+      "why": "The correct answer is False. Some management consoles also allow server over allocation. Over allocation is when multiple OS instances are installed, but their memory allocation exceeds the total amount of memory that a server has. This type of over allocation is a common practice because all four OS instances rarely require the full amount of RAM at any one moment."
      },
      {
       "q": "True of False. East-West traffic is exchanged between virtual servers in the same data center.",
@@ -10467,7 +10842,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The correct answer is True. East-West traffic flows between servers and can change in location and intensity over time."
      }
     ]
    },
@@ -10488,7 +10864,8 @@ window.COURSES = [
        0,
        2,
        3
-      ]
+      ],
+      "why": "The control plane is typically regarded as the brains of a device. It is used to make forwarding decisions. The control plane contains Layer 2 and Layer 3 route forwarding mechanisms, such as routing protocol neighbor tables and topology tables, IPv4 and IPv6 routing tables, STP, and the ARP table. Information sent to the control plane is processed by the CPU."
      },
      {
       "q": "Which characteristics best describe the data plane of a networking device? (Choose three.)",
@@ -10503,7 +10880,8 @@ window.COURSES = [
        1,
        2,
        4
-      ]
+      ],
+      "why": "The data plane is also called the forwarding plane. It is typically the switch fabric connecting the various network ports on a device. Routers and switches use information from the control plane to forward incoming traffic out the appropriate egress interface. Information in the data plane is typically processed by a special data plane processor without the CPU getting involved."
      },
      {
       "q": "True of False. A network administrator accesses the control plane to configure a device.",
@@ -10513,7 +10891,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The correct answer is False. Network administrators use applications such as Secure Shell (SSH), Trivial File Transfer Protocol (TFTP), Secure FTP, and Secure Hypertext Transfer Protocol (HTTPS) to access the management plane and configure a device."
      },
      {
       "q": "This network architecture offers a new approach to network administration and management that seeks to simplify and streamline the administration process.",
@@ -10525,7 +10904,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Software-defined networking (SDN) is a network architecture that virtualizes the network, offering a new approach to network administration and management that seeks to simplify and streamline the administration process."
      },
      {
       "q": "This is a logical entity that enables network administrators to manage and dictate how the data plane of switches and routers should handle network traffic.",
@@ -10537,7 +10917,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "The SDN controller is a logical entity that enables network administrators to manage and dictate how the data plane of switches and routers should handle network traffic."
      },
      {
       "q": "This is a standardized request from the SDN controller to define the behavior of the data plane.",
@@ -10549,7 +10930,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "The SDN controller uses southbound APIs to define the behavior of the data planes on downstream switches and routers."
      }
     ]
    },
@@ -10568,7 +10950,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "A flow table matches incoming packets to a particular flow and specifies the functions that are to be performed on the packet."
      },
      {
       "q": "This is a table that triggers a variety of performance-related actions on a flow including the ability to rate-limit the traffic.",
@@ -10581,7 +10964,8 @@ window.COURSES = [
       ],
       "a": [
        4
-      ]
+      ],
+      "why": "A meter table is used to trigger a variety of performance-related actions on a flow including the ability to rate-limit the traffic."
      },
      {
       "q": "This type of SDN, a centralized location is responsible for managing devices throughout the network.",
@@ -10592,7 +10976,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Controller-based SDN uses a centralized location to manage devices throughout the network."
      },
      {
       "q": "In this type of SDN, the devices are programmable by applications running on the device itself or on a server in the network.",
@@ -10603,7 +10988,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "In device-based SDN, the devices are programmable by applications running on the device itself or on a server in the network."
      },
      {
       "q": "This type of SDN uses built-in applications that automate advanced configuration tasks via a guided workflow and user-friendly GUI. No programming skills are required.",
@@ -10614,7 +11000,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Policy-based SDN uses built-in applications that automate advanced configuration tasks via a guided workflow and user-friendly GUI. No programming skills are required."
      }
     ]
    },
@@ -10632,7 +11019,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 13.1.0 - Curriculum Reference: Module 7.2\nThis item is based on information contained in the presentation.\nThere is no such thing as BaaS. Infrastructure as a service (IaaS) is when key network devices such as routers and firewalls are leased from a provider. Wireless as a service (WaaS) is when a provider provides wireless connectivity at a fixed monthly cost."
      },
      {
       "q": "For a data center, what is the difference in the server virtualization data traffic compared with the traditional client-server model?",
@@ -10644,7 +11032,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 13.3.0 - With server virtualization, traffic in a data center contains a considerable amount of data exchanges between virtual servers (referred to as East-West traffic). For the client-server model, the traffic pattern between virtual servers and clients will not change. From a routing perspective, client requests to a virtual server will still be routed to that server."
      },
      {
       "q": "Which component in a traditional infrastructure device provides Layer 2 and Layer 3 functions to create data paths within a network?",
@@ -10656,7 +11045,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 13.4.0 - An infrastructure device contains the control plane and data plane. The control plane contains Layer 2 and Layer 3 route forwarding mechanisms that construct loop-free paths within a network. The data plane of each device is used to forward traffic flows."
      },
      {
       "q": "Which network traffic management technology is a basic element in SDN implementations?",
@@ -10668,7 +11058,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 13.4.0 - OpenFlow was developed at Stanford University to manage traffic between routers, switches, and wireless access points and a controller. It is the original and widely implemented southbound API for SDN.​ OpenStack is a virtualization and orchestration platform available to build scalable cloud environments and provide an infrastructure as a service (IaaS) solution. It is often used with Cisco ACI. IEEE 802.1aq is a replacement to the Spanning Tree Protocol (STP) that allows all paths to be active with multiple equal cost paths.​ Interface to the Routing System uses a fast path protocol to populate the network device routing table.​"
      },
      {
       "q": "Which two technologies are core components of Cisco ACI architecture? (Choose two.)",
@@ -10682,7 +11073,8 @@ window.COURSES = [
       "a": [
        0,
        3
-      ]
+      ],
+      "why": "Topic 13.5.0 - The Cisco ACI architecture contains three core components:\n- Application Network Profile (ANP) - An ANP is a collection of end-point groups (EPG), their connections, and the policies that define those connections.\n- Application Policy Infrastructure Controller (APIC) - APIC is a centralized software controller that manages and operates a scalable ACI clustered fabric.\n- Cisco Nexus 9000 Series switches - Provides an application-aware switching fabric and works with an APIC to manage the virtual and physical network infrastructure.\nOpenFlow enabled switches are required in SDN implementation. Both Interface to the Routing System (I2RS) and Transparent Interconnection of Lots of Links (TRILL) are different approaches developed for network virtualization."
      },
      {
       "q": "Which Cloud computing service would be best for a new organization that cannot afford physical servers and networking equipment and must purchase network services on-demand?",
@@ -10694,7 +11086,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 13.1.0 - Infrastructure as a service (IaaS) provides an environment where users have an on-demand infrastructure that they can install any platform as needed."
      },
      {
       "q": "Which services are provided by a private cloud?",
@@ -10706,7 +11099,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 13.2.0 - Large enterprises typically have their own data center to manage data storage and data processing needs. The data center can be used to serve internal IT needs. In other words, the data center becomes a private cloud, a cloud computing infrastructure just for internal services."
      },
      {
       "q": "What are two reasons an organization might use cloud computing? (Choose two.)",
@@ -10720,7 +11114,8 @@ window.COURSES = [
       "a": [
        2,
        4
-      ]
+      ],
+      "why": "Topic 13.1.0 - A cloud solution is used for many reasons, but some of the common services and reasons to use a cloud-based solution are as follows:\n- access to corporate data through the Internet\n- outsourced services\n- housing for IT equipment, maintenance, and management\n- reduced costs for equipment, electricity, disaster prevention, physical plant (room, cabling, air conditioning, water cooling, etc.), and personnel"
      },
      {
       "q": "What is a characteristic of data flow processing in SDN?",
@@ -10732,7 +11127,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 13.5.0 - In SDN architecture, each data flow through the network must first get permission from the SDN controller. If the controller allows a flow, it computes a route for the flow to take and adds an entry for that flow in each of the switches along the path. Communication between the controller and the switches typically uses an open standard protocol and an API, such as OpenFlow."
      },
      {
       "q": "What are three abstraction layers of a computer system? (Choose three.)",
@@ -10748,7 +11144,8 @@ window.COURSES = [
        0,
        1,
        2
-      ]
+      ],
+      "why": "Topic 13.2.0 - Abstraction layers help describe network protocols within the architecture of a computer system. Each layer uses programming code to interface with the layers above and below. The following abstraction layers make up a computer system:\n- Hardware\n- Firmware\n- Assembler\n- Kernel\n- OS\n- Services"
      },
      {
       "q": "In software defined network architecture, what function is removed from network devices and performed by an SDN controller?",
@@ -10760,7 +11157,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 13.4.0 - In network virtualization, the control plane function of each network device is removed and is performed by a centralized controller. The controller then can communicate control plane functions to each of the network devices. This allows the network devices to focus all resources on forwarding plane functions."
      },
      {
       "q": "Which term describes the data exchanges between virtual servers in a data center?",
@@ -10772,7 +11170,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 13.3.0 - With server virtualization, the data exchanges between virtual servers in a data center is referred to as East-West traffic."
      },
      {
       "q": "How is the control plane modified to operate with network virtualization?",
@@ -10784,7 +11183,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 13.4.0 - In network virtualization design, the control plane function is removed from each network device and is performed by a centralized controller. The centralized controller communicates control plane functions to each network device and each device focuses on forwarding data."
      },
      {
       "q": "Which Cloud computing service would be best for an organization that needs to collaboratively create applications and deliver them over the web?",
@@ -10796,7 +11196,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 13.1.0 - Platform as a service (PaaS) provides a collaborative environment where multiple developers can create software and host an application through a Cloud provider."
      }
     ]
    },
@@ -10901,7 +11302,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Although aspects of other data formats might be embedded in a web page, HTML is the data format used to display web pages."
      },
      {
       "q": "Which of the following describes a key/value pair?",
@@ -10913,7 +11315,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "The key is usually on the left side and it identifies or describes the data. The value on the right is the data itself and can be a character, string, number, list or another type of data."
      },
      {
       "q": "TRUE or FALSE: White space in JSON format is significant and must be correctly formatted.",
@@ -10923,7 +11326,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The correct answer is False: In the JSON data format, white space is not significant. However, for readability JSON is often displayed in an indented format."
      },
      {
       "q": "This data format is a minimalist format that is very easy to read and is considered a superset of another data format.",
@@ -10935,7 +11339,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "YAML is very easy to read and is considered a superset of JSON."
      },
      {
       "q": "This data format is self-descriptive through the use of the <tag>data</tag> structure.",
@@ -10947,7 +11352,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "XML is self-descriptive. It encloses data within a related set of tags."
      }
     ]
    },
@@ -10963,7 +11369,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The correct answer is True: An API is a set of rules describing how one application can interact with another, and the instructions to allow the interaction to occur."
      },
      {
       "q": "Which of the following APIs would be used exclusively between Google and Cisco?",
@@ -10974,7 +11381,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "An API used exclusively between Cisco and Google is a partner API. These are used between a company and its business partners or contractors to facilitate business between them."
      },
      {
       "q": "Which of the following APIs is used by Cisco to provide access to students to complete labs?",
@@ -10986,7 +11394,8 @@ window.COURSES = [
       "a": [
        0
       ],
-      "check": 1
+      "check": 1,
+      "why": "An API that allows others to access computing devices is typically an open or public API."
      },
      {
       "q": "Which of the following APIs would be used exclusively between computing devices within Cisco?",
@@ -10997,7 +11406,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "An API used exclusively within an organization is an internal or private API."
      },
      {
       "q": "Which of the following APIs provides flexible formatting and is the most widely used?",
@@ -11009,7 +11419,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "REST is the most widely used web service API, accounting for over 80% of all the API types used."
      }
     ]
    },
@@ -11031,7 +11442,8 @@ window.COURSES = [
        1,
        2,
        4
-      ]
+      ],
+      "why": "An API is RESTful if it is client-server, stateless, and cacheable."
      },
      {
       "q": "Which of the following is a URL?",
@@ -11043,7 +11455,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "A URL defines the location of a specific resource on the network without the inclusion of any fragments."
      },
      {
       "q": "Which of the following is a URN?",
@@ -11055,7 +11468,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "A URN identifies only the namespace of the resource without reference to the protocol."
      },
      {
       "q": "Which of the following is a URI?",
@@ -11067,7 +11481,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "A URI is inclusive of the URN, the URL, any path information, and any fragments. For example, an URI might jump to a specific location on a web page while a URL would load the top of the web page."
      },
      {
       "q": "Which of the following make up the query portion of a RESTful request? (Choose three.)",
@@ -11082,7 +11497,8 @@ window.COURSES = [
        0,
        1,
        2
-      ]
+      ],
+      "why": "The query portion of an API request includes the data format, authentication key, and query parameters."
      }
     ]
    },
@@ -11103,7 +11519,8 @@ window.COURSES = [
       "a": [
        0,
        5
-      ]
+      ],
+      "why": "API and SNMP are not configuration management tools."
      },
      {
       "q": "Identify the term for the following definition in relationship to configuration management tools: Programmatically performing a task on a system such as configuring an interface or deploying a VLAN.",
@@ -11115,7 +11532,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Automation is typically associated with a tool automatically performing a specific task."
      },
      {
       "q": "Identify the term for the following definition in relationship to configuration management tools: The process of how all automated activities need to happen, such as the order they must be done and what must be completed before another task is begun.",
@@ -11127,7 +11545,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Orchestration is arranging a set of automated tasks that results in a coordinate process or workflow."
      },
      {
       "q": "True or False: Agentless means that the controller or master pushes the configuration to the controlled device.",
@@ -11137,7 +11556,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The correct answer is True: Agentless configuration management is “push-based.” A configuration script is run on the master. The master connects to the device and executes the tasks in the script."
      },
      {
       "q": "Which of the following configuration management tools use Python? (Choose all that apply.)",
@@ -11150,7 +11570,8 @@ window.COURSES = [
       "a": [
        0,
        3
-      ]
+      ],
+      "why": "Ansible and SaltStack use the Python language. Puppet and Chef use Ruby."
      }
     ]
    },
@@ -11168,7 +11589,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "The assurance function in IBN maintains a continuous validation-and-verification loop in order to continuously check that the expressed intent is honored by the network."
      },
      {
       "q": "Which IBN feature enables the network administrator to express the expected networking behavior that will best support the business intent?",
@@ -11180,7 +11602,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "The translation function enables the network administrator to express the expected networking behavior that will best support the business intent."
      },
      {
       "q": "Which IBN feature installs policies that capture intent into the physical and virtual network infrastructure using networkwide automation?",
@@ -11192,7 +11615,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The activation function installs policies that capture intent. These policies are installed into the physical and virtual network infrastructure using networkwide automation."
      },
      {
       "q": "True or False: The underlay limits the number of devices the network administrator must program. It also provides services and alternative forwarding methods not controlled by the underlying physical devices.",
@@ -11202,7 +11626,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "The correct answer is False. The overlay limits the number of devices the network administrator must program. It also provides services and alternative forwarding methods not controlled by the underlying physical devices."
      }
     ]
    },
@@ -11220,7 +11645,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 14.2.0 - JavaScript Object Notation (JSON) is a data format used by applications to store and transport data."
      },
      {
       "q": "What is an architectural constraint to which a true RESTful API web service must adhere?",
@@ -11232,7 +11658,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 14.4.0 - Conforming to the constraints of the REST architecture is generally referred to as being “RESTful”. An API can be considered “RESTful” if it has the following features:\n- Client/server - The client handles the front end and the server handles the back end.\n- Stateless - No client data is stored on the server between requests. The session state is stored on the client.\n- Cacheable - Clients can cache responses locally to improve performance."
      },
      {
       "q": "In the RESTful API request example, http://www.mapquestapi.com/directions/v2/route?outFormat=json&key=KEY&from=San+Jose,Ca&to=Monterey,Ca, which term describes the component directions/v2/route?",
@@ -11244,7 +11671,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 14.4.0 - In this sample API request, the different components are as follows:\n- API Server - the MapQuest API server, ht​tp://ww​w.mapquestapi.com\n- Resources - the MapQuest directions API, directions/v2/route\n- Query - the data format and information the client is requesting from the API service, include these:\n- Format - format JSON is requested\n- Key - authentication key, here it is KEY\n- Parameters - information pertaining to the request, in this example, \"from=San+Jose,Ca\" and \"to=Monterey,Ca\""
      },
      {
       "q": "Which statement describes an API?",
@@ -11256,7 +11684,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 14.3.0 - An application programming interface (API) is a set of functions and procedures to allow communication among applications. Typically, a service application provides the API to allow client applications to access the data of the service application."
      },
      {
       "q": "Which term describes the process of managing configuration changes of network devices in an orderly fashion?",
@@ -11267,8 +11696,9 @@ window.COURSES = [
        "Version control"
       ],
       "a": [
-       3
-      ]
+       2
+      ],
+      "why": "Topic 14.5.0 - Configuration management tools typically include automation and orchestration. Automation is automatically performing a task on a system. Arranging the automated tasks into a coordinated process or workflow is called orchestration."
      },
      {
       "q": "Which web service API can use multiple data formats including JSON, XML, and YAML?",
@@ -11280,7 +11710,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 14.3.0 - REST API can use multiple data formats including JSON, XML, YAML, and others. Both SOAP and XML-RPC use XML format. JSON-RPC uses JSON format."
      },
      {
       "q": "What are two reasons that most RESTful APIs require a key in the request? (Choose two.)",
@@ -11294,7 +11725,8 @@ window.COURSES = [
       "a": [
        0,
        2
-      ]
+      ],
+      "why": "Topic 14.4.0 - Many RESTful APIs, including public APIs, require a key. The reasons an API provider may require a key include the following:\n- to authenticate the source to make sure it is authorized to use the API\n- to limit the number of people using the API\n- to better capture and track the data being requested by users\n- to gather information on the people using the API"
      },
      {
       "q": "What is a difference between the XML and HTML data formats?",
@@ -11306,7 +11738,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 14.2.0 - XML is a human readable data structure used to store, transfer, and read data by applications. Like HTML, XML uses a related set of tags to enclose data. However, unlike HTML, XML does not use predefined tags or a standard document structure, but rather it uses self-descriptive tags and structure."
      },
      {
       "q": "A programmer is using Ansible as the configuration management tool. Which term is used to describe a set of instructions for execution?",
@@ -11318,7 +11751,8 @@ window.COURSES = [
       ],
       "a": [
        2
-      ]
+      ],
+      "why": "Topic 14.5.0 - Ansible uses the name Playbook to describe the set of instructions to be executed."
      },
      {
       "q": "Which term is used to describe a set of instructions for execution by the configuration management tool Chef?",
@@ -11330,7 +11764,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 14.5.0 - The configuration management tool Chef uses the name Cookbook to describe the set of instructions to be executed."
      },
      {
       "q": "Which two configuration management tools are developed using Python? (Choose two.)",
@@ -11344,7 +11779,8 @@ window.COURSES = [
       "a": [
        1,
        3
-      ]
+      ],
+      "why": "Topic 14.5.0 - Ansible and SaltStack are configuration management tools developed using Python. Chef and Puppet are configuration management tools developed using Ruby. Ruby is typically considered a more difficult language to learn than Python. NETCONF is a network management protocol."
      },
      {
       "q": "Which function of the Cisco intent-based networking system (IBNS) enables network operators to express the expected networking behavior that will best support the business intent?",
@@ -11356,7 +11792,8 @@ window.COURSES = [
       ],
       "a": [
        1
-      ]
+      ],
+      "why": "Topic 14.6.0 - The translation feature of Cisco IBNS enables network operators to express the expected network behavior that will best support the business intent."
      },
      {
       "q": "Which types of APIs are suitable for the data communication between a travel website and a hotel chain inquiring about room availability data?",
@@ -11368,7 +11805,8 @@ window.COURSES = [
       ],
       "a": [
        3
-      ]
+      ],
+      "why": "Topic 14.3.0 - Application APIs are categorized as follows:\n- Open APIs or Public APIs - publicly available and can be used with no restrictions\n- Internal or Private APIs - used by an organization or company to access data and services for internal use only\n- Partner APIs - used between a company and its business partners or contractors to facilitate business between them"
      },
      {
       "q": "Which characters are used to enclose a JSON key?",
@@ -11380,7 +11818,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 14.2.0 - JSON keys are on the left side of the colon. They need to be wrapped in double quotation marks, as in \"key\", and can be any valid string."
      },
      {
       "q": "Which character is used to separate JSON key/value pairs?",
@@ -11392,7 +11831,8 @@ window.COURSES = [
       ],
       "a": [
        0
-      ]
+      ],
+      "why": "Topic 14.2.0 - Each key/value pair in a series of key/value pairs is separated by a comma, so the middle of a JSON looks like this \"key\": \"value\", \"key\": \"value\"."
      }
     ]
    }

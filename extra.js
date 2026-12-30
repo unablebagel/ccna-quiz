@@ -1764,3 +1764,8606 @@ addExam(9, {
     },
   ],
 });
+
+// ---------- ENSA additions (synced from NetAcad) ----------
+const addEnsaExam = (after, exam) => {
+  const { quizzes } = COURSES.find(c => c.course === "ENSA");
+  const next = quizzes.findIndex(z => z.module.startsWith(`Module ${after + 1}:`));
+  quizzes.splice(next < 0 ? quizzes.length : next, 0, exam);
+};
+
+// Insert 2.2.3 Check Your Understanding - The Wildcard Masks inside Module 2 (before 2.7 Module Quiz).
+(() => {
+  const { quizzes } = COURSES.find(c => c.course === "ENSA");
+  const idx = quizzes.findIndex(z => z.title === "2.7 Module Quiz");
+  quizzes.splice(idx < 0 ? quizzes.length : idx, 0, {
+  "module": "Module 2: Single-Area OSPFv2 Configuration",
+  "title": "2.2.3 Check Your Understanding - The Wildcard Masks",
+  "questions": [
+    {
+      "n": 1,
+      "q": "Calculate the decimal subnet mask and OSPF wildcard mask for the network 10.0.0.0/8.",
+      "o": [
+        "255.0.0.0 and 0.255.255.255",
+        "255.0.0.0 and 0.0.0.255",
+        "255.255.0.0 and 0.0.255.255",
+        "255.255.255.0 and 0.0.0.255"
+      ],
+      "a": [
+        0
+      ],
+      "why": "A /8 prefix has subnet mask 255.0.0.0. Subtracting from 255.255.255.255 gives wildcard mask 0.255.255.255."
+    },
+    {
+      "n": 2,
+      "q": "Calculate the decimal subnet mask and OSPF wildcard mask for the network 172.16.0.0/16.",
+      "o": [
+        "255.255.0.0 and 0.0.255.255",
+        "255.255.0.0 and 0.255.255.255",
+        "255.255.255.0 and 0.0.0.255",
+        "255.255.128.0 and 0.0.127.255"
+      ],
+      "a": [
+        0
+      ],
+      "why": "A /16 prefix has subnet mask 255.255.0.0. Subtracting from 255.255.255.255 gives wildcard mask 0.0.255.255."
+    },
+    {
+      "n": 3,
+      "q": "Calculate the decimal subnet mask and OSPF wildcard mask for the network 192.168.10.0/24.",
+      "o": [
+        "255.255.255.0 and 0.0.0.255",
+        "255.255.255.0 and 0.0.0.0",
+        "255.255.255.128 and 0.0.0.127",
+        "255.255.255.255 and 0.0.0.0"
+      ],
+      "a": [
+        0
+      ],
+      "why": "A /24 prefix has subnet mask 255.255.255.0. Subtracting from 255.255.255.255 gives wildcard mask 0.0.0.255."
+    },
+    {
+      "n": 4,
+      "q": "Calculate the decimal subnet mask and OSPF wildcard mask for the network 192.168.1.64/26.",
+      "o": [
+        "255.255.255.192 and 0.0.0.63",
+        "255.255.255.192 and 0.0.0.64",
+        "255.255.255.224 and 0.0.0.31",
+        "255.255.255.128 and 0.0.0.127"
+      ],
+      "a": [
+        0
+      ],
+      "why": "A /26 prefix has subnet mask 255.255.255.192. Subtracting 192 from 255 gives 63, so the wildcard mask is 0.0.0.63."
+    },
+    {
+      "n": 5,
+      "q": "Calculate the decimal subnet mask and OSPF wildcard mask for the network 172.16.10.32/27.",
+      "o": [
+        "255.255.255.224 and 0.0.0.31",
+        "255.255.255.224 and 0.0.0.32",
+        "255.255.255.240 and 0.0.0.15",
+        "255.255.255.192 and 0.0.0.63"
+      ],
+      "a": [
+        0
+      ],
+      "why": "A /27 prefix has subnet mask 255.255.255.224. Subtracting 224 from 255 gives 31, so the wildcard mask is 0.0.0.31."
+    },
+    {
+      "n": 6,
+      "q": "Calculate the decimal subnet mask and OSPF wildcard mask for the network 10.1.1.16/28.",
+      "o": [
+        "255.255.255.240 and 0.0.0.15",
+        "255.255.255.240 and 0.0.0.16",
+        "255.255.255.248 and 0.0.0.7",
+        "255.255.255.224 and 0.0.0.31"
+      ],
+      "a": [
+        0
+      ],
+      "why": "A /28 prefix has subnet mask 255.255.255.240. Subtracting 240 from 255 gives 15, so the wildcard mask is 0.0.0.15."
+    },
+    {
+      "n": 7,
+      "q": "Calculate the decimal subnet mask and OSPF wildcard mask for the point-to-point link 10.10.10.4/30.",
+      "o": [
+        "255.255.255.252 and 0.0.0.3",
+        "255.255.255.252 and 0.0.0.4",
+        "255.255.255.248 and 0.0.0.7",
+        "255.255.255.255 and 0.0.0.0"
+      ],
+      "a": [
+        0
+      ],
+      "why": "A /30 prefix has subnet mask 255.255.255.252. Subtracting 252 from 255 gives 3, so the wildcard mask is 0.0.0.3."
+    },
+    {
+      "n": 8,
+      "q": "Calculate the decimal subnet mask and OSPF wildcard mask for a single host interface 192.168.1.1/32.",
+      "o": [
+        "255.255.255.255 and 0.0.0.0",
+        "255.255.255.255 and 0.0.0.1",
+        "255.255.255.0 and 0.0.0.255",
+        "0.0.0.0 and 255.255.255.255"
+      ],
+      "a": [
+        0
+      ],
+      "why": "A /32 host route has subnet mask 255.255.255.255 and wildcard mask 0.0.0.0 (matching all 32 bits exactly)."
+    }
+  ]
+});
+})();
+
+addEnsaExam(2, {
+  "module": "OSPF Concepts and Configuration Exam",
+  "title": "OSPF Concepts and Configuration Exam",
+  "questions": [
+    {
+      "n": 1,
+      "q": "What will an OSPF router prefer to use first as a router ID?",
+      "o": [
+        "any IP address that is configured using the router-id command",
+        "a loopback interface that is configured with the highest IP address on the router",
+        "the highest active interface IP that is configured on the router",
+        "the highest active interface that participates in the routing process because of a specifically configured network statement"
+      ],
+      "a": [
+        0
+      ],
+      "why": "The first preference for an OSPF router ID is an explicitly configured 32-bit address. This address is not included in the routing table and is not defined by the network command. If a router ID that is configured through the router-id command is not available, OSPF routers next use the highest IP address available on a loopback interface, as loopbacks used as router IDs are also not routable addresses. Lacking either of these alternatives, an OSPF router will use the highest IP address from its active physical interfaces."
+    },
+    {
+      "n": 2,
+      "q": "Match the description to the term.",
+      "match": [
+        [
+          "This is where the details of the neighboring routers can be found.",
+          "Adjacency database"
+        ],
+        [
+          "This is the algorithm used by OSPF.",
+          "Shortest Path First"
+        ],
+        [
+          "All the routers are in the backbone area.",
+          "Single-area OSPF"
+        ],
+        [
+          "This is where you can find the topology table.",
+          "Link-state database"
+        ]
+      ]
+    },
+    {
+      "n": 3,
+      "q": "Match the OSPF state with the order in which it occurs.",
+      "match": [
+        [
+          "second state",
+          "Init state"
+        ],
+        [
+          "seventh state",
+          "Full state"
+        ],
+        [
+          "fifth state",
+          "Exchange state"
+        ],
+        [
+          "first state",
+          "Down state"
+        ],
+        [
+          "fourth state",
+          "Exstart state"
+        ],
+        [
+          "third state",
+          "Two-way state"
+        ],
+        [
+          "sixth state",
+          "Loading state"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "q": "What are the two purposes of an OSPF router ID? (Choose two.)",
+      "o": [
+        "to facilitate the establishment of network convergence",
+        "to uniquely identify the router within the OSPF domain",
+        "to facilitate the transition of the OSPF neighbor state to Full",
+        "to facilitate router participation in the election of the designated router",
+        "to enable the SPF algorithm to determine the lowest cost path to remote networks"
+      ],
+      "a": [
+        1,
+        3
+      ],
+      "why": "OSPF router ID does not contribute to SPF algorithm calculations, nor does it facilitate the transition of the OSPF neighbor state to Full. Although the router ID is contained within OSPF messages when router adjacencies are being established, it has no bearing on the actual convergence process."
+    },
+    {
+      "n": 5,
+      "q": "In an OSPFv2 configuration, what is the effect of entering the command network 192.168.1.1 0.0.0.0 area 0?",
+      "o": [
+        "It changes the router ID of the router to 192.168.1.1.",
+        "It enables OSPF on all interfaces on the router.",
+        "It tells the router which interface to turn on for the OSPF routing process.",
+        "It allows all 192.168.1.0 networks to be advertised."
+      ],
+      "a": [
+        2
+      ],
+      "why": "Entering the command network 192.168.1.1 0.0.0.0 area 0 will turn on only the interface with that IP address for OSPF routing. It does not change the router ID. Instead, OSPF will use the network that is configured on that interface."
+    },
+    {
+      "n": 6,
+      "q": "What is the reason for a network engineer to alter the default reference bandwidth parameter when configuring OSPF?",
+      "o": [
+        "to more accurately reflect the cost of links greater than 100 Mb/s",
+        "to increase the speed of the link",
+        "to force that specific link to be used in the destination route",
+        "to enable the link for OSPF routing"
+      ],
+      "a": [
+        0
+      ],
+      "why": "By default, Fast Ethernet, Gigabit, and 10 Gigabit Ethernet interfaces all have a cost of 1. Altering the default reference bandwidth alters the cost calculation, allowing each speed to be more accurately reflected in the cost."
+    },
+    {
+      "n": 7,
+      "q": "A network engineer has manually configured the hello interval to 15 seconds on an interface of a router that is running OSPFv2. By default, how will the dead interval on the interface be affected?",
+      "o": [
+        "The dead interval will now be 15 seconds.",
+        "The dead interval will now be 30 seconds.",
+        "The dead interval will now be 60 seconds.",
+        "The dead interval will not change from the default value."
+      ],
+      "a": [
+        2
+      ],
+      "why": "Cisco IOS automatically modifies the dead interval to four times the hello interval."
+    },
+    {
+      "n": 8,
+      "q": "Refer to the exhibit. A network administrator has configured the OSPF timers to the values that are shown in the graphic. What is the result of having those manually configured timers?",
+      "img": "images/ensa-cp1-q8.png",
+      "alt": "Exhibit for question 8",
+      "o": [
+        "The R1 dead timer expires between hello packets from R2.",
+        "R1 automatically adjusts its own timers to match the R2 timers.",
+        "The hello timer on R2 expires every ten seconds.",
+        "The neighbor adjacency has formed."
+      ],
+      "a": [
+        0
+      ],
+      "why": "The dead timer (20 seconds) on R1 expires before the next hello packet from R2 (25 seconds)."
+    },
+    {
+      "n": 9,
+      "q": "Refer to the exhibit. Which three statements describe the results of the OSPF election process of the topology that is shown in the exhibit? (Choose three.)",
+      "img": "images/ensa-cp1-q9.png",
+      "alt": "Exhibit for question 9",
+      "o": [
+        "R2 will be elected DR.",
+        "R1 will be elected BDR.",
+        "R3 will be elected BDR.",
+        "The R4 router ID is 172.16.1.1.",
+        "The R4 FastEthernet 0/0 priority is 128.",
+        "The router ID on R2 is the loopback interface."
+      ],
+      "a": [
+        0,
+        2,
+        3
+      ],
+      "why": "R2 will be elected DR because it has the highest priority of 255, all of the others have a priority of 1. R3 will be elected BDR because it has the numerically highest router-ID of 192.168.1.4. The R4 router-ID is 172.16.1.1 because it is the IPv4 address attached to the loopback 0 interface."
+    },
+    {
+      "n": 10,
+      "q": "By default, what is the OSPF cost for any link with a bandwidth of 100 Mb/s or greater?",
+      "o": [
+        "1",
+        "100",
+        "10000",
+        "100000000"
+      ],
+      "a": [
+        0
+      ],
+      "why": "OSPF uses the formula: Cost = 100,000,000 / bandwidth. Because OSPF will only use integers as cost, any bandwidth of 100 Mb/s or greater will all equal a cost of 1."
+    },
+    {
+      "n": 11,
+      "q": "Refer to the exhibit. Suppose that routers B, C, and D have a default priority, and router A has a priority 0. Which conclusion can be drawn from the DR/BDR election process?​",
+      "img": "images/ensa-cp1-q11.png",
+      "alt": "Exhibit for question 11",
+      "o": [
+        "Router A will become the DR and router D will become the BDR.​",
+        "If the DR fails, the new DR will be router B.",
+        "If a new router with a higher priority is added to this network, it will become the DR.",
+        "If the priority of router C is changed to 255, then it will become the DR."
+      ],
+      "a": [
+        1
+      ],
+      "why": "If the priority is set to 0, the router is not capable of becoming the DR, so router A cannot be the DR. OSPF DR and BDR elections are not preemptive. If a new router with a higher priority or higher router ID is added to the network after the DR and BDR election, the newly added router does not take over the DR or the BDR role.​"
+    },
+    {
+      "n": 12,
+      "q": "What is used to facilitate hierarchical routing in OSPF?",
+      "o": [
+        "autosummarization",
+        "the use of multiple areas",
+        "frequent SPF calculations",
+        "the election of designated routers"
+      ],
+      "a": [
+        1
+      ],
+      "why": "OSPF supports the concept of areas to prevent larger routing tables, excessive SPF calculations, and large LSDBs. Only routers within an area share link-state information. This allows OSPF to scale in a hierarchical fashion with all areas that connect to a backbone area."
+    },
+    {
+      "n": 13,
+      "q": "Refer to the exhibit. If no router ID was manually configured, what would router Branch1 use as its OSPF router ID?",
+      "img": "images/ensa-cp1-q13.gif",
+      "alt": "Exhibit for question 13",
+      "o": [
+        "10.0.0.1",
+        "10.1.0.1",
+        "192.168.1.100",
+        "209.165.201.1"
+      ],
+      "a": [
+        2
+      ],
+      "why": "In OSPFv2, a Cisco router uses a three-tier method to derive its router ID. The first choice is the manually configured router ID with the router-id command. If the router ID is not manually configured, the router will choose the highest IPv4 address of the configured loopback interfaces. Finally if no loopback interfaces are configured, the router chooses the highest active IPv4 address of its physical interfaces."
+    },
+    {
+      "n": 14,
+      "q": "An OSPF router has three directly connected networks; 172.16.0.0/16, 172.16.1.0/16, and 172.16.2.0/16. Which OSPF network command would advertise only the 172.16.1.0 network to neighbors?",
+      "o": [
+        "router(config-router)# network 172.16.1.0 0.0.255.255 area 0",
+        "router(config-router)# network 172.16.0.0 0.0.15.255 area 0",
+        "router(config-router)# network 172.16.1.0 255.255.255.0 area 0",
+        "router(config-router)# network 172.16.1.0 0.0.0.0 area 0"
+      ],
+      "a": [
+        2
+      ],
+      "why": "To advertise only the 172.16.1.0/16 network the wildcard mask used in the network command must match the first 16-bits exactly. To match bits exactly, a wildcard mask uses a binary zero. This means that the first 16-bits of the wildcard mask must be zero. The low order 16-bits can all be set to 1."
+    },
+    {
+      "n": 15,
+      "q": "Refer to the exhibit. If the switch reboots and all routers have to re-establish OSPF adjacencies, which routers will become the new DR and BDR?",
+      "img": "images/ensa-cp1-q15.gif",
+      "alt": "Exhibit for question 15",
+      "o": [
+        "Router R4 will become the DR and router R1 will become the BDR.",
+        "Router R2 will become the DR and router R3 will become the BDR.",
+        "Router R1 will become the DR and router R2 will become the BDR.",
+        "Router R4 will become the DR and router R3 will become the BDR."
+      ],
+      "a": [
+        0
+      ],
+      "why": "OSPF elections of a DR are based on the following in order of precedence:\n- highest pritority from 1 -255 (0 = never a DR)\n- highest router ID\n- highest IP address of a loopback or active interface in the absence of a manually configured router ID. Loopback IP addresses take higher precedence than other interfaces.In this case routers R4 and R1 have the highest router priority. Between the two, R3 has the higher router ID. Therefore, R4 will become the DR and R1 will become the BDR."
+    },
+    {
+      "n": 16,
+      "q": "Refer to the exhibit. What is the OSPF cost to reach the router A LAN 172.16.1.0/24 from B?",
+      "img": "images/ensa-cp1-q16.png",
+      "alt": "Exhibit for question 16",
+      "o": [
+        "782",
+        "74",
+        "128",
+        "65"
+      ],
+      "a": [
+        3
+      ],
+      "why": "The formula used to calculate the OSPF cost is as follows:\nCost = reference bandwidth / interface bandwidth\nThe default reference bandwidth is 10^8 (100,000,000); therefore, the formula is\nCost = 100,000,000 bps / interface bandwidth in bps\nThus the cost to reach the A LAN 172.16.1.0/24 from B is as follows:\nSerial link (1544 Kbps) from B to A cost => 100,000,000 / 1,544,000 = 64\nGigabit Ethernet link on A cost => 100,000,000 / 1,000,000,000 = 1\nTotal cost to reach 172.16.1.0/24 = 64 + 1 = 65"
+    },
+    {
+      "n": 17,
+      "q": "What command would be used to determine if a routing protocol-initiated relationship had been made with an adjacent router?",
+      "o": [
+        "ping",
+        "show ip protocols",
+        "show ip ospf neighbor",
+        "show ip interface brief"
+      ],
+      "a": [
+        2
+      ],
+      "why": "While the show ip interface brief and ping commands can be used to determine if Layer 1, 2, and 3 connectivity exists, neither command can be used to determine if a particular OSPF or EIGRP-initiated relationship has been made. The show ip protocols command is useful in determining the routing parameters such as timers, router ID, and metric information associated with a specific routing protocol. The show ip ospf neighbor command shows if two adjacent routers have exchanged OSPF messages in order to form a neighbor relationship."
+    },
+    {
+      "n": 18,
+      "q": "After modifying the router ID on an OSPF router, what is the preferred method to make the new router ID effective?",
+      "o": [
+        "HQ# copy running-config startup-config",
+        "HQ# clear ip ospf process",
+        "HQ# clear ip route *",
+        "HQ# resume"
+      ],
+      "a": [
+        1
+      ],
+      "why": "To modify a router-id on an OSPF-enabled router, it is necessary to reset the OSPF routing process by entering either the clear ip ospf process command or the reload command."
+    },
+    {
+      "n": 19,
+      "q": "A network technician issues the following commands when configuring a router:\nR1(config)# router ospf 11\nR1(config-router)# network 10.10.10.0 0.0.0.255 area 0\nWhat does the number 11 represent?",
+      "o": [
+        "the autonomous system number to which R1 belongs",
+        "the area number where R1 is located",
+        "the cost of the link to R1",
+        "the OSPF process ID on R1",
+        "the administrative distance that is manually assigned to R1"
+      ],
+      "a": [
+        3
+      ],
+      "why": "There is no autonomous system number to configure on OSPF. The area number is located at the end of the network statement. The cost of a link can be modified in the interface configuration mode. The process ID is local to the router."
+    },
+    {
+      "n": 20,
+      "q": "Refer to the exhibit. On which router or routers would a default route be statically configured in a corporate environment that uses single area OSPF as the routing protocol?",
+      "img": "images/ensa-cp1-q20.png",
+      "alt": "Exhibit for question 20",
+      "o": [
+        "ISP",
+        "R0-A",
+        "ISP and R0-A",
+        "R0-A, R0-B, and R0-C",
+        "R0-B and R0-C",
+        "ISP, R0-A, R0-B, and R0-C"
+      ],
+      "a": [
+        1
+      ],
+      "why": "The default route is applied to the router that connects to the Internet, or R0-A. R0-A then distributes that default route using the OSPF routing protocol."
+    },
+    {
+      "n": 21,
+      "q": "Refer to the exhibit. Which command did an administrator issue to produce this output?",
+      "img": "images/ensa-cp1-q21.jpg",
+      "alt": "Exhibit for question 21",
+      "o": [
+        "R1# show ip ospf",
+        "R1# show ip ospf neighbor",
+        "R1# show ip ospf interface serial0/0/1",
+        "R1# show ip route ospf"
+      ],
+      "a": [
+        2
+      ]
+    },
+    {
+      "n": 22,
+      "q": "Which command is used to verify that OSPF is enabled and also provides a list of the networks that are being advertised by the network?​",
+      "o": [
+        "show ip protocols",
+        "show ip ospf interface",
+        "show ip interface brief",
+        "show ip route ospf"
+      ],
+      "a": [
+        0
+      ],
+      "why": "The command show ip ospf interface verifies the active OSPF interfaces. The command show ip interface brief is used to check that the interfaces are operational. The command show ip route ospf displays the entries that are learned via OSPF in the routing table. The command show ip protocols checks that OSPF is enabled and lists the networks that are advertised."
+    },
+    {
+      "n": 23,
+      "q": "Which command will a network engineer issue to verify the configured hello and dead timer intervals on a point-to-point WAN link between two routers that are running OSPFv2?",
+      "o": [
+        "show ip ospf neighbor",
+        "show ip ospf interface serial 0/0/0",
+        "show ipv6 ospf interface serial 0/0/0",
+        "show ip ospf interface fastethernet 0/1"
+      ],
+      "a": [
+        1
+      ],
+      "why": "The show ip ospf interface serial 0/0/0 command will display the configured hello and dead timer intervals on a point-to-point serial WAN link between two OSPFv2 routers. The show ipv6 ospf interface serial 0/0/0 command will display the configured hello and dead timer intervals on a point-to-point serial link between two OSPFv3 routers. The show ip ospf interface fastethernet 0/1 command will display the configured hello and dead timer intervals on a multiaccess link between two (or more) OSPFv2 routers. The show ip ospf neighbor command will display the dead interval elapsed time since the last hello message was received, but does not show the configured value of the timer."
+    },
+    {
+      "n": 24,
+      "q": "What is a benefit of multiarea OSPF routing?",
+      "o": [
+        "Topology changes in one area do not cause SPF recalculations in other areas.",
+        "Automatic route summarization occurs by default between areas.",
+        "Routers in all areas share the same link-state database and have a complete picture of the entire network.",
+        "A backbone area is not required."
+      ],
+      "a": [
+        0
+      ],
+      "why": "With multiarea OSPF, only routers within an area share the same link-state database. Changes to the network topology in one area do not impact other areas, which reduces the number of SPF algorithm calculations and the of link-state databases."
+    },
+    {
+      "n": 25,
+      "q": "Refer to the exhibit. A network administrator has configured OSPFv2 on the two Cisco routers but PC1 is unable to connect to PC2. What is the most likely problem?",
+      "img": "images/ensa-cp1-q25.png",
+      "alt": "Exhibit for question 25",
+      "o": [
+        "Interface S0/0 is configured as a passive-interface on router R2.",
+        "Interface s0/0 has not been activated for OSPFv2 on router R2.",
+        "Interface Fa0/0 is configured as a passive-interface on router R2.",
+        "Interface Fa0/0 has not been activated for OSPFv2 on router R2."
+      ],
+      "a": [
+        3
+      ],
+      "why": "If a LAN network is not advertised using OSPFv2, a remote network will not be reachable. The output displays a successful neighbor adjacency between router R1 and R2 on the interface S0/0 of both routers."
+    },
+    {
+      "n": 26,
+      "q": "What indicates to a link-state router that a neighbor is unreachable?",
+      "o": [
+        "if the router no longer receives routing updates",
+        "if the router no longer receives hello packets",
+        "if the router receives an update with a hop count of 16",
+        "if the router receives an LSP with previously learned information"
+      ],
+      "a": [
+        1
+      ],
+      "why": "OSPF routers send hello packets to monitor the state of a neighbor. When a router stops receiving hello packets from a neighbor, that neighbor is considered unreachable and the adjacency is broken."
+    },
+    {
+      "n": 27,
+      "q": "Match each OSPF packet type to how it is used by a router.",
+      "match": [
+        [
+          "establish and maintain adjacencies",
+          "hello packet"
+        ],
+        [
+          "advertise new information",
+          "link-state update packet"
+        ],
+        [
+          "compare local topology to that sent by another router",
+          "database description packet"
+        ],
+        [
+          "query another router for additional information",
+          "link-state request packet"
+        ]
+      ]
+    },
+    {
+      "n": 28,
+      "q": "Which OSPF data structure is identical on all OSPF routers that share the same area?",
+      "o": [
+        "adjacency database",
+        "link-state database",
+        "routing table",
+        "forwarding database"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Regardless of which OSPF area a router resides in, the adjacency database, routing table, and forwarding database are unique for each router. The link-state database lists information about all other routers within an area and is identical across all OSPF routers participating in that area."
+    },
+    {
+      "n": 29,
+      "q": "PT Activity\nOpen the PT Activity. Perform the tasks in the activity instructions and then answer the question.\nWhich task has to be performed on Router 1 for it to establish an OSPF adjacency with Router 2?",
+      "file": "files/ensa-cp1-q29.pka",
+      "o": [
+        "Issue the clear ip ospf process command.",
+        "Remove the passive interface command from interface FastEthernet 0/0.",
+        "Add the network 10.0.1.0 0.0.0.255 area 0 command to the OSPF process.",
+        "Change the subnet mask of interface FastEthernet 0/0 to 255.255.255.0."
+      ],
+      "a": [
+        3
+      ],
+      "why": "Each interface on the link connecting the OSPF routers must be in the same subnet for an adjacency to be established. The IP address subnet mask on FastEthernet interface 0/0 must be changed to 255.255.255.0. The FastEthernet interface 0/0 is not passive. The 10.0.1.0/24 network is only connected to Router2 so should not be advertised by Router1. The clear ip ospf process command will start the OPSF process on Router1 but will not cause an adjacency to be established if the subnet mask mismatch on the connecting interfaces still exists."
+    },
+    {
+      "n": 30,
+      "q": "Which step does an OSPF-enabled router take immediately after establishing an adjacency with another router?",
+      "o": [
+        "chooses the best path",
+        "builds the topology table",
+        "executes the SPF algorithm",
+        "exchanges link-state advertisements"
+      ],
+      "a": [
+        3
+      ],
+      "why": "The OSPF operation steps are as follows:\n- Establish neighbor adjacencies\n- Exchange link-state advertisements\n- Build the topology table\n- Execute the SPF algorithm\n- Choose the best route"
+    },
+    {
+      "n": 31,
+      "q": "To establish a neighbor adjacency two OSPF routers will exchange hello packets. Which two values in the hello packets must match on both routers? (Choose two.)",
+      "o": [
+        "router ID",
+        "hello interval",
+        "dead interval",
+        "router priority",
+        "list of neighbors"
+      ],
+      "a": [
+        1,
+        2
+      ],
+      "why": "The hello and dead interval timers contained in a hello packet must be the same on neighboring routers in order to form an adjacency."
+    },
+    {
+      "n": 32,
+      "q": "Which three OSPF states are involved when two routers are forming an adjacency? (Choose three.)",
+      "o": [
+        "Init",
+        "Down",
+        "ExStart",
+        "Loading",
+        "Two-way",
+        "Exchange"
+      ],
+      "a": [
+        0,
+        1,
+        4
+      ],
+      "why": "OSPF operation progresses through 7 states for establishing neighboring router adjacency, exchanging routing information, calculating the best routes, and reaching convergence. The Down, Init, and Two-way states are involved in the phase of neighboring router adjacency establishment."
+    },
+    {
+      "n": 33,
+      "q": "What is the format of the router ID on an OSPF-enabled router?",
+      "o": [
+        "a character string with no space",
+        "a 32-bit number formatted like an IPv4 address",
+        "a unique phrase with no more than 16 characters",
+        "a unique router host name that is configured on the router",
+        "an 8-bit number with a decimal value between 0 and 255"
+      ],
+      "a": [
+        1
+      ],
+      "why": "A router ID is a 32-bit number formatted like an IPv4 address and assigned in order to uniquely identify a router among OSPF peers."
+    },
+    {
+      "n": 34,
+      "q": "In an OSPF network when are DR and BDR elections required?",
+      "o": [
+        "when all the routers in an OSPF area cannot form adjacencies",
+        "when the two adjacent neighbors are in two different networks",
+        "when the routers are interconnected over a common Ethernet network",
+        "when the two adjacent neighbors are interconnected over a point-to-point link"
+      ],
+      "a": [
+        2
+      ],
+      "why": "When the routers are interconnected over a common Ethernet network, then a designated router (DR) and a backup DR (BDR) must be elected."
+    },
+    {
+      "n": 35,
+      "q": "What is the default router priority value for all Cisco OSPF routers?",
+      "o": [
+        "0",
+        "1",
+        "10",
+        "255"
+      ],
+      "a": [
+        1
+      ],
+      "why": "The router priority value is used in a DR/BDR election. The default priority for all OSPF routers is 1 but it can be manually altered to any value 0 to 255."
+    },
+    {
+      "n": 36,
+      "q": "Which type of OSPFv2 packet contains an abbreviated list of the LSDB of a sending router and is used by receiving routers to check against the local LSDB?",
+      "o": [
+        "link-state update",
+        "link-state request",
+        "database description",
+        "link-state acknowledgment"
+      ],
+      "a": [
+        2
+      ],
+      "why": "The database description (DBD) packet contains an abbreviated list of the LSDB sent by a neighboring router and is used by receiving routers to check against the local LSDB."
+    },
+    {
+      "n": 37,
+      "q": "When an OSPF network is converged and no network topology change has been detected by a router, how often will LSU packets be sent to neighboring routers?",
+      "o": [
+        "every 5 minutes",
+        "every 10 minutes",
+        "every 30 minutes",
+        "every 60 minutes"
+      ],
+      "a": [
+        2
+      ],
+      "why": "After all LSRs have been satisfied for a given router, the adjacent routers are considered synchronized and in a full state. Updates (LSUs) are sent to neighbors only under the following conditions:\n- when a network topology change is detected (incremental updates)\n- every 30 minutes"
+    },
+    {
+      "n": 38,
+      "q": "What is the recommended Cisco best practice for configuring an OSPF-enabled router so that each router can be easily identified when troubleshooting routing issues?",
+      "o": [
+        "Use the highest IP address assigned to an active interface participating in the routing process.",
+        "Configure a value using the router-id command.",
+        "Use the highest active interface IP address that is configured on the router.",
+        "Use a loopback interface configured with the highest IP address on the router."
+      ],
+      "a": [
+        1
+      ],
+      "why": "A Cisco router is assigned a router ID to uniquely identify it. It can be automatically assigned and take the value of the highest configured IP address on any interface, the value of a specifically-configured loopback address, or the value assigned (which is in the exact form of an IP address) using the router-id command. Cisco recommends using the router-id command."
+    },
+    {
+      "n": 39,
+      "q": "Which step in the link-state routing process is described by a router running an algorithm to determine the best path to each destination?",
+      "o": [
+        "executing the SPF algorithm",
+        "choosing the best route",
+        "load balancing equal-cost paths",
+        "declaring a neighbor to be inaccessible"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 40,
+      "q": "Which step in the link-state routing process is described by a router inserting best paths into the routing table?",
+      "o": [
+        "choosing the best route",
+        "executing the SPF algorithm",
+        "load balancing equal-cost paths",
+        "declaring a neighbor to be inaccessible"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 41,
+      "q": "Which step in the link-state routing process is described by a router sending Hello packets out all of the OSPF-enabled interfaces?",
+      "o": [
+        "establishing neighbor adjacencies",
+        "exchanging link-state advertisements",
+        "electing the designated router",
+        "injecting the default route"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 42,
+      "q": "Which step in the link-state routing process is described by a router flooding link-state and cost information about each directly connected link?",
+      "o": [
+        "exchanging link-state advertisements",
+        "building the topology table",
+        "injecting the default route",
+        "selecting the router ID"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 43,
+      "q": "Which step in the link-state routing process is described by a router flooding link-state and cost information about each directly connected link?",
+      "o": [
+        "exchanging link-state advertisements",
+        "establishing neighbor adjacencies",
+        "electing the designated router",
+        "injecting the default route"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 44,
+      "q": "Which step in the link-state routing process is described by a router building a link-state database based on received LSAs?",
+      "o": [
+        "building the topology table",
+        "executing the SPF algorithm",
+        "selecting the router ID",
+        "declaring a neighbor to be inaccessible"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 45,
+      "q": "Which step in the link-state routing process is described by a router building a link-state database based on received LSAs?",
+      "o": [
+        "building the topology table",
+        "executing the SPF algorithm",
+        "load balancing equal-cost paths",
+        "declaring a neighbor to be inaccessible"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 46,
+      "q": "Which step in the link-state routing process is described by a router running an algorithm to determine the best path to each destination?",
+      "o": [
+        "executing the SPF algorithm",
+        "choosing the best route",
+        "declaring a neighbor to be inaccessible",
+        "electing the designated router"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 47,
+      "q": "Which step in the link-state routing process is described by a router building a link-state database based on received LSAs?",
+      "o": [
+        "building the topology table",
+        "exchanging link-state advertisements",
+        "selecting the router ID",
+        "injecting the default route"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 48,
+      "q": "Which step in the link-state routing process is described by a router running an algorithm to determine the best path to each destination?",
+      "o": [
+        "executing the SPF algorithm",
+        "building the topology table",
+        "declaring a neighbor to be inaccessible",
+        "selecting the router ID"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 49,
+      "q": "An administrator is configuring single-area OSPF on a router. One of the networks that must be advertised is 64.102.0.0 255.255.255.128. What wildcard mask would the administrator use in the OSPF network statement?",
+      "o": [
+        "0.0.0.127",
+        "0.0.0.63",
+        "0.0.0.31",
+        "0.0.0.15"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 50,
+      "q": "An administrator is configuring single-area OSPF on a router. One of the networks that must be advertised is 64.102.0.0 255.255.255.128. What wildcard mask would the administrator use in the OSPF network statement?",
+      "o": [
+        "0.0.0.127",
+        "0.0.0.63",
+        "0.0.63.255",
+        "0.0.31.255"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 51,
+      "q": "An administrator is configuring single-area OSPF on a router. One of the networks that must be advertised is 128.107.0.0 255.255.252.0. What wildcard mask would the administrator use in the OSPF network statement?",
+      "o": [
+        "0.0.3.255",
+        "0.0.0.3",
+        "0.0.0.7",
+        "0.0.63.255"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 52,
+      "q": "An administrator is configuring single-area OSPF on a router. One of the networks that must be advertised is 192.168.223.0 255.255.254.0. What wildcard mask would the administrator use in the OSPF network statement?",
+      "o": [
+        "0.0.1.255",
+        "0.0.7.255",
+        "0.0.15.255",
+        "0.0.31.255"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 53,
+      "q": "An administrator is configuring single-area OSPF on a router. One of the networks that must be advertised is 192.168.181.0 255.255.254.0. What wildcard mask would the administrator use in the OSPF network statement?",
+      "o": [
+        "0.0.1.255",
+        "0.0.31.255",
+        "0.0.63.255",
+        "0.0.15.255"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 54,
+      "q": "An administrator is configuring single-area OSPF on a router. One of the networks that must be advertised is 198.19.0.0 255.255.252.0. What wildcard mask would the administrator use in the OSPF network statement?",
+      "o": [
+        "0.0.3.255",
+        "0.0.31.255",
+        "0.0.63.255",
+        "0.0.15.255"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 55,
+      "q": "An administrator is configuring single-area OSPF on a router. One of the networks that must be advertised is 198.19.0.0 255.255.252.0. What wildcard mask would the administrator use in the OSPF network statement?",
+      "o": [
+        "0.0.3.255",
+        "0.0.31.255",
+        "0.0.63.255",
+        "0.0.0.255"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 56,
+      "q": "An administrator is configuring single-area OSPF on a router. One of the networks that must be advertised is 64.100.0.0 255.255.255.0. What wildcard mask would the administrator use in the OSPF network statement?",
+      "o": [
+        "0.0.0.255",
+        "0.0.0.127",
+        "0.0.0.63",
+        "0.0.0.31"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 57,
+      "q": "An administrator is configuring single-area OSPF on a router. One of the networks that must be advertised is 128.107.0.0 255.255.255.192. What wildcard mask would the administrator use in the OSPF network statement?",
+      "o": [
+        "0.0.0.63",
+        "0.0.0.3",
+        "0.0.0.7",
+        "0.0.63.255"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 58,
+      "q": "An administrator is configuring single-area OSPF on a router. One of the networks that must be advertised is 128.107.0.0 255.255.255.192. What wildcard mask would the administrator use in the OSPF network statement?",
+      "o": [
+        "0.0.0.63",
+        "0.0.0.15",
+        "0.0.0.31",
+        "0.0.0.7"
+      ],
+      "a": [
+        0
+      ]
+    }
+  ]
+});
+
+addEnsaExam(5, {
+  "module": "Network Security Exam",
+  "title": "Network Security Exam",
+  "questions": [
+    {
+      "n": 1,
+      "q": "What effect would the Router1(config-ext-nacl)# permit tcp 172.16.4.0 0.0.0.255 any eq www command have when implemented inbound on the f0/0 interface?",
+      "o": [
+        "All TCP traffic is permitted, and all other traffic is denied.",
+        "The command is rejected by the router because it is incomplete.",
+        "All traffic from 172.16.4.0/24 is permitted anywhere on any port.",
+        "Traffic originating from 172.16.4.0/24 is permitted to all TCP port 80 destinations."
+      ],
+      "a": [
+        3
+      ]
+    },
+    {
+      "n": 2,
+      "q": "Refer to the exhibit. The named ACL \"Managers\" already exists on the router. What will happen when the network administrator issues the commands that are shown in the exhibit?",
+      "img": "images/ensa-cp2-q2.jpg",
+      "alt": "Exhibit for question 2",
+      "o": [
+        "The commands overwrite the existing Managers ACL.",
+        "The commands are added at the end of the existing Managers ACL.",
+        "The commands are added at the beginning of the existing Managers ACL.",
+        "The network administrator receives an error that states that the ACL already exists."
+      ],
+      "a": [
+        1
+      ]
+    },
+    {
+      "n": 3,
+      "q": "What is considered a best practice when configuring ACLs on vty lines?",
+      "o": [
+        "Use only extended access lists.",
+        "Place identical restrictions on all vty lines.",
+        "Apply the ip access-group command inbound.",
+        "Remove the vty password since the ACL restricts access to trusted users."
+      ],
+      "a": [
+        1
+      ]
+    },
+    {
+      "n": 4,
+      "q": "A user receives a phone call from a person who claims to represent IT services and then asks that user for confirmation of username and password for auditing purposes. Which security threat does this phone call represent?",
+      "o": [
+        "DDoS",
+        "Spam",
+        "Social engineering",
+        "Anonymous keylogging"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Social engineering attempts to gain the confidence of an employee and convince that person to divulge confidential and sensitive information, such as usernames and passwords. DDoS attacks, spam, and keylogging are all examples of software based security threats, not social engineering."
+    },
+    {
+      "n": 5,
+      "q": "Which set of access control entries would allow all users on the 192.168.10.0/24 network to access a web server that is located at 172.17.80.1, but would not allow them to use Telnet?",
+      "o": [
+        "access-list 103 deny tcp host 192.168.10.0 any eq 23\naccess-list 103 permit tcp host 192.168.10.1 eq 80",
+        "access-list 103 permit 192.168.10.0 0.0.0.255 host 172.17.80.1\naccess-list 103 deny tcp 192.168.10.0 0.0.0.255 any eq telnet​​",
+        "access-list 103 permit tcp 192.168.10.0 0.0.0.255 host 172.17.80.1 eq 80\naccess-list 103 deny tcp ​192.168.10.0 0.0.0.255 any eq 23",
+        "access-list 103 permit tcp 192.168.10.0 0.0.0.255 any eq 80\naccess-list 103 deny tcp 192.168.10.0 0.0.0.255 any eq 23"
+      ],
+      "a": [
+        2
+      ],
+      "why": "For an extended ACL to meet these requirements the following need to be included in the access control entries:\n- identification number in the range 100-199 or 2000-2699\n- permit or deny parameter\n- protocol\n- source address and wildcard\n- destination address and wildcard\n- port number or name"
+    },
+    {
+      "n": 6,
+      "q": "Refer to the exhibit. A network administrator is configuring a standard IPv4 ACL. What is the effect after the command no access-list 10 is entered?",
+      "img": "images/ensa-cp2-q6.png",
+      "alt": "Exhibit for question 6",
+      "o": [
+        "ACL 10 is disabled on Fa0/1.",
+        "ACL 10 is removed from the running configuration.",
+        "ACL 10 will be disabled and removed after R1 restarts.",
+        "ACL 10 is removed from both the running configuration and the interface Fa0/1."
+      ],
+      "a": [
+        1
+      ],
+      "why": "The R1(config)# no access-list <access-list number> command removes the ACL from the running-config immediately. However, to disable an ACL on an interface, the command R1(config-if)# no ip access-group should be entered."
+    },
+    {
+      "n": 7,
+      "q": "Refer to the exhibit. What can be determined from this output?",
+      "img": "images/ensa-cp2-q7.png",
+      "alt": "Exhibit for question 7",
+      "o": [
+        "The ACL is missing the deny ip any any ACE.",
+        "Because there are no matches for line 10, the ACL is not working.",
+        "The ACL is only monitoring traffic destined for 10.23.77.101 from three specific hosts.",
+        "The router has not had any Telnet packets from 10.35.80.22 that are destined for 10.23.77.101."
+      ],
+      "a": [
+        3
+      ],
+      "why": "ACL entry 10 in MyACL matches any Telnet packets between host 10.35.80.22 and 10.23.77.101. No matches have occurred on this ACE as evidenced by the lack of a \"(xxx matches)\" ACE. The deny ip any any ACE is not required because there is an implicit deny ACE added to every access control list. When no matches exist for an ACL, it only means that no traffic has matched the conditions that exist for that particular line. The ACL is monitoring traffic that matches three specific hosts going to very specific destination devices. All other traffic is not permitted by the implicit deny ip any any ACE."
+    },
+    {
+      "n": 8,
+      "q": "Refer to the exhibit. A network administrator configures an ACL on the router. Which statement describes the result of the configuration?",
+      "img": "images/ensa-cp2-q8.png",
+      "alt": "Exhibit for question 8",
+      "o": [
+        "An SSH connection is allowed from a workstation with IP 172.16.45.16 to a device with IP 192.168.25.18.",
+        "An SSH connection is allowed from a workstation with IP 192.168.25.18 to a device with IP 172.16.45.16.",
+        "A Telnet connection is allowed from a workstation with IP 172.16.45.16 to a device with IP 192.168.25.18.",
+        "A Telnet connection is allowed from a workstation with IP 192.168.25.18 to a device with IP 172.16.45.16."
+      ],
+      "a": [
+        1
+      ],
+      "why": "In an extended ACL, the first address is the source IP address and the second one is the destination IP address. TCP port number 22 is a well-known port number reserved for SSH connections. Telnet connections use TCP port number 23."
+    },
+    {
+      "n": 9,
+      "q": "What does the CLI prompt change to after entering the command ip access-list standard aaa from global configuration mode?",
+      "o": [
+        "Router(config)#",
+        "Router(config-if)#",
+        "Router(config-router)#",
+        "Router(config-std-nacl)#",
+        "Router(config-line)#"
+      ],
+      "a": [
+        3
+      ]
+    },
+    {
+      "n": 10,
+      "q": "Refer to the exhibit. A network administrator has configured ACL 9 as shown. Users on the 172.31.1.0 /24 network cannot forward traffic through router CiscoVille. What is the most likely cause of the traffic failure?",
+      "img": "images/ensa-cp2-q10.png",
+      "alt": "Exhibit for question 10",
+      "o": [
+        "The permit statement specifies an incorrect wildcard mask.",
+        "The sequence of the ACEs is incorrect.",
+        "The established keyword is not specified.",
+        "The port number for the traffic has not been identified with the eq keyword."
+      ],
+      "a": [
+        1
+      ],
+      "why": "When verifying an ACL, the statements are always listed in a sequential order. Even though there is an explicit permit for the traffic that is sourced from network 172.31.1.0 /24, it is being denied due to the previously implemented ACE of CiscoVille(config)# access-list 9 deny 172.31.0.0 0.0.255.255. The sequence of the ACEs must be modified to permit the specific traffic that is sourced from network 172.31.1.0 /24 and then to deny 172.31.0.0 /16."
+    },
+    {
+      "n": 11,
+      "q": "Refer to the exhibit. The Gigabit interfaces on both routers have been configured with subinterface numbers that match the VLAN numbers connected to them. PCs on VLAN 10 should be able to print to the P1 printer on VLAN 12. PCs on VLAN 20 should print to the printers on VLAN 22. What interface and in what direction should you place a standard ACL that allows printing to P1 from data VLAN 10, but stops the PCs on VLAN 20 from using the P1 printer? (Choose two.)",
+      "img": "images/ensa-cp2-q11.png",
+      "alt": "Exhibit for question 11",
+      "o": [
+        "R1 Gi0/1.12",
+        "R1 S0/0/0",
+        "R2 S0/0/1",
+        "R2 Gi0/1.20",
+        "inbound",
+        "outbound"
+      ],
+      "a": [
+        0,
+        5
+      ],
+      "why": "A standard access list is commonly placed as close to the destination network as possible because access control expressions in a standard ACL do not include information about the destination network.\nThe destination in this example is printer VLAN 12 which has router R1 Gigabit subinterface 0/1/.12 as its gateway. A sample standard ACL that only allows printing from data VLAN 10 (192.168.10.0/24), for example, and no other VLAN would be as follows:\nR1(config)# access-list 1 permit 192.168.10.0 0.0.0.255\nR1(config)# access-list 1 deny any\nR1(config)# interface gigabitethernet 0/1.12\nR1(config-if)# ip access-group 1 out"
+    },
+    {
+      "n": 12,
+      "q": "Which two packet filters could a network administrator use on an IPv4 extended ACL? (Choose two.)",
+      "o": [
+        "destination MAC address",
+        "ICMP message type",
+        "computer type",
+        "source TCP hello address",
+        "destination UDP port number"
+      ],
+      "a": [
+        1,
+        4
+      ],
+      "why": "Extended access lists commonly filter on source and destination IPv4 addresses and TCP or UDP port numbers. Additional filtering can be provided for protocol types."
+    },
+    {
+      "n": 13,
+      "q": "Refer to the exhibit. The student on the H1 computer continues to launch an extended ping with expanded packets at the student on the H2 computer. The school network administrator wants to stop this behavior, but still allow both students access to web-based computer assignments. What would be the best plan for the network administrator?",
+      "img": "images/ensa-cp2-q13.png",
+      "alt": "Exhibit for question 13",
+      "o": [
+        "Apply an outbound extended ACL on R1 S0/0/1.",
+        "Apply an outbound standard ACL on R2 S0/0/1.",
+        "Apply an inbound standard ACL on R1 Gi0/0.",
+        "Apply an inbound extended ACL on R2 Gi0/1.",
+        "Apply an inbound extended ACL on R1 Gi0/0."
+      ],
+      "a": [
+        4
+      ],
+      "why": "This access list must be an extended ACL in order to filter on specific source and destination host addresses. Commonly, the best place for an extended ACL is closest to the source, which is H1. Traffic from H1 travels into the switch, then out of the switch into the R1 Gi0/0 interface. This Gi0/0 interface would be the best location for this type of extended ACL. The ACL would be applied on the inbound interface since the packets from H1 would be coming into the R1 router."
+    },
+    {
+      "n": 14,
+      "q": "Which statement describes a characteristic of standard IPv4 ACLs?",
+      "o": [
+        "They are configured in the interface configuration mode.",
+        "They filter traffic based on source IP addresses only.",
+        "They can be created with a number but not with a name.",
+        "They can be configured to filter traffic based on both source IP addresses and source ports."
+      ],
+      "a": [
+        1
+      ],
+      "why": "A standard IPv4 ACL can filter traffic based on source IP addresses only. Unlike an extended ACL, it cannot filter traffic based on Layer 4 ports. However, both standard and extended ACLs can be identified with either a number or a name, and both are configured in global configuration mode."
+    },
+    {
+      "n": 15,
+      "q": "A network administrator needs to configure a standard ACL so that only the workstation of the administrator with the IP address 192.168.15.23 can access the virtual terminal of the main router. Which two configuration commands can achieve the task? (Choose two.)",
+      "o": [
+        "Router1(config)# access-list 10 permit host 192.168.15.23",
+        "Router1(config)# access-list 10 permit 192.168.15.23 0.0.0.0",
+        "Router1(config)# access-list 10 permit 192.168.15.23 0.0.0.255",
+        "Router1(config)# access-list 10 permit 192.168.15.23 255.255.255.0",
+        "Router1(config)# access-list 10 permit 192.168.15.23 255.255.255.255"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "why": "To permit or deny one specific IP address, either the wildcard mask 0.0.0.0 (used after the IP address) or the wildcard mask keyword host (used before the IP address) can be used."
+    },
+    {
+      "n": 16,
+      "q": "Which statement describes a difference between the operation of inbound and outbound ACLs?",
+      "o": [
+        "In contrast to outbound ALCs, inbound ACLs can be used to filter packets with multiple criteria.",
+        "Inbound ACLs can be used in both routers and switches but outbound ACLs can be used only on routers.",
+        "Inbound ACLs are processed before the packets are routed while outbound ACLs are processed after the routing is completed.",
+        "On a network interface, more than one inbound ACL can be configured but only one outbound ACL can be configured."
+      ],
+      "a": [
+        2
+      ],
+      "why": "With an inbound ACL, incoming packets are processed before they are routed. With an outbound ACL, packets are first routed to the outbound interface, then they are processed. Thus processing inbound is more efficient from the router perspective. The structure, filtering methods, and limitations (on an interface, only one inbound and one outbound ACL can be configured) are the same for both types of ACLs."
+    },
+    {
+      "n": 17,
+      "q": "Refer to the exhibit. A network administrator wants to permit only host 192.168.1.1 /24 to be able to access the server 192.168.2.1 /24. Which three commands will achieve this using best ACL placement practices? (Choose three.)",
+      "img": "images/ensa-cp2-q17.png",
+      "alt": "Exhibit for question 17",
+      "o": [
+        "R2(config)# access-list 101 permit ip host 192.168.1.1 host 192.168.2.1",
+        "R2(config)# access-list 101 permit ip 192.168.1.0 255.255.255.0 192.168.2.0 255.255.255.0",
+        "R2(config)# interface fastethernet 0/0",
+        "R2(config-if)# ip access-group 101 out",
+        "R2(config)# access-list 101 permit ip any any",
+        "R2(config)# interface fastethernet 0/1",
+        "R2(config-if)# ip access-group 101 in"
+      ],
+      "a": [
+        0,
+        2,
+        6
+      ],
+      "why": "An extended ACL is placed as close to the source of the traffic as possible. In this case.it is placed in an inbound direction on interface fa0/0 on R2 for traffic entering the router from host with the IP address192.168.1.1 bound for the server with the IP address192.168.2.1."
+    },
+    {
+      "n": 18,
+      "q": "Which ACE will permit a packet that originates from any network and is destined for a web server at 192.168.1.1?",
+      "o": [
+        "access-list 101 permit tcp host 192.168.1.1 any eq 80",
+        "access-list 101 permit tcp host 192.168.1.1 eq 80 any",
+        "access-list 101 permit tcp any eq 80 host 192.168.1.1",
+        "access-list 101 permit tcp any host 192.168.1.1 eq 80"
+      ],
+      "a": [
+        3
+      ]
+    },
+    {
+      "n": 19,
+      "q": "What is the best description of Trojan horse malware?",
+      "o": [
+        "It is the most easily detected form of malware.",
+        "It is malware that can only be distributed over the Internet.",
+        "It is software that causes annoying but not fatal computer problems.",
+        "It appears as useful software but hides malicious code."
+      ],
+      "a": [
+        3
+      ],
+      "why": "The best description of Trojan horse malware, and what distinguishes it from viruses and worms, is that it appears as useful software but hides malicious code. Trojan horse malware may cause annoying computer problems, but can also cause fatal problems. Some Trojan horses may be distributed over the Internet, but they can also be distributed by USB memory sticks and other means. Specifically targeted Trojan horse malware can be some of the most difficult malware to detect."
+    },
+    {
+      "n": 20,
+      "q": "Refer to the exhibit. An administrator has configured a standard ACL on R1 and applied it to interface serial 0/0/0 in the outbound direction. What happens to traffic leaving interface serial 0/0/0 that does not match the configured ACL statements?",
+      "img": "images/ensa-cp2-q20.png",
+      "alt": "Exhibit for question 20",
+      "o": [
+        "The resulting action is determined by the destination IP address.",
+        "The resulting action is determined by the destination IP address and port number.",
+        "The source IP address is checked and, if a match is not found, traffic is routed out interface serial 0/0/1.",
+        "The traffic is dropped."
+      ],
+      "a": [
+        3
+      ],
+      "why": "Any traffic that does not match one of the statements in an ACL has the implicit deny applied to it, which means the traffic is dropped."
+    },
+    {
+      "n": 21,
+      "q": "Refer to the exhibit. An administrator first configured an extended ACL as shown by the output of the show access-lists command. The administrator then edited this access-list by issuing the commands below.\nRouter(config)# ip access-list extended 101;\nRouter(config-ext-nacl)# no 20\nRouter(config-ext-nacl)# 5 permit tcp any any eq 22\nRouter(config-ext-nacl)# 20 deny udp any any\nWhich two conclusions can be drawn from this new configuration?​ (Choose two.)",
+      "img": "images/ensa-cp2-q21.png",
+      "alt": "Exhibit for question 21",
+      "o": [
+        "Ping packets will be permitted.",
+        "Telnet packets will be permitted.",
+        "All TCP and UDP packets will be denied.​",
+        "SSH packets will be permitted.",
+        "TFTP packets will be permitted.​"
+      ],
+      "a": [
+        0,
+        3
+      ],
+      "why": "After the editing, the final configuration is as follows:\nRouter# show access-lists\nExtended IP access list 101\n5 permit tcp any any eq ssh\n10 deny tcp any any\n20 deny udp any any\n30 permit icmp any any\nSo, only SSH packets and ICMP packets will be permitted."
+    },
+    {
+      "n": 22,
+      "q": "What wild card mask will match networks 172.16.0.0 through 172.19.0.0?",
+      "o": [
+        "0.0.3.255",
+        "0.0.255.255",
+        "0.252.255.255",
+        "0.3.255.255"
+      ],
+      "a": [
+        3
+      ],
+      "why": "The subnets 172.16.0.0 through 172.19.0.0 all share the same 14 high level bits. A wildcard mask in binary that matches 14 high order bits is 00000000.00000011.11111111.11111111. In dotted decimal this wild card mask is 0.3.255.255."
+    },
+    {
+      "n": 23,
+      "q": "Refer to the exhibit. A new network policy requires an ACL denying FTP and Telnet access to a Corp file server from all interns. The address of the file server is 172.16.1.15 and all interns are assigned addresses in the 172.18.200.0/24 network. After implementing the ACL, no one in the Corp network can access any of the servers. What is the problem?",
+      "img": "images/ensa-cp2-q23.jpg",
+      "alt": "Exhibit for question 23",
+      "o": [
+        "Inbound ACLs must be routed before they are processed.",
+        "The ACL is implicitly denying access to all the servers.",
+        "Named ACLs require the use of port numbers.",
+        "The ACL is applied to the interface using the wrong direction."
+      ],
+      "a": [
+        1
+      ],
+      "why": "Both named and numbered ACLs have an implicit deny ACE at the end of the list. This implicit deny blocks all traffic."
+    },
+    {
+      "n": 24,
+      "q": "Which statement accurately characterizes the evolution of threats to network security?",
+      "o": [
+        "Internal threats can cause even greater damage than external threats.",
+        "Internet architects planned for network security from the beginning.",
+        "Early Internet users often engaged in activities that would harm other users.",
+        "Threats have become less sophisticated while the technical knowledge needed by an attacker has grown."
+      ],
+      "a": [
+        0
+      ],
+      "why": "Internal threats can be intentional or accidental and cause greater damage than external threats because the internal user has direct access to the internal corporate network and corporate data."
+    },
+    {
+      "n": 25,
+      "q": "What commonly motivates cybercriminals to attack networks as compared to hactivists or state-sponsored hackers?",
+      "o": [
+        "fame seeking",
+        "financial gain",
+        "political reasons",
+        "status among peers"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Cybercriminals are commonly motivated by money. Hackers are known to hack for status. Cyberterrorists are motivated to commit cybercrimes for religious or political reasons."
+    },
+    {
+      "n": 26,
+      "q": "Which requirement of secure communications is ensured by the implementation of MD5 or SHA hash generating algorithms?​",
+      "o": [
+        "confidentiality",
+        "authentication",
+        "integrity",
+        "nonrepudiation"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Integrity is ensured by implementing either MD5 or SHA hash generating algorithms. Many modern networks ensure authentication with protocols, such as HMAC. Data confidentiality is ensured through symmetric encryption algorithms, including DES, 3DES, and AES. Data confidentiality can also be ensured using asymmetric algorithms, including RSA and PKI.​"
+    },
+    {
+      "n": 27,
+      "q": "If an asymmetric algorithm uses a public key to encrypt data, what is used to decrypt it?",
+      "o": [
+        "DH",
+        "a private key",
+        "a digital certificate",
+        "a different public key"
+      ],
+      "a": [
+        1
+      ],
+      "why": "When an asymmetric algorithm is used, public and private keys are used for the encryption. Either key can be used for encryption, but the complementary matched key must be used for the decryption. For example if the public key is used for encryption, then the private key must be used for the decryption."
+    },
+    {
+      "n": 28,
+      "q": "What type of ACL offers greater flexibility and control over network access?",
+      "o": [
+        "flexible",
+        "named standard",
+        "extended",
+        "numbered standard"
+      ],
+      "a": [
+        2
+      ],
+      "why": "The two types of ACLs are standard and extended. Both types can be named or numbered, but extended ACLs offer greater flexibility."
+    },
+    {
+      "n": 29,
+      "q": "What is a ping sweep?",
+      "o": [
+        "a network scanning technique that indicates the live hosts in a range of IP addresses.",
+        "a software application that enables the capture of all network packets that are sent across a LAN.",
+        "a scanning technique that examines a range of TCP or UDP port numbers on a host to detect listening services.",
+        "a query and response protocol that identifies information about a domain, including the addresses that are assigned to that domain."
+      ],
+      "a": [
+        0
+      ],
+      "why": "A ping sweep is a tool that is used during a reconnaissance attack. Other tools that might be used during this type of attack include a ping sweep, port scan, or Internet information query. A reconnaissance attack is used to gather information about a particular network, usually in preparation for another type of network attack."
+    },
+    {
+      "n": 30,
+      "q": "In what way are zombies used in security attacks?",
+      "o": [
+        "They are maliciously formed code segments used to replace legitimate applications.",
+        "They target specific individuals to gain corporate or personal information.",
+        "They are infected machines that carry out a DDoS attack.",
+        "They probe a group of machines for open ports to learn which services are running."
+      ],
+      "a": [
+        2
+      ],
+      "why": "Zombies are infected computers that make up a botnet. The zombies are used to deploy a distributed denial of service (DDoS) attack."
+    },
+    {
+      "n": 31,
+      "q": "Which two keywords can be used in an access control list to replace a wildcard mask or address and wildcard mask pair? (Choose two.)",
+      "o": [
+        "most",
+        "host",
+        "all",
+        "any",
+        "some",
+        "gt"
+      ],
+      "a": [
+        1,
+        3
+      ],
+      "why": "The host keyword is used when using a specific device IP address in an ACL. For example, the deny host 192.168.5.5 command is the same is the deny 192.168.5.5 0.0.0.0 command. The any keyword is used to allow any mask through that meets the criteria. For example, the permit any command is the same as permit 0.0.0.0 255.255.255.255 command."
+    },
+    {
+      "n": 32,
+      "q": "Refer to the exhibit. Which two ACLs would permit only the two LAN networks attached to R1 to access the network that connects to R2 G0/1 interface? (Choose two.)",
+      "img": "images/ensa-cp2-q32.png",
+      "alt": "Exhibit for question 32",
+      "o": [
+        "access-list 1 permit 192.168.10.0 0.0.0.127",
+        "access-list 2 permit host 192.168.10.9\naccess-list 2 permit host 192.168.10.69",
+        "access-list 3 permit 192.168.10.128 0.0.0.63",
+        "access-list 4 permit 192.168.10.0 0.0.0.255",
+        "access-list 5 permit 192.168.10.0 0.0.0.63\naccess-list 5 permit 192.168.10.64 0.0.0.63"
+      ],
+      "a": [
+        0,
+        4
+      ],
+      "why": "The permit 192.168.10.0 0.0.0.127 command ignores bit positions 1 through 7, which means that addresses 192.168.10.0 through 192.168.10.127 are allowed through. The two ACEs of permit 192.168.10.0 0.0.0.63 and permit 192.168.10.64 0.0.0.63 allow the same address range through the router."
+    },
+    {
+      "n": 33,
+      "q": "Refer to the exhibit. Which command would be used in a standard ACL to allow only devices on the network attached to R2 G0/0 interface to access the networks attached to R1?",
+      "img": "images/ensa-cp2-q33.png",
+      "alt": "Exhibit for question 33",
+      "o": [
+        "access-list 1 permit 192.168.10.0 0.0.0.63",
+        "access-list 1 permit 192.168.10.96 0.0.0.31",
+        "access-list 1 permit 192.168.10.0 0.0.0.255",
+        "access-list 1 permit 192.168.10.128 0.0.0.63"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Standard access lists only filter on the source IP address. In the design, the packets would be coming from the 192.168.10.96/27 network (the R2 G0/0 network). The correct ACL is access-list 1 permit 192.168.10.96 0.0.0.31."
+    },
+    {
+      "n": 34,
+      "q": "What is the quickest way to remove a single ACE from a named ACL?",
+      "o": [
+        "Use the no keyword and the sequence number of the ACE to be removed.",
+        "Use the no access-list command to remove the entire ACL, then recreate it without the ACE.",
+        "Copy the ACL into a text editor, remove the ACE, then copy the ACL back into the router.",
+        "Create a new ACL with a different number and apply the new ACL to the router interface."
+      ],
+      "a": [
+        0
+      ],
+      "why": "Named ACL ACEs can be removed using the no command followed by the sequence number."
+    },
+    {
+      "n": 35,
+      "q": "A network administrator is writing a standard ACL that will deny any traffic from the 172.16.0.0/16 network, but permit all other traffic. Which two commands should be used? (Choose two.)",
+      "o": [
+        "Router(config)# access-list 95 deny any",
+        "Router(config)# access-list 95 deny 172.16.0.0 0.0.255.255",
+        "Router(config)# access-list 95 deny 172.16.0.0 255.255.0.0",
+        "Router(config)# access-list 95 permit any",
+        "Router(config)# access-list 95 host 172.16.0.0",
+        "Router(config)# access-list 95 172.16.0.0 255.255.255.255"
+      ],
+      "a": [
+        1,
+        3
+      ],
+      "why": "To deny traffic from the 172.16.0.0/16 network, the access-list 95 deny 172.16.0.0 0.0.255.255 command is used. To permit all other traffic, the access-list 95 permit any statement is added."
+    },
+    {
+      "n": 36,
+      "q": "Refer to the exhibit. A network administrator needs to add an ACE to the TRAFFIC-CONTROL ACL that will deny IP traffic from the subnet 172.23.16.0/20. Which ACE will meet this requirement?",
+      "img": "images/ensa-cp2-q36.gif",
+      "alt": "Exhibit for question 36",
+      "o": [
+        "15 deny 172.23.16.0 0.0.15.255",
+        "5 deny 172.23.16.0 0.0.15.255",
+        "30 deny 172.23.16.0 0.0.15.255",
+        "5 deny 172.23.16.0 0.0.255.255"
+      ],
+      "a": [
+        1
+      ],
+      "why": "The only filtering criteria specified for a standard access list is the source IPv4 address. The wild card mask is written to identify what parts of the address to match, with a 0 bit, and what parts of the address should be ignored, which a 1 bit. The router will parse the ACE entries from lowest sequence number to highest. If an ACE must be added to an existing access list, the sequence number should be specified so that the ACE is in the correct place during the ACL evaluation process."
+    },
+    {
+      "n": 37,
+      "q": "In what type of attack is a cybercriminal attempting to prevent legitimate users from accessing network services?",
+      "o": [
+        "DoS",
+        "MITM",
+        "Session hijacking",
+        "Address spoofing"
+      ],
+      "a": [
+        0
+      ],
+      "why": "In a DoS or denial-of-service attack, the goal of the attacker is to prevent legitimate users from accessing network services."
+    },
+    {
+      "n": 38,
+      "q": "Which protocol is attacked when a cybercriminal provides an invalid gateway in order to create a man-in-the-middle attack?",
+      "o": [
+        "DNS",
+        "ICMP",
+        "HTTP or HTTPS",
+        "DHCP"
+      ],
+      "a": [
+        3
+      ],
+      "why": "A cybercriminal could set up a rogue DHCP server that provides one or more of the following:\n- Wrong default gateway that is used to create a man-in-the-middle attack and allow the attacker to intercept data\n- Wrong DNS server that results in the user being sent to a malicious website\n- Invalid default gateway IP address that results in a denial of service attack on the DHCP client"
+    },
+    {
+      "n": 39,
+      "q": "In which TCP attack is the cybercriminal attempting to overwhelm a target host with half-open TCP connections?",
+      "o": [
+        "Reset attack",
+        "Port scan attack",
+        "SYN flood attack",
+        "Session hijacking attack"
+      ],
+      "a": [
+        2
+      ],
+      "why": "In a TCP SYN flood attack, the attacker sends to the target host a continuous flood of TCP SYN session requests with a spoofed source IP address. The target host responds with a TCP-SYN-ACK to each of the SYN session requests and waits for a TCP ACK that will never arrive. Eventually the target is overwhelmed with half-open TCP connections."
+    },
+    {
+      "n": 40,
+      "q": "Consider the following access list.\naccess-list 100 permit ip host 192.168.10.1 any\naccess-list 100 deny icmp 192.168.10.0 0.0.0.255 any echo\naccess-list 100 permit ip any any\nWhich two actions are taken if the access list is placed inbound on a router Gigabit Ethernet port that has the IP address 192.168.10.254 assigned? (Choose two.)",
+      "o": [
+        "A Telnet or SSH session is allowed from any device on the 192.168.10.0 into the router with this access list assigned.",
+        "Devices on the 192.168.10.0/24 network are not allowed to reply to any ping requests.",
+        "Only Layer 3 connections are allowed to be made from the router to any other network device.",
+        "Only the network device assigned the IP address 192.168.10.1 is allowed to access the router.",
+        "Devices on the 192.168.10.0/24 network can sucessfully ping devices on the 192.168.11.0 network."
+      ],
+      "a": [
+        0,
+        4
+      ],
+      "why": "The first ACE allows the 192.168.10.1 device to do any TCP/IP-based transactions with any other destination. The second ACE stops devices on the 192.168.10.0/24 network from issuing any pings to any other location. Everything else is permitted by the third ACE. Therefore, a Telnet/SSH session or ping reply is allowed from a device on the 192.168.10.0/24 network."
+    },
+    {
+      "n": 41,
+      "q": "What is a feature of an IPS?",
+      "o": [
+        "It can stop malicious packets.",
+        "It has no impact on latency.",
+        "It is deployed in offline mode.",
+        "It is primarily focused on identifying possible incidents."
+      ],
+      "a": [
+        0
+      ],
+      "why": "An advantage of an intrusion prevention systems (IPS) is that it can identify and stop malicious packets. However, because an IPS is deployed inline, it can add latency to the network."
+    },
+    {
+      "n": 42,
+      "q": "Refer to the exhibit. An ACL was configured on R1 with the intention of denying traffic from subnet 172.16.4.0/24 into subnet 172.16.3.0/24. All other traffic into subnet 172.16.3.0/24 should be permitted. This standard ACL was then applied outbound on interface Fa0/0. Which conclusion can be drawn from this configuration?​",
+      "img": "images/ensa-cp2-q42.png",
+      "alt": "Exhibit for question 42",
+      "o": [
+        "Only traffic from the 172.16.4.0/24 subnet is blocked, and all other traffic is allowed.​",
+        "An extended ACL must be used in this situation.",
+        "The ACL should be applied to the FastEthernet 0/0 interface of R1 inbound to accomplish the requirements.",
+        "All traffic will be blocked, not just traffic from the 172.16.4.0/24 subnet.",
+        "The ACL should be applied outbound on all interfaces of R1."
+      ],
+      "a": [
+        3
+      ],
+      "why": "Because of the implicit deny at the end of all ACLs, the access-list 1 permit any command must be included to ensure that only traffic from the 172.16.4.0/24 subnet is blocked and that all other traffic is allowed."
+    },
+    {
+      "n": 43,
+      "q": "Which type of hacker is motivated to protest against political and social issues?",
+      "o": [
+        "script kiddie",
+        "hacktivist",
+        "vulnerability broker",
+        "cybercriminal"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Hackers are categorized by motivating factors. Hacktivists are motivated by protesting political and social issues."
+    },
+    {
+      "n": 44,
+      "q": "In which type of attack is falsified information used to redirect users to malicious Internet sites?",
+      "o": [
+        "DNS cache poisoning",
+        "ARP cache poisoning",
+        "DNS amplification and reflection",
+        "Domain generation"
+      ],
+      "a": [
+        0
+      ],
+      "why": "In a DNS cache poisoning attack, falsified information is used to redirect users from legitimate to malicious internet sites."
+    },
+    {
+      "n": 45,
+      "q": "Which attack involves threat actors positioning themselves between a source and destination with the intent of transparently monitoring, capturing, and controlling the communication?",
+      "o": [
+        "DoS attack",
+        "ICMP attack",
+        "SYN flood attack",
+        "Man-in-the-middle attack"
+      ],
+      "a": [
+        3
+      ],
+      "why": "The man-in-the-middle attack is a common IP-related attack where threat actors position themselves between a source and destination to transparently monitor, capture, and control the communication."
+    },
+    {
+      "n": 46,
+      "q": "What is the term used to describe unethical criminals who compromise computer and network security for personal gain, or for malicious reasons?",
+      "o": [
+        "black hat hackers",
+        "vulnerability broker",
+        "hacktivists",
+        "script kiddies"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 47,
+      "q": "What is the term used to describe a mechanism that takes advantage of a vulnerability?",
+      "o": [
+        "exploit",
+        "threat",
+        "vulnerability",
+        "mitigation"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 48,
+      "q": "What is the term used to describe the same pre-shared key or secret key, known by both the sender and receiver to encrypt and decrypt data?",
+      "o": [
+        "symmetric encryption algorithm",
+        "data integrity",
+        "risk",
+        "mitigation"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 49,
+      "q": "What is the term used to describe the same pre-shared key or secret key, known by both the sender and receiver to encrypt and decrypt data?",
+      "o": [
+        "symmetric encryption algorithm",
+        "data integrity",
+        "risk",
+        "exploit"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 50,
+      "q": "What is the term used to describe a guarantee that the message is not a forgery and does actually come from whom it states?",
+      "o": [
+        "origin authentication",
+        "mitigation",
+        "exploit",
+        "risk"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 51,
+      "q": "What is the term used to describe a guarantee that the message is not a forgery and does actually come from whom it states?",
+      "o": [
+        "origin authentication",
+        "mitigation",
+        "exploit",
+        "data non-repudiation"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 52,
+      "q": "What is the term used to describe gray hat hackers who publicly protest organizations or governments by posting articles, videos, leaking sensitive information, and performing network attacks?",
+      "o": [
+        "hacktivists",
+        "grey hat hackers",
+        "white hat hackers",
+        "state-sponsored hacker"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 53,
+      "q": "What is the term used to describe gray hat hackers who publicly protest organizations or governments by posting articles, videos, leaking sensitive information, and performing network attacks?",
+      "o": [
+        "hacktivists",
+        "grey hat hackers",
+        "white hat hackers",
+        "script kiddies"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 54,
+      "q": "What is the term used to describe a potential danger to a company’s assets, data, or network functionality?",
+      "o": [
+        "threat",
+        "vulnerability",
+        "exploit",
+        "asset"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 55,
+      "q": "What is the term used to describe a potential danger to a company’s assets, data, or network functionality?",
+      "o": [
+        "threat",
+        "vulnerability",
+        "exploit",
+        "asymmetric encryption algorithm"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 56,
+      "q": "Refer to the exhibit. Network 192.168.30.0/24 contains all of the company servers. Policy dictates that traffic from the servers to both networks 192.168.10.0 and 192.168.11.0 be limited to replies for original requests. What is the best ACL type and placement to use in this situation?",
+      "img": "images/ensa-cp2-q56.jpg",
+      "alt": "Exhibit for question 56",
+      "o": [
+        "extended ACL inbound on R3 G0/0",
+        "extended ACL inbound on R3 S0/0/1",
+        "standard ACL inbound on R1 vty lines",
+        "extended ACLs inbound on R1 G0/0 and G0/1"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Standard ACLs permit or deny packets based only on the source IPv4 address. Because all traffic types are permitted or denied, standard ACLs should be located as close to the destination as possible.\nExtended ACLs permit or deny packets based on the source IPv4 address and destination IPv4 address, protocol type, source and destination TCP or UDP ports and more. Because the filtering of extended ACLs is so specific, extended ACLs should be located as close as possible to the source of the traffic to be filtered. Undesirable traffic is denied close to the source network without crossing the network infrastructure."
+    },
+    {
+      "n": 57,
+      "q": "Refer to the exhibit. Network 192.168.30.0/24 contains all of the company servers. Policy dictates that traffic from the servers to both networks 192.168.10.0 and 192.168.11.0 be limited to replies for original requests. What is the best ACL type and placement to use in this situation?",
+      "img": "images/ensa-cp2-q57.jpg",
+      "alt": "Exhibit for question 57",
+      "o": [
+        "extended ACL inbound on R3 G0/0",
+        "extended ACL inbound on R1 G0/0",
+        "standard ACL inbound on R1 G0/1",
+        "standard ACL inbound on R1 vty lines"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Standard ACLs permit or deny packets based only on the source IPv4 address. Because all traffic types are permitted or denied, standard ACLs should be located as close to the destination as possible.\nExtended ACLs permit or deny packets based on the source IPv4 address and destination IPv4 address, protocol type, source and destination TCP or UDP ports and more. Because the filtering of extended ACLs is so specific, extended ACLs should be located as close as possible to the source of the traffic to be filtered. Undesirable traffic is denied close to the source network without crossing the network infrastructure."
+    },
+    {
+      "n": 58,
+      "q": "Refer to the exhibit. The company has provided IP phones to employees on the 192.168.10.0/24 network and the voice traffic will need priority over data traffic. What is the best ACL type and placement to use in this situation?",
+      "img": "images/ensa-cp2-q58.jpg",
+      "alt": "Exhibit for question 58",
+      "o": [
+        "extended ACL inbound on R1 G0/0",
+        "standard ACL inbound on R1 G0/1",
+        "extended ACL inbound on R3 G0/0",
+        "standard ACL inbound on R1 vty lines"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Standard ACLs permit or deny packets based only on the source IPv4 address. Because all traffic types are permitted or denied, standard ACLs should be located as close to the destination as possible.\nExtended ACLs permit or deny packets based on the source IPv4 address and destination IPv4 address, protocol type, source and destination TCP or UDP ports and more. Because the filtering of extended ACLs is so specific, extended ACLs should be located as close as possible to the source of the traffic to be filtered. Undesirable traffic is denied close to the source network without crossing the network infrastructure."
+    },
+    {
+      "n": 59,
+      "q": "Refer to the exhibit. The company has provided IP phones to employees on the 192.168.10.0/24 network and the voice traffic will need priority over data traffic. What is the best ACL type and placement to use in this situation?",
+      "img": "images/ensa-cp2-q59.jpg",
+      "alt": "Exhibit for question 59",
+      "o": [
+        "extended ACL inbound on R1 G0/0",
+        "extended ACL outbound on R2 S0/0/1",
+        "extended ACL outbound on R2 WAN interface towards the internet",
+        "extended ACLs inbound on R1 G0/0 and G0/1"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Standard ACLs permit or deny packets based only on the source IPv4 address. Because all traffic types are permitted or denied, standard ACLs should be located as close to the destination as possible.\nExtended ACLs permit or deny packets based on the source IPv4 address and destination IPv4 address, protocol type, source and destination TCP or UDP ports and more. Because the filtering of extended ACLs is so specific, extended ACLs should be located as close as possible to the source of the traffic to be filtered. Undesirable traffic is denied close to the source network without crossing the network infrastructure."
+    },
+    {
+      "n": 60,
+      "q": "Refer to the exhibit. The network administrator has an IP address of 192.168.11.10 and needs access to manage R1. What is the best ACL type and placement to use in this situation?",
+      "img": "images/ensa-cp2-q60.jpg",
+      "alt": "Exhibit for question 60",
+      "o": [
+        "standard ACL inbound on R1 vty lines",
+        "extended ACL outbound on R2 S0/0/1",
+        "extended ACL outbound on R2 WAN interface towards the internet",
+        "extended ACLs inbound on R1 G0/0 and G0/1"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Standard ACLs permit or deny packets based only on the source IPv4 address. Because all traffic types are permitted or denied, standard ACLs should be located as close to the destination as possible.\nExtended ACLs permit or deny packets based on the source IPv4 address and destination IPv4 address, protocol type, source and destination TCP or UDP ports and more. Because the filtering of extended ACLs is so specific, extended ACLs should be located as close as possible to the source of the traffic to be filtered. Undesirable traffic is denied close to the source network without crossing the network infrastructure."
+    },
+    {
+      "n": 61,
+      "q": "Refer to the exhibit. The network administrator has an IP address of 192.168.11.10 and needs access to manage R1. What is the best ACL type and placement to use in this situation?",
+      "img": "images/ensa-cp2-q61.jpg",
+      "alt": "Exhibit for question 61",
+      "o": [
+        "standard ACL inbound on R1 vty lines",
+        "standard ACL inbound on R2 WAN interface connecting to the internet",
+        "extended ACL inbound on R2 S0/0/0",
+        "standard ACL outbound on R2 S0/0/0"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Standard ACLs permit or deny packets based only on the source IPv4 address. Because all traffic types are permitted or denied, standard ACLs should be located as close to the destination as possible.\nExtended ACLs permit or deny packets based on the source IPv4 address and destination IPv4 address, protocol type, source and destination TCP or UDP ports and more. Because the filtering of extended ACLs is so specific, extended ACLs should be located as close as possible to the source of the traffic to be filtered. Undesirable traffic is denied close to the source network without crossing the network infrastructure."
+    },
+    {
+      "n": 62,
+      "q": "Refer to the exhibit. The company CEO demands that one ACL be created to permit email traffic to the internet and deny FTP access. What is the best ACL type and placement to use in this situation?",
+      "img": "images/ensa-cp2-q62.jpg",
+      "alt": "Exhibit for question 62",
+      "o": [
+        "extended ACL outbound on R2 WAN interface towards the internet",
+        "standard ACL inbound on R2 WAN interface connecting to the internet",
+        "extended ACL inbound on R2 S0/0/0",
+        "standard ACL outbound on R2 S0/0/0"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Standard ACLs permit or deny packets based only on the source IPv4 address. Because all traffic types are permitted or denied, standard ACLs should be located as close to the destination as possible.\nExtended ACLs permit or deny packets based on the source IPv4 address and destination IPv4 address, protocol type, source and destination TCP or UDP ports and more. Because the filtering of extended ACLs is so specific, extended ACLs should be located as close as possible to the source of the traffic to be filtered. Undesirable traffic is denied close to the source network without crossing the network infrastructure."
+    },
+    {
+      "n": 63,
+      "q": "Refer to the exhibit. Many employees are wasting company time accessing social media on their work computers. The company wants to stop this access. What is the best ACL type and placement to use in this situation?",
+      "img": "images/ensa-cp2-q63.jpg",
+      "alt": "Exhibit for question 63",
+      "o": [
+        "extended ACLs inbound on R1 G0/0 and G0/1",
+        "standard ACL outbound on R2 S0/0/0",
+        "standard ACL outbound on R2 WAN interface towards the internet",
+        "extended ACL outbound on R2 WAN interface towards the internet"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Standard ACLs permit or deny packets based only on the source IPv4 address. Because all traffic types are permitted or denied, standard ACLs should be located as close to the destination as possible.\nExtended ACLs permit or deny packets based on the source IPv4 address and destination IPv4 address, protocol type, source and destination TCP or UDP ports and more. Because the filtering of extended ACLs is so specific, extended ACLs should be located as close as possible to the source of the traffic to be filtered. Undesirable traffic is denied close to the source network without crossing the network infrastructure."
+    },
+    {
+      "n": 64,
+      "q": "Refer to the exhibit. Many employees are wasting company time accessing social media on their work computers. The company wants to stop this access. What is the best ACL type and placement to use in this situation?",
+      "img": "images/ensa-cp2-q64.jpg",
+      "alt": "Exhibit for question 64",
+      "o": [
+        "extended ACLs inbound on R1 G0/0 and G0/1",
+        "standard ACL outbound on R1 G0/0",
+        "standard ACL inbound on R1 G0/0",
+        "standard ACL inbound on R2 WAN interface connecting to the internet"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Standard ACLs permit or deny packets based only on the source IPv4 address. Because all traffic types are permitted or denied, standard ACLs should be located as close to the destination as possible.\nExtended ACLs permit or deny packets based on the source IPv4 address and destination IPv4 address, protocol type, source and destination TCP or UDP ports and more. Because the filtering of extended ACLs is so specific, extended ACLs should be located as close as possible to the source of the traffic to be filtered. Undesirable traffic is denied close to the source network without crossing the network infrastructure."
+    },
+    {
+      "n": 65,
+      "q": "Refer to the exhibit. Internet privileges for an employee have been revoked because of abuse but the employee still needs access to company resources. What is the best ACL type and placement to use in this situation?",
+      "img": "images/ensa-cp2-q65.jpg",
+      "alt": "Exhibit for question 65",
+      "o": [
+        "standard ACL outbound on R2 WAN interface towards the internet",
+        "standard ACL outbound on R1 G0/0",
+        "standard ACL inbound on R1 G0/0",
+        "standard ACL inbound on R2 WAN interface connecting to the internet"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Standard ACLs permit or deny packets based only on the source IPv4 address. Because all traffic types are permitted or denied, standard ACLs should be located as close to the destination as possible.\nExtended ACLs permit or deny packets based on the source IPv4 address and destination IPv4 address, protocol type, source and destination TCP or UDP ports and more. Because the filtering of extended ACLs is so specific, extended ACLs should be located as close as possible to the source of the traffic to be filtered. Undesirable traffic is denied close to the source network without crossing the network infrastructure."
+    },
+    {
+      "n": 66,
+      "q": "A technician is tasked with using ACLs to secure a router. When would the technician use the access-class 20 in configuration option or command?",
+      "o": [
+        "to secure administrative access to the router",
+        "to display all restricted traffic",
+        "to secure management traffic into the router",
+        "to remove all ACLs from the router"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 67,
+      "q": "A technician is tasked with using ACLs to secure a router. When would the technician use the access-class 20 in configuration option or command?",
+      "o": [
+        "to secure administrative access to the router",
+        "to remove an ACL from an interface",
+        "to remove a configured ACL",
+        "to apply a standard ACL to an interface"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 68,
+      "q": "A technician is tasked with using ACLs to secure a router. When would the technician use the any configuration option or command?",
+      "o": [
+        "to identify any IP address",
+        "to add a text entry for documentation purposes",
+        "to generate and send an informational message whenever the ACE is matched",
+        "to identify one specific IP address"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 69,
+      "q": "A technician is tasked with using ACLs to secure a router. When would the technician use the any configuration option or command?",
+      "o": [
+        "to identify any IP address",
+        "to add a text entry for documentation purposes",
+        "to generate and send an informational message whenever the ACE is matched",
+        "to restrict specific traffic access through an interface"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 70,
+      "q": "A technician is tasked with using ACLs to secure a router. When would the technician use the remark configuration option or command?",
+      "o": [
+        "to add a text entry for documentation purposes",
+        "to restrict specific traffic access through an interface",
+        "to generate and send an informational message whenever the ACE is matched",
+        "to identify one specific IP address"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 71,
+      "q": "A technician is tasked with using ACLs to secure a router. When would the technician use the ip access-group 101 in configuration option or command?",
+      "o": [
+        "to apply an extended ACL to an interface",
+        "to secure administrative access to the router",
+        "to create an entry in a numbered ACL",
+        "to apply an ACL to all router interfaces"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 72,
+      "q": "A technician is tasked with using ACLs to secure a router. When would the technician use the ip access-group 101 in configuration option or command?",
+      "o": [
+        "to apply an extended ACL to an interface",
+        "to secure administrative access to the router",
+        "to display all restricted traffic",
+        "to secure management traffic into the router"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 73,
+      "q": "A technician is tasked with using ACLs to secure a router. When would the technician use the 40 deny host 192.168.23.8 configuration option or command?",
+      "o": [
+        "to create an entry in a numbered ACL",
+        "to secure management traffic into the router",
+        "to display all restricted traffic",
+        "to remove all ACLs from the router"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 74,
+      "q": "A technician is tasked with using ACLs to secure a router. When would the technician use the 40 deny host 192.168.23.8 configuration option or command?",
+      "o": [
+        "to create an entry in a numbered ACL",
+        "to remove all ACLs from the router",
+        "to apply an ACL to all router interfaces",
+        "to secure administrative access to the router"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 75,
+      "q": "A technician is tasked with using ACLs to secure a router. When would the technician use the no ip access-list 101 configuration option or command?",
+      "o": [
+        "to remove a configured ACL",
+        "to remove all ACLs from the router",
+        "to apply an ACL to all router interfaces",
+        "to secure administrative access to the router"
+      ],
+      "a": [
+        0
+      ]
+    }
+  ]
+});
+
+addEnsaExam(8, {
+  "module": "WAN Concepts Exam",
+  "title": "WAN Concepts Exam",
+  "questions": [
+    {
+      "n": 1,
+      "q": "Refer to the exhibit. What has to be done in order to complete the static NAT configuration on R1?",
+      "img": "images/ensa-cp3-q1.jpg",
+      "alt": "Exhibit for question 1",
+      "o": [
+        "R1 should be configured with the command ip nat inside source static 209.165.200.1 192.168.11.11.",
+        "R1 should be configured with the command ip nat inside source static 209.165.200.200 192.168.11.11.",
+        "Interface S0/0/0 should be configured with the command ip nat outside.",
+        "Interface Fa0/0 should be configured with the command no ip nat inside."
+      ],
+      "a": [
+        2
+      ],
+      "why": "In order for NAT translations to work properly, both an inside and outside interface must be configured for NAT translation on the router."
+    },
+    {
+      "n": 2,
+      "q": "Refer to the exhibit. The NAT configuration applied to the router is as follows:\nERtr(config)# access-list 1 permit 10.0.0.0 0.255.255.255\nERtr(config)# ip nat pool corp 209.165.201.6 209.165.201.30 netmask 255.255.255.224\nERtr(config)# ip nat inside source list 1 pool corp overload\nERtr(config)# ip nat inside source static 10.10.10.55 209.165.201.4\nERtr(config)# interface gigabitethernet 0/0\nERtr(config-if)# ip nat inside\nERtr(config-if)# interface serial 0/0/0\nERtr(config-if)# ip nat outside\nBased on the configuration and the output shown, what can be determined about the NAT status within the organization?",
+      "img": "images/ensa-cp3-q2.png",
+      "alt": "Exhibit for question 2",
+      "o": [
+        "NAT is working.",
+        "Static NAT is working, but dynamic NAT is not.",
+        "Dynamic NAT is working, but static NAT is not.",
+        "Not enough information is given to determine if both static and dynamic NAT are working."
+      ],
+      "a": [
+        3
+      ],
+      "why": "There is not enough information given because the router might not be attached to the network yet, the interfaces might not have IP addresses assigned yet, or the command could have been issued in the middle of the night. The output does match the given configuration, so no typographical errors were made when the NAT commands were entered."
+    },
+    {
+      "n": 3,
+      "q": "Match the steps with the actions that are involved when an internal host with IP address 192.168.10.10 attempts to send a packet to an external server at the IP address 209.165.200.254 across a router R1 that is running dynamic NAT.",
+      "match": [
+        [
+          "R1 replaces the address 192.168.10.10 with a translated inside global address.",
+          "step 5"
+        ],
+        [
+          "R1 checks the NAT configuration to determine if this packet should be translated.",
+          "step 2"
+        ],
+        [
+          "R1 selects an available global address from the dynamic address pool.",
+          "step 4"
+        ],
+        [
+          "The host sends packets that request a connection to the server at the address 209.165.200.254.",
+          "step 1"
+        ],
+        [
+          "If there is no translation entry for this IP address, R1 determines that the source address 192.168.10.10 must be translated.",
+          "step 3"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "q": "Refer to the exhibit. A network administrator has configured R2 for PAT. Why is the configuration incorrect?",
+      "img": "images/ensa-cp3-q4.png",
+      "alt": "Exhibit for question 4",
+      "o": [
+        "The static NAT entry is missing.",
+        "NAT-POOL2 is bound to the wrong ACL.",
+        "The ACL does not define the list of addresses to be translated.",
+        "The overload keyword should not have been applied."
+      ],
+      "a": [
+        1
+      ],
+      "why": "In the exhibit, NAT-POOL 2 is bound to ACL 100, but it should be bound to the configured ACL 1. This will cause PAT to fail. 100, but it should be bound to the configured ACL 1. This will cause PAT to fail."
+    },
+    {
+      "n": 5,
+      "q": "Refer to the exhibit. From the perspective of R1, the NAT router, which address is the inside global address?",
+      "img": "images/ensa-cp3-q5.gif",
+      "alt": "Exhibit for question 5",
+      "o": [
+        "192.168.0.1",
+        "192.168.0.10",
+        "209.165.200.225",
+        "209.165.200.254"
+      ],
+      "a": [
+        2
+      ],
+      "why": "There are four types of addresses in NAT terminology.\nInside local address\nInside global address\nOutside local address\nOutside global address\nThe inside global address of PC1 is the address that the ISP sees as the source address of packets, which in this example is the IP address on the serial interface of R1, 209.165.200.224."
+    },
+    {
+      "n": 6,
+      "q": "Refer to the exhibit. Given the commands as shown, how many hosts on the internal LAN off R1 can have simultaneous NAT translations on R1?",
+      "img": "images/ensa-cp3-q6.gif",
+      "alt": "Exhibit for question 6",
+      "o": [
+        "1",
+        "10",
+        "244",
+        "255"
+      ],
+      "a": [
+        0
+      ],
+      "why": "The NAT configuration on R1 is static NAT which translates a single inside IP address, 192.168.0.10 into a single public IP address, 209.165.200.255. If more hosts need translation, then a NAT pool of inside global address or overloading should be configured."
+    },
+    {
+      "n": 7,
+      "q": "Refer to the exhibit. Which two statements are correct based on the output as shown in the exhibit? (Choose two.)",
+      "img": "images/ensa-cp3-q7.png",
+      "alt": "Exhibit for question 7",
+      "o": [
+        "The output is the result of the show ip nat translations command.",
+        "The host with the address 209.165.200.235 will respond to requests by using a source address of 192.168.10.10.",
+        "The host with the address 209.165.200.235 will respond to requests by using a source address of 209.165.200.235.",
+        "Traffic with the destination address of a public web server will be sourced from the IP of 192.168.1.10.",
+        "The output is the result of the show ip nat statistics command."
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "why": "The output displayed in the exhibit is the result of the show ip nat translations command. Static NAT entries are always present in the NAT table, while dynamic entries will eventually time out."
+    },
+    {
+      "n": 8,
+      "q": "Refer to the exhibit. A network administrator is viewing the output from the command show ip nat translations. Which statement correctly describes the NAT translation that is occurring on router RT2?",
+      "img": "images/ensa-cp3-q8.png",
+      "alt": "Exhibit for question 8",
+      "o": [
+        "The traffic from a source IPv4 address of 192.0.2.88 is being translated by router RT2 to reach a destination IPv4 address of 192.168.254.253.",
+        "The traffic from a source IPv4 address of 192.168.254.253 is being translated to 192.0.2.88 by means of static NAT.",
+        "The traffic from a source IPv4 address of 192.168.2.20 is being translated by router RT2 to reach a destination IPv4 address of 192.0.2.254.",
+        "The traffic from a source IPv4 public address that originates traffic on the internet would be able to reach private internal IPv4 addresses​."
+      ],
+      "a": [
+        1
+      ],
+      "why": "Because no outside local or outside global address is referenced, the traffic from a source IPv4 address of 192.168.254.253 is being translated to 192.0.2.88 by using static NAT. In the output from the command show ip nat translations, the inside local IP address of 192.168.2.20 is being translated into an outside IP address of 192.0.2.254 so that the traffic can cross the public network. A public IPv4 device can connect to the private IPv4 device 192.168.254.253 by targeting the destination IPv4 address of 192.0.2.88."
+    },
+    {
+      "n": 9,
+      "q": "What is a disadvantage when both sides of a communication use PAT?",
+      "o": [
+        "Host IPv4 addressing is complicated.",
+        "End-to-end IPv4 traceability is lost.",
+        "The flexibility of connections to the Internet is reduced.",
+        "The security of the communication is negatively impacted."
+      ],
+      "a": [
+        1
+      ],
+      "why": "With the use of NAT, especially PAT, end-to-end traceability is lost. This is because the host IP address in the packets during a communication is translated when it leaves and enters the network. With the use of NAT/PAT, both the flexibility of connections to the Internet and security are actually enhanced. Host IPv4 addressing is provided by DHCP and not related to NAT/PAT."
+    },
+    {
+      "n": 10,
+      "q": "Refer to the exhibit. A network administrator has just configured address translation and is verifying the configuration. What three things can the administrator verify? (Choose three.)",
+      "img": "images/ensa-cp3-q10.png",
+      "alt": "Exhibit for question 10",
+      "o": [
+        "Address translation is working.",
+        "Three addresses from the NAT pool are being used by hosts.",
+        "The name of the NAT pool is refCount.",
+        "A standard access list numbered 1 was used as part of the configuration process.",
+        "Two types of NAT are enabled.",
+        "One port on the router is not participating in the address translation."
+      ],
+      "a": [
+        0,
+        3,
+        4
+      ],
+      "why": "The show ip nat statistics, show ip nat translations, and debug ip nat commands are useful in determining if NAT is working and and also useful in troubleshooting problems that are associated with NAT. NAT is working, as shown by the hits and misses count. Because there are four misses, a problem might be evident. The standard access list numbered 1 is being used and the translation pool is named NAT as evidenced by the last line of the output. Both static NAT and NAT overload are used as seen in the Total translations line."
+    },
+    {
+      "n": 11,
+      "q": "Refer to the exhibit. R1 is configured for static NAT. What IP address will Internet hosts use to reach PC1?",
+      "img": "images/ensa-cp3-q11.png",
+      "alt": "Exhibit for question 11",
+      "o": [
+        "192.168.0.10",
+        "192.168.0.1",
+        "209.165.200.225",
+        "209.165.201.1"
+      ],
+      "a": [
+        2
+      ],
+      "why": "In static NAT a single inside local address, in this case 192.168.0.10, will be mapped to a single inside global address, in this case 209.165.200.225. Internet hosts will send packets to PC1 and use as a destination address the inside global address 209.165.200.225."
+    },
+    {
+      "n": 12,
+      "q": "Which is a requirement of a site-to-site VPN?",
+      "o": [
+        "It requires a client/server architecture.",
+        "It requires the placement of a VPN server at the edge of the company network.",
+        "It requires hosts to use VPN client software to encapsulate traffic.",
+        "It requires a VPN gateway at each end of the tunnel to encrypt and decrypt traffic."
+      ],
+      "a": [
+        3
+      ],
+      "why": "Site-to-site VPNs are static and are used to connect entire networks. Hosts have no knowledge of the VPN and send TCP/IP traffic to VPN gateways. The VPN gateway is responsible for encapsulating the traffic and forwarding it through the VPN tunnel to a peer gateway at the other end which decapsulates the traffic."
+    },
+    {
+      "n": 13,
+      "q": "Which network scenario will require the use of a WAN?",
+      "o": [
+        "Employee workstations need to obtain dynamically assigned IP addresses.",
+        "Employees need to connect to the corporate email server through a VPN while traveling.",
+        "Employees in the branch office need to share files with the headquarters office that is located in a separate building on the same campus network.",
+        "Employees need to access web pages that are hosted on the corporate web servers in the DMZ within their building."
+      ],
+      "a": [
+        1
+      ],
+      "why": "When traveling employees need to connect to a corporate email server through a WAN connection, the VPN will create a secure tunnel between an employee laptop and the corporate network over the WAN connection. Obtaining dynamic IP addresses through DHCP is a function of LAN communication. Sharing files among separate buildings on a corporate campus is accomplished through the LAN infrastructure. A DMZ is a protected network inside the corporate LAN infrastructure."
+    },
+    {
+      "n": 14,
+      "q": "Which circumstance would result in an enterprise deciding to implement a corporate WAN?",
+      "o": [
+        "when its employees become distributed across many branch locations",
+        "when the network will span multiple buildings",
+        "when the number of employees exceeds the capacity of the LAN",
+        "when the enterprise decides to secure its corporate LAN"
+      ],
+      "a": [
+        0
+      ],
+      "why": "WANs cover a greater geographic area than LANs do, so having employees distributed across many locations would require the implementation of WAN technologies to connect those locations. Customers will access corporate web services via a public WAN that is implemented by a service provider, not by the enterprise itself. When employee numbers grow, the LAN has to expand as well. A WAN is not required unless the employees are in remote locations. LAN security is not related to the decision to implement a WAN."
+    },
+    {
+      "n": 15,
+      "q": "Which two WAN infrastructure services are examples of private connections? (Choose two.)",
+      "o": [
+        "T1/E1",
+        "Wireless",
+        "DSL",
+        "Cable",
+        "Frame Relay"
+      ],
+      "a": [
+        0,
+        4
+      ],
+      "why": "Private WANs can use T1/E1, T3/E3, PSTN, ISDN, Metro Ethernet, MPLS, Frame Relay, ATM, or VSAT technology."
+    },
+    {
+      "n": 16,
+      "q": "How is \"tunneling\" accomplished in a VPN?",
+      "o": [
+        "New headers from one or more VPN protocols encapsulate the original packets.",
+        "All packets between two hosts are assigned to a single physical medium to ensure that the packets are kept private.",
+        "Packets are disguised to look like other types of traffic so that they will be ignored by potential attackers.",
+        "A dedicated circuit is established between the source and destination devices for the duration of the connection."
+      ],
+      "a": [
+        0
+      ],
+      "why": "Packets in a VPN are encapsulated with the headers from one or more VPN protocols before being sent across the third party network. This is referred to as \"tunneling\". These outer headers can be used to route the packets, authenticate the source, and prevent unauthorized users from reading the contents of the packets."
+    },
+    {
+      "n": 17,
+      "q": "Which IPsec security function provides assurance that the data received via a VPN has not been modified in transit?",
+      "o": [
+        "confidentiality",
+        "integrity",
+        "authentication",
+        "secure key exchange"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Integrity is a function of IPsec and ensures data arrives unchanged at the destination through the use of a hash algorithm. Confidentiality is a function of IPsec and utilizes encryption to protect data transfers with a key. Authentication is a function of IPsec and provides specific access to users and devices with valid authentication factors. Secure key exchange is a function of IPsec and allows two peers to maintain their private key confidentiality while sharing their public key."
+    },
+    {
+      "n": 18,
+      "q": "Which two statements about the relationship between LANs and WANs are true? (Choose two.)",
+      "o": [
+        "Both LANs and WANs connect end devices.",
+        "WANs connect LANs at slower speed bandwidth than LANs connect their internal end devices.​",
+        "LANs connect multiple WANs together.",
+        "WANs must be publicly-owned, but LANs can be owned by either public or private entities.",
+        "WANs are typically operated through multiple ISPs, but LANs are typically operated by single organizations or individuals."
+      ],
+      "a": [
+        1,
+        4
+      ],
+      "why": "Although LANs and WANs can employ the same network media and intermediary devices, they serve very different areas and purposes. The administrative and geographical scope of a WAN is larger than that of a LAN. Bandwidth speeds are slower on WANs because of their increased complexity. The Internet is a network of networks, which can function under either public or private management."
+    },
+    {
+      "n": 19,
+      "q": "Which statement describes an important characteristic of a site-to-site VPN?",
+      "o": [
+        "It must be statically set up.",
+        "It is ideally suited for use by mobile workers.",
+        "It requires using a VPN client on the host PC.",
+        "It is commonly implemented over dialup and cable modem networks.",
+        "After the initial connection is established, it can dynamically change connection information."
+      ],
+      "a": [
+        0
+      ],
+      "why": "A site-to-site VPN is created between the network devices of two separate networks. The VPN is static and stays established. The internal hosts of the two networks have no knowledge of the VPN."
+    },
+    {
+      "n": 20,
+      "q": "Refer to the exhibit. NAT is configured on RT1 and RT2. The PC is sending a request to the web server. What IPv4 address is the source IP address in the packet between RT2 and the web server?",
+      "img": "images/ensa-cp3-q20.png",
+      "alt": "Exhibit for question 20",
+      "o": [
+        "192.0.2.2",
+        "172.16.1.10",
+        "203.0.113.10",
+        "172.16.1.254",
+        "192.168.1.5",
+        "209.165.200.245"
+      ],
+      "a": [
+        5
+      ],
+      "why": "Because the packet is between RT2 and the web server, the source IP address is the inside global address of PC, 209.165.200.245."
+    },
+    {
+      "n": 21,
+      "q": "Refer to the exhibit. The PC is sending a packet to the Server on the remote network. Router R1 is performing NAT overload. From the perspective of the PC, match the NAT address type with the correct IP address.",
+      "match": [
+        [
+          "Outside global",
+          "203.0.113.5"
+        ],
+        [
+          "Inside global",
+          "192.0.2.1"
+        ],
+        [
+          "Inside local",
+          "10.130.5.76"
+        ]
+      ]
+    },
+    {
+      "n": 22,
+      "q": "Which situation describes data transmissions over a WAN connection?",
+      "o": [
+        "An employee prints a file through a networked printer that is located in another building.",
+        "A manager sends an email to all employees in the department with offices that are located in several buildings.",
+        "An employee shares a database file with a co-worker who is located in a branch office on the other side of the city.",
+        "A network administrator in the office remotely accesses a web server that is located in the data center at the edge of the campus."
+      ],
+      "a": [
+        2
+      ],
+      "why": "When two offices across a city are communicating, it is most likely that the data transmissions are over some type of WAN connection. Data communications within a campus are typically over LAN connections."
+    },
+    {
+      "n": 23,
+      "q": "A company is considering updating the campus WAN connection. Which two WAN options are examples of the private WAN architecture? (Choose two.)",
+      "o": [
+        "Cable",
+        "Leased line",
+        "Ethernet WAN",
+        "Municipal Wi-Fi",
+        "Digital subscriber line"
+      ],
+      "a": [
+        1,
+        2
+      ],
+      "why": "An organization can connect to a WAN through basic two options:\n- Private WAN infrastructure - such as dedicated point-to-point leased lines, PSTN, ISDN, Ethernet WAN, ATM, or Frame Relay\n- Public WAN infrastructure - such as digital subscriber line (DSL), cable, satellite access, municipal Wi-Fi, WiMAX, or wireless cellular including 3G/4G"
+    },
+    {
+      "n": 24,
+      "q": "What is the function of the Diffie-Hellman algorithm within the IPsec framework?",
+      "o": [
+        "allows peers to exchange shared keys",
+        "provides strong data encryption",
+        "guarantees message integrity",
+        "provides authentication"
+      ],
+      "a": [
+        0
+      ],
+      "why": "The IPsec framework uses various protocols and algorithms to provide data confidentiality, data integrity, authentication, and secure key exchange. DH (Diffie-Hellman) is an algorithm used for key exchange. DH is a public key exchange method that allows two IPsec peers to establish a shared secret key over an insecure channel."
+    },
+    {
+      "n": 25,
+      "q": "What is the function of the Hashed Message Authentication Code (HMAC) algorithm in setting up an IPsec VPN?",
+      "o": [
+        "guarantees message integrity",
+        "authenticates the IPsec peers",
+        "protects IPsec keys during session negotiation",
+        "creates a secure channel for key negotiation"
+      ],
+      "a": [
+        0
+      ],
+      "why": "The IPsec framework uses various protocols and algorithms to provide data confidentiality, data integrity, authentication, and secure key exchange. The Hashed Message Authentication Code (HMAC) is a data integrity algorithm that uses a hash value to guarantee the integrity of a message."
+    },
+    {
+      "n": 26,
+      "q": "What algorithm is used with IPsec to provide data confidentiality?",
+      "o": [
+        "MD5",
+        "Diffie-Hellman",
+        "RSA",
+        "AES",
+        "SHA"
+      ],
+      "a": [
+        3
+      ],
+      "why": "The IPsec framework uses various protocols and algorithms to provide data confidentiality, data integrity, authentication, and secure key exchange. Two popular algorithms that are used to ensure that data is not intercepted and modified (data integrity) are MD5 and SHA. AES is an encryption protocol and provides data confidentiality. DH (Diffie-Hellman) is an algorithm that is used for key exchange. RSA is an algorithm that is used for authentication."
+    },
+    {
+      "n": 27,
+      "q": "What are two hashing algorithms used with IPsec AH to guarantee authenticity? (Choose two.)",
+      "o": [
+        "MD5",
+        "SHA",
+        "AES",
+        "DH",
+        "RSA"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "why": "The IPsec framework uses various protocols and algorithms to provide data confidentiality, data integrity, authentication, and secure key exchange. Two popular algorithms used to ensure that data is not intercepted and modified (data integrity and authenticity) are MD5 and SHA."
+    },
+    {
+      "n": 28,
+      "q": "What two algorithms can be part of an IPsec policy to provide encryption and hashing to protect interesting traffic? (Choose two.)",
+      "o": [
+        "AES",
+        "SHA",
+        "DH",
+        "RSA",
+        "PSK"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "why": "The IPsec framework uses various protocols and algorithms to provide data confidentiality, data integrity, authentication, and secure key exchange. Two algorithms that can be used within an IPsec policy to protect interesting traffic are AES, which is an encryption protocol, and SHA, which is a hashing algorithm."
+    },
+    {
+      "n": 29,
+      "q": "Which protocol creates a virtual point-to-point connection to tunnel unencrypted traffic between Cisco routers from a variety of protocols?",
+      "o": [
+        "OSPF",
+        "IPsec",
+        "IKE",
+        "GRE"
+      ],
+      "a": [
+        3
+      ],
+      "why": "Generic Routing Encapsulation (GRE) is a tunneling protocol developed by Cisco that encapsulates multiprotocol traffic between remote Cisco routers. GRE does not encrypt data. OSPF is a open source routing protocol. IPsec is a suite of protocols that allow for the exchange of information that can be encrypted and verified. Internet Key Exchange (IKE) is a key management standard used with IPsec."
+    },
+    {
+      "n": 30,
+      "q": "Which statement describes a VPN?",
+      "o": [
+        "VPNs use dedicated physical connections to transfer data between remote users.",
+        "VPNs use logical connections to create public networks through the Internet.",
+        "VPNs use open source virtualization software to create the tunnel through the Internet.",
+        "VPNs use virtual connections to create a private network through a public network."
+      ],
+      "a": [
+        3
+      ],
+      "why": "A VPN is a private network that is created over a public network. Instead of using dedicated physical connections, a VPN uses virtual connections routed through a public network between two network devices."
+    },
+    {
+      "n": 31,
+      "q": "Which two end points can be on the other side of an ASA site-to-site VPN configured using ASDM? (Choose two.)",
+      "o": [
+        "DSL switch",
+        "ISR router",
+        "Another ASA",
+        "Multilayer switch",
+        "Frame Relay switch"
+      ],
+      "a": [
+        1,
+        2
+      ],
+      "why": "ASDM supports creating an ASA site-to-site VPN between two ASAs or between an ASA and an ISR router."
+    },
+    {
+      "n": 32,
+      "q": "Which VPN solution allows the use of a web browser to establish a secure, remote-access VPN tunnel to the ASA?",
+      "o": [
+        "clientless SSL",
+        "client-based SSL",
+        "site-to-site using a preshared key",
+        "site-to-site using an ACL"
+      ],
+      "a": [
+        0
+      ],
+      "why": "When a web browser is used to securely access the corporate network, the browser must use a secure version of HTTP to provide SSL encryption. A VPN client is not required to be installed on the remote host, so a clientless SSL connection is used."
+    },
+    {
+      "n": 33,
+      "q": "Refer to the exhibit. Based on the output that is shown, what type of NAT has been implemented?",
+      "img": "images/ensa-cp3-q33.png",
+      "alt": "Exhibit for question 33",
+      "o": [
+        "dynamic NAT with a pool of two public IP addresses",
+        "PAT using an external interface",
+        "static NAT with one entry",
+        "static NAT with a NAT pool"
+      ],
+      "a": [
+        1
+      ],
+      "why": "The output shows that there are two inside global addresses that are the same but that have different port numbers. The only time port numbers are displayed is when PAT is being used. The same output would be indicative of PAT that uses an address pool. PAT with an address pool is appropriate when more than 4,000 simultaneous translations are needed by the company."
+    },
+    {
+      "n": 34,
+      "q": "In NAT terms, what address type refers to the globally routable IPv4 address of a destination host on the Internet?",
+      "o": [
+        "inside global",
+        "outside local",
+        "outside global",
+        "inside local"
+      ],
+      "a": [
+        2
+      ],
+      "why": "From the perspective of a NAT device, inside global addresses are used by external users to reach internal hosts. Inside local addresses are the addresses assigned to internal hosts. Outside global addresses are the addresses of destinations on the external network. Outside local addresses are the actual private addresses of destination hosts behind other NAT devices."
+    },
+    {
+      "n": 35,
+      "q": "What does NAT overloading use to track multiple internal hosts that use one inside global address?",
+      "o": [
+        "MAC addresses",
+        "port numbers",
+        "IP addresses",
+        "autonomous system numbers"
+      ],
+      "a": [
+        1
+      ],
+      "why": "NAT overloading, also known as Port Address Translation (PAT), uses port numbers to differentiate between multiple internal hosts."
+    },
+    {
+      "n": 36,
+      "q": "What two addresses are specified in a static NAT configuration?",
+      "o": [
+        "the inside local and the inside global",
+        "the inside global and the outside local",
+        "the inside local and the outside global",
+        "the outside global and the outside local"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Static NAT configuration specifies a single inside local address and a single inside global address."
+    },
+    {
+      "n": 37,
+      "q": "Refer to the exhibit. From the perspective of users behind the NAT router, what type of NAT address is 209.165.201.1?",
+      "img": "images/ensa-cp3-q37.gif",
+      "alt": "Exhibit for question 37",
+      "o": [
+        "outside global",
+        "outside local",
+        "inside local",
+        "inside global"
+      ],
+      "a": [
+        3
+      ],
+      "why": "From the perspective of users behind NAT, inside global addresses are used by external users to reach internal hosts. Inside local addresses are the addresses assigned to internal hosts. Outside global addresses are the addresses of destinations on the external network. Outside local addresses are the actual private addresses of destination hosts behind other NAT devices."
+    },
+    {
+      "n": 38,
+      "q": "Refer to the exhibit. Static NAT is being configured to allow PC 1 access to the web server on the internal network. What two addresses are needed in place of A and B to complete the static NAT configuration? (Choose two.)",
+      "img": "images/ensa-cp3-q38.gif",
+      "alt": "Exhibit for question 38",
+      "o": [
+        "A = 209.165.201.2",
+        "A = 10.1.0.13",
+        "B = 209.165.201.1",
+        "B = 209.165.201.7",
+        "B = 10.0.254.5"
+      ],
+      "a": [
+        1,
+        2
+      ],
+      "why": "Static NAT is a one-to-one mapping between an inside local address and an inside global address. By using static NAT, external devices can initiate connections to internal devices by using the inside global addresses. The NAT devices will translate the inside global address to the inside local address of the target host."
+    },
+    {
+      "n": 39,
+      "q": "What is the purpose of the overload keyword in the ip nat inside source list 1 pool NAT_POOL overload command?",
+      "o": [
+        "It allows many inside hosts to share one or a few inside global addresses.",
+        "It allows a pool of inside global addresses to be used by internal hosts.",
+        "It allows external hosts to initiate sessions with internal hosts.",
+        "It allows a list of internal hosts to communicate with a specific group of external hosts."
+      ],
+      "a": [
+        0
+      ],
+      "why": "Dynamic NAT uses a pool of inside global addresses that are assigned to outgoing sessions. If there are more internal hosts than public addresses in the pool, then an administrator can enable port address translation with the addition of the overload keyword. With port address translation, many internal hosts can share a single inside global address because the NAT device will track the individual sessions by Layer 4 port number."
+    },
+    {
+      "n": 40,
+      "q": "Refer to the exhibit. Which source address is being used by router R1 for packets being forwarded to the Internet?",
+      "img": "images/ensa-cp3-q40.gif",
+      "alt": "Exhibit for question 40",
+      "o": [
+        "198.51.100.3",
+        "209.165.202.141",
+        "10.6.15.2",
+        "209.165.200.225"
+      ],
+      "a": [
+        3
+      ],
+      "why": "The source address for packets forwarded by the router to the Internet will be the inside global address of 209.165.200.225. This is the address that the internal addresses from the 10.6.15.0 network will be translated to by NAT."
+    },
+    {
+      "n": 41,
+      "q": "Match each component of a WAN connection to its description.",
+      "match": [
+        [
+          "devices that put data on the local loop",
+          "data communications equipment"
+        ],
+        [
+          "devices and inside wiring located on the enterprise edge and which connect to a carrier link",
+          "customer premises equipment"
+        ],
+        [
+          "point that is established in a building or complex to separate customer equipment from service provider equipment",
+          "demarcation point"
+        ],
+        [
+          "customer devices that pass the data from a customer network or host computer for transmission over the WAN",
+          "data terminal equipment"
+        ]
+      ]
+    },
+    {
+      "n": 42,
+      "q": "Which two technologies are categorized as private WAN infrastructures? (Choose two.)",
+      "o": [
+        "Cable",
+        "DSL",
+        "Frame Relay",
+        "MetroE",
+        "VPN"
+      ],
+      "a": [
+        2,
+        3
+      ],
+      "why": "Private WAN technologies include leased lines, dialup, ISDN, Frame Relay, ATM, Ethernet WAN (an example is MetroE), MPLS, and VSAT."
+    },
+    {
+      "n": 43,
+      "q": "Match the scenario to the WAN solution.",
+      "match": [
+        [
+          "A teleworker would like to bundle the Internet connection with other phone and TV services.",
+          "Cable"
+        ],
+        [
+          "A company requires higher download speeds than upload speeds and wants to use existing phone lines.",
+          "DSL"
+        ],
+        [
+          "A company has a headquarters and four remote locations. The headquarters site will require more bandwidth than the four remote sites.",
+          "Frame Relay"
+        ],
+        [
+          "A multi-site college wants to connect using Ethernet technology between the sites.",
+          "MetroE"
+        ],
+        [
+          "A company would like guaranteed bandwidth using a point-to-point link that requires minimal expertise to install and maintain.",
+          "T1"
+        ]
+      ]
+    },
+    {
+      "n": 44,
+      "q": "Which two technologies provide enterprise-managed VPN solutions? (Choose two.)",
+      "o": [
+        "Frame Relay",
+        "Site-to-site VPN",
+        "Layer 2 MPLS VPN",
+        "Layer 3 MPLS VPN",
+        "Remote access VPN"
+      ],
+      "a": [
+        1,
+        4
+      ],
+      "why": "VPNs can be managed and deployed as either of two types:\n- Enterprise VPNs – Enterprise-managed VPNs are a common solution for securing enterprise traffic across the internet. Site-to-site and remote access VPNs are examples of enterprise managed VPNs.\n- Service Provider VPNs – Service provider managed VPNs are created and managed over the provider network. Layer 2 and Layer 3 MPLS are examples of service provider managed VPNs. Other legacy WAN solutions include Frame Relay and ATM VPNs."
+    },
+    {
+      "n": 45,
+      "q": "Which two types of VPNs are examples of enterprise-managed remote access VPNs? (Choose two.)",
+      "o": [
+        "IPsec VPN",
+        "Clientless SSL VPN",
+        "GRE over IPsec VPN",
+        "Client-based IPsec VPN",
+        "IPsec Virtual Tunnel Interface VPN"
+      ],
+      "a": [
+        1,
+        3
+      ],
+      "why": "Enterprise managed VPNs can be deployed in two configurations:\n- Remote Access VPN - This VPN is created dynamically when required to establish a secure connection between a client and a VPN server. Remote access VPNs include client-based IPsec VPNs and clientless SSL VPNs.\n- Site-to-site VPN - This VPN is created when interconnecting devices are preconfigured with information to establish a secure tunnel. VPN traffic is encrypted only between the interconnecting devices, and internal hosts have no knowledge that a VPN is used. Site-to-site VPNs include IPsec, GRE over IPsec, Cisco Dynamic Multipoint (DMVPN), and IPsec Virtual Tunnel Interface (VTI) VPNs."
+    },
+    {
+      "n": 46,
+      "q": "What type of address is 10.131.48.7?",
+      "o": [
+        "private",
+        "public"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 47,
+      "q": "What type of address is 10.19.6.7?",
+      "o": [
+        "private",
+        "public"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 48,
+      "q": "What type of address is 192.168.7.98?",
+      "o": [
+        "private",
+        "public"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 49,
+      "q": "What type of address is 64.100.190.189?",
+      "o": [
+        "public",
+        "private"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 50,
+      "q": "What type of address is 198.133.219.148?",
+      "o": [
+        "public",
+        "private"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 51,
+      "q": "What type of address is 128.107.240.239?",
+      "o": [
+        "public",
+        "private"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 52,
+      "q": "What type of address is 64.101.198.197?",
+      "o": [
+        "public",
+        "private"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 53,
+      "q": "What type of address is 10.100.34.34?",
+      "o": [
+        "private",
+        "public"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 54,
+      "q": "What type of address is 10.100.126.126?",
+      "o": [
+        "private",
+        "public"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 55,
+      "q": "What type of address is 192.168.7.126?",
+      "o": [
+        "private",
+        "public"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 56,
+      "q": "Which type of VPN involves passenger, carrier, and transport protocols?",
+      "o": [
+        "GRE over IPsec",
+        "IPsec virtual tunnel interface",
+        "MPLS VPN",
+        "Dynamic multipoint VPN"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 57,
+      "q": "Which type of VPN supports multiple sites by applying configurations to virtual interfaces instead of physical interfaces?",
+      "o": [
+        "IPsec virtual tunnel interface",
+        "Dynamic multipoint VPN",
+        "MPLS VPN",
+        "GRE over IPsec"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 58,
+      "q": "Which type of VPN connects using the Transport Layer Security (TLS) feature?",
+      "o": [
+        "SSL VPN",
+        "GRE over IPsec",
+        "Dynamic multipoint VPN",
+        "IPsec virtual tunnel interface"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 59,
+      "q": "Which type of VPN connects using the Transport Layer Security (TLS) feature?",
+      "o": [
+        "SSL VPN",
+        "MPLS VPN",
+        "IPsec virtual tunnel interface",
+        "Dynamic multipoint VPN"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 60,
+      "q": "Which type of VPN has both Layer 2 and Layer 3 implementations?",
+      "o": [
+        "MPLS VPN",
+        "IPsec virtual tunnel interface",
+        "Dynamic multipoint VPN",
+        "GRE over IPsec"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 61,
+      "q": "Which type of VPN has both Layer 2 and Layer 3 implementations?",
+      "o": [
+        "MPLS VPN",
+        "SSL VPN",
+        "GRE over IPsec",
+        "Dynamic multipoint VPN"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 62,
+      "q": "Which type of VPN allows multicast and broadcast traffic over a secure site-to-site VPN?",
+      "o": [
+        "GRE over IPsec",
+        "SSL VPN",
+        "Dynamic multipoint VPN",
+        "IPsec virtual tunnel interface"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 63,
+      "q": "Which type of VPN uses the public key infrastructure and digital certificates?",
+      "o": [
+        "SSL VPN",
+        "GRE over IPsec",
+        "Dynamic multipoint VPN",
+        "IPsec virtual tunnel interface"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 64,
+      "q": "Which type of VPN involves a nonsecure tunneling protocol being encapsulated by IPsec?",
+      "o": [
+        "GRE over IPsec",
+        "Dynamic multipoint VPN",
+        "IPsec virtual tunnel interface",
+        "SSL VPN"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 65,
+      "q": "Which type of VPN routes packets through virtual tunnel interfaces for encryption and forwarding?",
+      "o": [
+        "IPsec virtual tunnel interface",
+        "MPLS VPN",
+        "Dynamic multipoint VPN",
+        "GRE over IPsec"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 66,
+      "q": "PT Activity\nOpen the PT Activity. Perform the tasks in the activity instructions and then answer the question.\nWhat problem is causing PC-A to be unable to communicate with the Internet?",
+      "file": "files/ensa-cp3-q66.pka",
+      "o": [
+        "The static route should not reference the interface, but the outside address instead.",
+        "This router should be configured to use static NAT instead of PAT.",
+        "The ip nat inside source command refers to the wrong interface.",
+        "The access list used in the NAT process is referencing the wrong subnet.",
+        "The NAT interfaces are not correctly assigned."
+      ],
+      "a": [
+        4
+      ],
+      "why": "The output of show ip nat statistics shows that the inside interface is FastEthernet0/0 but that no interface has been designated as the outside interface. This can be fixed by adding the command ip nat outside to interface Serial0/0/0."
+    }
+  ]
+});
+
+addEnsaExam(12, {
+  "module": "Optimize, Monitor, and Troubleshoot Networks Exam",
+  "title": "Optimize, Monitor, and Troubleshoot Networks Exam",
+  "questions": [
+    {
+      "n": 1,
+      "q": "What are the three layers of the switch hierarchical design model? (Choose three.)",
+      "o": [
+        "access",
+        "data link",
+        "core",
+        "network access",
+        "enterprise",
+        "distribution"
+      ],
+      "a": [
+        0,
+        2,
+        5
+      ],
+      "why": "The access layer is the lowest layer and it provides network access to users. The distribution layer has many functions, but it aggregates data from the access layer, provides filtering, policy control, and sets Layer 3 routing boundaries. The core layer provides high speed connectivity."
+    },
+    {
+      "n": 2,
+      "q": "A computer can access devices on the same network but cannot access devices on other networks. What is the probable cause of this problem?",
+      "o": [
+        "The cable is not connected properly to the NIC.",
+        "The computer has an invalid IP address.",
+        "The computer has an incorrect subnet mask.",
+        "The computer has an invalid default gateway address."
+      ],
+      "a": [
+        3
+      ],
+      "why": "The default gateway is the address of the device a host uses to access the Internet or another network. If the default gateway is missing or incorrect, that host will not be able to communicate outside the local network. Because the host can access other hosts on the local network, the network cable and the other parts of the IP configuration are working."
+    },
+    {
+      "n": 3,
+      "q": "Refer to the exhibit. A user has configured a NIC on the PC as shown but finds that the PC is unable to access the Internet. What is the problem?",
+      "img": "images/ensa-cp4-q3.png",
+      "alt": "Exhibit for question 3",
+      "o": [
+        "The preferred DNS address is incorrect.",
+        "There should not be an alternate DNS server.",
+        "The settings were not validated upon exit.",
+        "The default gateway address is incorrect."
+      ],
+      "a": [
+        3
+      ],
+      "why": "In order for a computer to communicate outside its network, it must have a valid default gateway configured.This address cannot be the same as the IP address of the computer."
+    },
+    {
+      "n": 4,
+      "q": "Match the functions to the corresponding layers.",
+      "match": [
+        [
+          "represents the network edge",
+          "access layer"
+        ],
+        [
+          "provides network access to the user",
+          "access layer"
+        ],
+        [
+          "implements network access policy",
+          "access layer"
+        ],
+        [
+          "establishes Layer 3 routing boundaries",
+          "distribution layer"
+        ],
+        [
+          "provides high-speed backbone connectivity",
+          "core layer"
+        ],
+        [
+          "functions as an aggregator for all the campus blocks",
+          "core layer"
+        ]
+      ],
+      "why": "Options matched to the correct selection. Access layerCore layerDistribution layer\nRepresents the network edge — Provides high-speed backbone connectivity — Establishes Layer 3 routing boundaries\nProvides network access to the user — Functions as an aggregator for all the campus blocks\nImplements network access policy"
+    },
+    {
+      "n": 5,
+      "q": "Refer to the exhibit. What two types of devices are connected to R1? (Choose two.)",
+      "img": "images/ensa-cp4-q5.png",
+      "alt": "Exhibit for question 5",
+      "o": [
+        "router",
+        "switch",
+        "repeater",
+        "hub",
+        "source Route Bridge"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "why": "The capabilities of the devices displayed by the output show them to be a Cisco 2811 series router, Cisco 1941 series router, and a Cisco 2960 switch."
+    },
+    {
+      "n": 6,
+      "q": "Refer to the exhibit. R1 and R3 are connected to each other via the local serial 0/0/0 interface. Why are they not forming an adjacency?",
+      "img": "images/ensa-cp4-q6.jpg",
+      "alt": "Exhibit for question 6",
+      "o": [
+        "They are in different subnets.",
+        "They have different routing processes.",
+        "They have different router IDs.",
+        "The connecting interfaces are configured as passive."
+      ],
+      "a": [
+        0
+      ],
+      "why": "The routers need to be in the same subnet in order to form an adjacency. The routing processes can be different on each router. The router IDs must be different for routers that participate in the same routing domain. The interfaces are not passive."
+    },
+    {
+      "n": 7,
+      "q": "A network administrator configures a router with the command sequence:\nR1(config)# boot system tftp://c1900-universalk9-mz.SPA.152-4.M3.bin\nR1(config)# boot system rom\nWhat is the effect of the command sequence?",
+      "o": [
+        "On next reboot, the router will load the IOS image from ROM.",
+        "The router will copy the IOS image from the TFTP server and then reboot the system.",
+        "The router will load IOS from the TFTP server. If the image fails to load, it will load the IOS image from ROM.",
+        "The router will search and load a valid IOS image in the sequence of flash, TFTP, and ROM."
+      ],
+      "a": [
+        2
+      ],
+      "why": "The boot system command is a global configuration command that allows the user to specify the source for the Cisco IOS Software image to load. In this case, the router is configured to boot from the IOS image that is stored on the TFTP server and will use the ROMmon imagethat is located in the ROM if it fails to locate the TFTP server or fails to load a valid image from the TFTP server."
+    },
+    {
+      "n": 8,
+      "q": "Match the borderless switched network guideline description to the principle.",
+      "match": [
+        [
+          "allows intelligent traffic load sharing by using all network resources",
+          "flexibility"
+        ],
+        [
+          "allows seamless network expansion and integrated service enablement on an on-demand basis",
+          "modularity"
+        ],
+        [
+          "facilitates understanding the role of each device at every tier, simplifies deployment, operation, management, and reduces fault domains at every tier",
+          "hierarchical"
+        ],
+        [
+          "satisfies user expectations for keeping the network always on",
+          "resiliency"
+        ]
+      ]
+    },
+    {
+      "n": 9,
+      "q": "What is a definition of a two-tier LAN network design?",
+      "o": [
+        "access and core layers collapsed into one tier, and the distribution layer on a separate tier",
+        "access and distribution layers collapsed into one tier, and the core layer on a separate tier",
+        "distribution and core layers collapsed into one tier, and the access layer on a separate tier",
+        "access, distribution, and core layers collapsed into one tier, with a separate backbone layer"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Maintaining three separate network tiers is not always required or cost-efficient. All network designs require an access layer, but a two-tier design can collapse the distribution and core layers into one layer to serve the needs of a small location with few users."
+    },
+    {
+      "n": 10,
+      "q": "An administrator wants to replace the configuration file on a Cisco router by loading a new configuration file from a TFTP server. What two things does the administrator need to know before performing this task? (Choose two.)",
+      "o": [
+        "Router IP address",
+        "TFTP server IP address",
+        "Name of the configuration file that is currently stored on the router",
+        "Name of the configuration file that is stored on the TFTP server",
+        "Configuration register value"
+      ],
+      "a": [
+        1,
+        3
+      ],
+      "why": "In order to identify the exact location of the desired configuration file, the IP address of the TFTP server and the name of the configuration file are essential information. Because the file is a new configuration, the name of the current configuration file is not necessary."
+    },
+    {
+      "n": 11,
+      "q": "Refer to the exhibit. Which of the three Cisco IOS images shown will load into RAM?",
+      "img": "images/ensa-cp4-q11.png",
+      "alt": "Exhibit for question 11",
+      "o": [
+        "The router selects an image depending on the value of the configuration register.",
+        "The router selects the third Cisco IOS image because it is the most recent IOS image.",
+        "The router selects the second Cisco IOS image because it is the smallest IOS image.",
+        "The router selects an image depending on the boot system command in the configuration.",
+        "The router selects the third Cisco IOS image because it contains the advipservicesk9 image."
+      ],
+      "a": [
+        3
+      ],
+      "why": "When performing an upgrade or testing different IOS versions, the boot system command is used to select which image is used to boot the Cisco device."
+    },
+    {
+      "n": 12,
+      "q": "Refer to the exhibit. Why are routers R1 and R2 not able to establish an OSPF adjacency?​",
+      "img": "images/ensa-cp4-q12.gif",
+      "alt": "Exhibit for question 12",
+      "o": [
+        "The router ID values are not the same in both routers.",
+        "The serial interfaces are not in the same area.",
+        "The process numbers are not the same in both routers.",
+        "A backbone router cannot establish an adjacency with an ABR router."
+      ],
+      "a": [
+        1
+      ],
+      "why": "On router R1, the network 192.168.10.0/30 is defined in the wrong area (area 1). It has to be defined in area 0 in order to establish adjacency with router R2, which has the network 192.168.10.0/30 defined in area 0."
+    },
+    {
+      "n": 13,
+      "q": "In which step of gathering symptoms does the network engineer determine if the problem is at the core, distribution, or access layer of the network?",
+      "o": [
+        "Document the symptoms.",
+        "Determine the symptoms.",
+        "Gather information.",
+        "Determine ownership.",
+        "Narrow the scope."
+      ],
+      "a": [
+        4
+      ],
+      "why": "In the \"narrow the scope\" step of gathering symptoms, a network engineer will determine if the network problem is at the core, distribution, or access layer of the network. Once this step is complete and the layer is identified, the network engineer can determine which pieces of equipment are the most likely cause."
+    },
+    {
+      "n": 14,
+      "q": "When is the most appropriate time to measure network operations to establish a network performance baseline?",
+      "o": [
+        "at random times during a 10 week period, so that abnormal traffic levels can be detected",
+        "during quiet vacation periods, so that the level of non-data traffic can be determined",
+        "whenever high network use is detected, so that how the network performs under stress can be monitored",
+        "at the same time each day across a set period of average working days, so that typical traffic patterns can be established"
+      ],
+      "a": [
+        3
+      ],
+      "why": "The purpose of establishing a network performance baseline is to provide a reference of normal or average network use to enable data traffic anomalies to be detected and then investigated. Network operations that are not average, or are not normal, cannot be used to establish a network performance baseline."
+    },
+    {
+      "n": 15,
+      "q": "What is the principle that is applied when a network technician is troubleshooting a network fault by using the divide-and-conquer method?",
+      "o": [
+        "Testing is performed at all layers of the OSI model until a non-functioning component is found.",
+        "Once it is verified that a component in a particular layer is functioning properly, testing can then be performed on any other layer.",
+        "Testing is performed at Layer 7 and at Layer 1, then at Layers 6 and 2, and so on, working towards the middle of the stack until all layers are verified as operational.",
+        "Once it is verified that components in a particular layer are functioning properly, it can then be assumed that components in the layers below it are also functional."
+      ],
+      "a": [
+        3
+      ],
+      "why": "The nature of the OSI and TCP/IP layered models is that upper layers are dependent on lower layers. So when troubleshooting, if a particular layer is found to be working correctly then it can be assumed that all layers below it are also functioning correctly."
+    },
+    {
+      "n": 16,
+      "q": "What are two reasons to create a network baseline? (Choose two.)",
+      "o": [
+        "to determine what kind of equipment to implement",
+        "to evaluate security vulnerabilities in the network",
+        "to identify future abnormal network behavior",
+        "to design a network according to a proper model",
+        "to determine if the network can deliver the required policies",
+        "to select a routing protocol"
+      ],
+      "a": [
+        2,
+        4
+      ],
+      "why": "A network baseline is created to provide a comparison point, at the time that the network is performing optimally, to whatever changes are implemented in the infrastructure. A baseline helps to keep track of the performance, to track the traffic patterns, and to monitor network behavior."
+    },
+    {
+      "n": 17,
+      "q": "Which troubleshooting tool would a network administrator use to check the Layer 2 header of frames that are leaving a particular host?",
+      "o": [
+        "Protocol analyzer",
+        "Baselining tool",
+        "Knowledge base",
+        "CiscoView"
+      ],
+      "a": [
+        0
+      ],
+      "why": "A protocol analyzer such as Wireshark is capable of displaying the headers of data at any OSI Layer."
+    },
+    {
+      "n": 18,
+      "q": "Which statement describes SNMP operation?",
+      "o": [
+        "An NMS periodically polls the SNMP agents that are residing on managed devices by using traps to query the devices for data.",
+        "A get request is used by the SNMP agent to query the device for data.",
+        "An SNMP agent that resides on a managed device collects information about the device and stores that information remotely in the MIB that is located on the NMS.​",
+        "A set request is used by the NMS to change configuration variables in the agent device."
+      ],
+      "a": [
+        3
+      ],
+      "why": "An SNMP agent that resides on a managed device collects and stores information about the device and its operation. This information is stored by the agent locally in the MIB. An NMS periodically polls the SNMP agents that are residing on managed devices by using the get request to query the devices for data."
+    },
+    {
+      "n": 19,
+      "q": "What configuration scenario would offer the most protection to SNMP get and set messages?",
+      "o": [
+        "SNMP community strings",
+        "SNMPv2 for in-band management with read-write community strings",
+        "SNMPv3 configured with the auth security level",
+        "SNMPv1 with out-of-band management in a private subnet"
+      ],
+      "a": [
+        2
+      ],
+      "why": "SNMPv3 supports authentication and encryption with the auth and priv security levels. SNMPv1 and SNMPv2 do not support authentication or encryption. Using a default community string is not secure because the default string of \"public\" is well known and would allow anyone with SNMP systems to read device MIBs."
+    },
+    {
+      "n": 20,
+      "q": "What is a basic function of the Cisco Borderless Architecture access layer?",
+      "o": [
+        "aggregates Layer 2 broadcast domains",
+        "aggregates Layer 3 routing boundaries",
+        "provides access to the user",
+        "provides fault isolation"
+      ],
+      "a": [
+        2
+      ],
+      "why": "A function of the Cisco Borderless Architecture access layer is providing network access to the users. Layer 2 broadcast domain aggregation, Layer 3 routing boundaries aggregation, and high availability are distribution layer functions. The core layer provides fault isolation and high-speed backbone connectivity."
+    },
+    {
+      "n": 21,
+      "q": "What network design would contain the scope of disruptions on a network should a failure occur?",
+      "o": [
+        "the installation of only enterprise class equipment throughout the network",
+        "the configuration of all access layer devices to share a single gateway",
+        "the reduction in the number of redundant devices and connections in the network core",
+        "the deployment of distribution layer switches in pairs and the division of access layer switch connections between them"
+      ],
+      "a": [
+        3
+      ],
+      "why": "One way to contain the impact of a failure on the network is to implement redundancy. One way this is accomplished is by deploying redundant distribution layer switches and dividing the access layer switch connections between the redundant distribution layer switches. This creates what is called a switch block. Failures in a switch block are contained to that block and do not bring down the whole network."
+    },
+    {
+      "n": 22,
+      "q": "What are three functions provided by the syslog service? (Choose three.)",
+      "o": [
+        "to gather logging information for monitoring and troubleshooting",
+        "to select the type of logging information that is captured",
+        "to specify the destinations of captured messages",
+        "to periodically poll agents for data",
+        "to provide statistics on packets that are flowing through a Cisco device",
+        "to provide traffic analysis"
+      ],
+      "a": [
+        0,
+        1,
+        2
+      ],
+      "why": "There are three primary functions provided by the syslog service:\n- gathering logging information\n- selection of the type of information to be logged\n- selection of the destination of the logged information"
+    },
+    {
+      "n": 23,
+      "q": "Refer to the exhibit. A network engineer configured an ACL preventing Telnet and HTTP access to the HQ web server from guest users in the Branch LAN. The address of the web server is 192.168.1.10 and all guest users are assigned addresses in the 192.168.10.0/24 network. After implementing the ACL, no one can access any of the HQ servers. What is the problem?",
+      "img": "images/ensa-cp4-q23.jpg",
+      "alt": "Exhibit for question 23",
+      "o": [
+        "Inbound ACLs must be routed before they are processed.",
+        "The ACL is implicitly denying access to all the servers.",
+        "Named ACLs require the use of port numbers.",
+        "The ACL is applied to the interface using the wrong direction."
+      ],
+      "a": [
+        1
+      ],
+      "why": "Both named and numbered ACLs have an implicit deny ACE at the end of the list. This implicit deny blocks all traffic."
+    },
+    {
+      "n": 24,
+      "q": "What is the function of the MIB element as part of a network management system?",
+      "o": [
+        "to store data about a device",
+        "to collect data from SNMP agents",
+        "to change configurations on SNMP agents",
+        "to send and retrieve network management information"
+      ],
+      "a": [
+        0
+      ],
+      "why": "The Management Information Base (MIB) resides on a networking device and stores operational data about the device. The SNMP manager can collect information from SNMP agents. The SNMP agent provides access to the information."
+    },
+    {
+      "n": 25,
+      "q": "As the network administrator you have been asked to implement EtherChannel on the corporate network. What does this configuration consist of?",
+      "o": [
+        "providing redundant links that dynamically block or forward traffic",
+        "grouping multiple physical ports to increase bandwidth between two switches",
+        "grouping two devices to share a virtual IP address",
+        "providing redundant devices to allow traffic to flow in the event of device failure"
+      ],
+      "a": [
+        1
+      ],
+      "why": "EtherChannel is utilized on a network to increase speed capabilities by grouping multiple physical ports into one or more logical EtherChannel links between two switches. STP is used to provide redundant links that dynamically block or forward traffic between switches. FHRPs are used to group physical devices to provide traffic flow in the event of failure."
+    },
+    {
+      "n": 26,
+      "q": "Which characteristic would most influence a network design engineer to select a multilayer switch over a Layer 2 switch?",
+      "o": [
+        "ability to build a routing table",
+        "ability to aggregate multiple ports for maximum data throughput",
+        "ability to provide power to directly-attached devices and the switch itself",
+        "ability to have multiple forwarding paths through the switched network based on VLAN number(s)"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Multilayer switches, also known as Layer 3 switches, can route and build a routing table. This capability is required in a multi-VLAN network and would influence the network designer to select a multilayer switch. The other options are features also available on Layer 2 switches, so they would not influence the decision to select a multilayer switch."
+    },
+    {
+      "n": 27,
+      "q": "A network designer is considering whether to implement a switch block on the company network. What is the primary advantage of deploying a switch block?",
+      "o": [
+        "A single core router provides all the routing between VLANs.",
+        "The failure of a switch block will not impact all end users.",
+        "This is a security feature that is available on all new Catalyst switches.",
+        "This is network application software that prevents the failure of a single network device."
+      ],
+      "a": [
+        1
+      ],
+      "why": "The configuration of a switch block provides redundancy so that the failure of a single network device generally has little or no effect on end users."
+    },
+    {
+      "n": 28,
+      "q": "Which action should be taken when planning for redundancy on a hierarchical network design?",
+      "o": [
+        "immediately replace a non-functioning module, service or device on a network",
+        "continually purchase backup equipment for the network",
+        "implement STP portfast between the switches on the network",
+        "add alternate physical paths for data to traverse the network"
+      ],
+      "a": [
+        3
+      ],
+      "why": "One method of implementing redundancy is path redundancy, installing alternate physical paths for data to traverse the network. Redundant links in a switched network supports high availability and can be used for load balancing, reducing congestion on the network."
+    },
+    {
+      "n": 29,
+      "q": "Refer to the exhibit. Which devices exist in the failure domain when switch S3 loses power?",
+      "img": "images/ensa-cp4-q29.png",
+      "alt": "Exhibit for question 29",
+      "o": [
+        "S4 and PC_2",
+        "PC_3 and AP_2",
+        "AP_2 and AP_1",
+        "PC_3 and PC_2",
+        "S1 and S4"
+      ],
+      "a": [
+        1
+      ],
+      "why": "A failure domain is the area of a network that is impacted when a critical device such as switch S3 has a failure or experiences problems."
+    },
+    {
+      "n": 30,
+      "q": "What are two benefits of extending access layer connectivity to users through a wireless medium? (Choose two.)",
+      "o": [
+        "increased flexibility",
+        "decreased number of critical points of failure",
+        "reduced costs",
+        "increased bandwidth availability",
+        "increased network management options"
+      ],
+      "a": [
+        0,
+        2
+      ],
+      "why": "Wireless connectivity at the access layer provides increased flexibility, reduced costs, and the ability to grow and adapt to changing business requirements. Utilizing wireless routers and access points can provide an increase in the number of central points of failure. Wireless routers and access points will not provide an increase in bandwidth availability."
+    },
+    {
+      "n": 31,
+      "q": "Refer to the exhibit. A network administrator issues the show lldp neighbors command on a switch. What are two conclusions that can be drawn? (Choose two.)",
+      "img": "images/ensa-cp4-q31.png",
+      "alt": "Exhibit for question 31",
+      "o": [
+        "Dev2 is a switch.",
+        "S1 has only two interfaces.",
+        "Dev1 is a switch with mixed types of interfaces.",
+        "Dev1 is connected to interface Fa0/5 of S1.",
+        "Dev1 is connected to interface Fa0/4 of Dev2."
+      ],
+      "a": [
+        0,
+        3
+      ],
+      "why": "In the output from the show lldp command, under Capability, R indicates a router and B indicates a bridge (switch). Nothing indicates that Dev1 and Dev2 are connected to one another."
+    },
+    {
+      "n": 32,
+      "q": "The command ntp server 10.1.1.1 is issued on a router. What impact does this command have?",
+      "o": [
+        "determines which server to send system log files to",
+        "identifies the server on which to store backup configurations",
+        "ensures that all logging will have a time stamp associated with it",
+        "synchronizes the system clock with the time source with IP address 10.1.1.1"
+      ],
+      "a": [
+        3
+      ],
+      "why": "The ntp server ip-address global configuration command configures the NTP server for IOS devices."
+    },
+    {
+      "n": 33,
+      "q": "Refer to the exhibit. The network administrator enters these commands into the R1 router:\nR1# copy running-config tftp\nAddress or name of remote host [ ]?\nWhen the router prompts for an address or remote host name, what IP address should the administrator enter at the prompt?",
+      "img": "images/ensa-cp4-q33.jpg",
+      "alt": "Exhibit for question 33",
+      "o": [
+        "192.168.9.254",
+        "192.168.10.1",
+        "192.168.10.2",
+        "192.168.11.252",
+        "192.168.11.254"
+      ],
+      "a": [
+        3
+      ],
+      "why": "The requested address is the address of the TFTP server. A TFTP server is an application that can run on a multitude of network devices including a router, server, or even a networked PC."
+    },
+    {
+      "n": 34,
+      "q": "Refer to the exhibit. A network administrator has configured OSPFv2 on the two Cisco routers as shown. PC1 is unable to connect to PC2. What should the administrator do first when troubleshooting the OSPFv2 implementation?",
+      "img": "images/ensa-cp4-q34.png",
+      "alt": "Exhibit for question 34",
+      "o": [
+        "Test Layer 3 connectivity between the directly connected routers.",
+        "Turn off OSPFv2.",
+        "Disconnect the serial link between router R1 and R2.",
+        "Implement the network 192.168.255.0 0.0.0.3 area 0 command on router R1."
+      ],
+      "a": [
+        0
+      ],
+      "why": "A prerequisite for OSPFv2 neighbor relationships to form between two routers is Layer 3 connectivity. A successful ping confirms that a router interface is active and may be able to form an OSPF neighbor adjacency."
+    },
+    {
+      "n": 35,
+      "q": "Voice packets are being received in a continuous stream by an IP phone, but because of network congestion the delay between each packet varies and is causing broken conversations. What term describes the cause of this condition?",
+      "o": [
+        "buffering",
+        "latency",
+        "queuing",
+        "jitter"
+      ],
+      "a": [
+        3
+      ],
+      "why": "Jitter is the variation in the latency or delay of received packets. When data is sent, packets are sent in a continuous stream and are spaced evenly apart. Because of network congestion, the delay between each packet can vary instead of remaining constant."
+    },
+    {
+      "n": 36,
+      "q": "What are two characteristics of voice traffic? (Choose two.)",
+      "o": [
+        "Dropped voice packets are not retransmitted.",
+        "Voice traffic requires at least 384 kbs of bandwidth.",
+        "Voice traffic consumes lots of network resources.",
+        "Voice traffic is unpredictable and inconsistent.",
+        "Voice traffic latency should not exceed 150 ms."
+      ],
+      "a": [
+        0,
+        4
+      ],
+      "why": "Voice traffic does not consume a lot of network resources, such as bandwidth. However, it is very sensitive to delay and dropped packets cannot be retransmitted. For good voice quality, the amount of latency should always be less than 150 milliseconds."
+    },
+    {
+      "n": 37,
+      "q": "Which queuing algorithm has only a single queue and treats all packets equally?",
+      "o": [
+        "FIFO",
+        "CBWFQ",
+        "WFQ",
+        "LLQ"
+      ],
+      "a": [
+        0
+      ],
+      "why": "FIFO queuing sends packets out an interface in the order that they had arrived and does not make a decision about packet priority. All packets are treated equally."
+    },
+    {
+      "n": 38,
+      "q": "A network administrator is deploying QoS with the ability to provide a special queue for voice traffic so that voice traffic is forwarded before network traffic in other queues. Which queuing method would be the best choice?",
+      "o": [
+        "FIFO",
+        "WFQ",
+        "CBWFQ",
+        "LLQ"
+      ],
+      "a": [
+        3
+      ],
+      "why": "Low latency queuing (LLQ) allows delay-sensitive data, such as voice traffic, to be defined in a strict priority queue (PQ) and to always be sent first before any packets in any other queue are forwarded."
+    },
+    {
+      "n": 39,
+      "q": "What are two characteristics of the best-effort QoS model? (Choose two.)",
+      "o": [
+        "It does not provide a delivery guarantee for packets.",
+        "It uses a connection-oriented approach with QoS.",
+        "It treats all network packets in the same way.",
+        "It allows end hosts to signal their QoS needs to the network.",
+        "It provides preferential treatment for voice packets."
+      ],
+      "a": [
+        0,
+        2
+      ],
+      "why": "The best-effort QoS model provides no guarantees and it is commonly used on the Internet. The best-effort QoS model treats all network packets in the same way."
+    },
+    {
+      "n": 40,
+      "q": "What are two approaches to prevent packet loss due to congestion on an interface? (Choose two.)",
+      "o": [
+        "Prevent bursts of traffic.",
+        "Drop lower-priority packets.",
+        "Decrease buffer space.",
+        "Disable queuing mechanisms.",
+        "Increase link capacity."
+      ],
+      "a": [
+        1,
+        4
+      ],
+      "why": "There are three approaches to prevent sensitive traffic from being dropped:\n- Increase link capacity to ease or prevent congestion.\n- Guarantee enough bandwidth and increase buffer space to accommodate bursts of traffic from fragile flows.\n- Prevent congestion by dropping lower-priority packets before congestion occurs."
+    },
+    {
+      "n": 41,
+      "q": "What is the benefit of deploying Layer 3 QoS marking across an enterprise network?",
+      "o": [
+        "Layer 3 marking can carry QoS information on switches that are not IP aware.",
+        "Layer 3 marking can be used to carry non-IP traffic.",
+        "Layer 3 marking can be carried in the 802.1Q fields.",
+        "Layer 3 marking can carry the QoS information end-to-end."
+      ],
+      "a": [
+        3
+      ],
+      "why": "Marking traffic at Layer 2 or Layer 3 is very important and will affect how traffic is treated in a network using QoS.\n- Layer 2 marking of frames can be performed for non-IP traffic.\n- Layer 2 marking of frames is the only QoS option available for switches that are not \"IP aware.\"\n- Layer 3 marking will carry the QoS information end-to-end."
+    },
+    {
+      "n": 42,
+      "q": "What is the function of a QoS trust boundary?",
+      "o": [
+        "A trust boundary identifies the location where traffic cannot be remarked.",
+        "A trust boundary identifies which devices trust the marking on packets that enter a network.",
+        "A trust boundary only allows traffic to enter if it has previously been marked.",
+        "A trust boundary only allows traffic from trusted endpoints to enter the network."
+      ],
+      "a": [
+        1
+      ],
+      "why": "Network traffic is classified and marked as close to the source device as possible. The trust boundary is the location where the QoS markings on a packet are trusted as they enter an enterprise network."
+    },
+    {
+      "n": 43,
+      "q": "Which type of network traffic cannot be managed using congestion avoidance tools?",
+      "o": [
+        "TCP",
+        "UDP",
+        "IP",
+        "ICMP"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Queuing and compression techniques can help to reduce and prevent UDP packet loss, but there is no congestion avoidance for User Datagram Protocol (UDP) based traffic."
+    },
+    {
+      "n": 44,
+      "q": "When QoS is implemented in a converged network, which two factors can be controlled to improve network performance for real-time traffic? (Choose two.)",
+      "o": [
+        "link speed",
+        "delay",
+        "packet routing",
+        "jitter",
+        "packet addressing"
+      ],
+      "a": [
+        1,
+        3
+      ],
+      "why": "Delay is the latency between a sending and receiving device. Jitter is the variation in the delay of the received packets. Both delay and jitter need to be controlled in order to support real-time voice and video traffic."
+    },
+    {
+      "n": 45,
+      "q": "Why is QoS an important issue in a converged network that combines voice, video, and data communications?",
+      "o": [
+        "Data communications must be given the first priority.",
+        "Data communications are sensitive to jitter.",
+        "Voice and video communications are more sensitive to latency.",
+        "Legacy equipment is unable to transmit voice and video without QoS."
+      ],
+      "a": [
+        2
+      ],
+      "why": "Without any QoS mechanisms in place, time-sensitive packets, such as voice and video, will be dropped with the same frequency as email and web browsing traffic."
+    },
+    {
+      "n": 46,
+      "q": "A user is unable to reach the website when typing http://www.cisco.com in a web browser, but can reach the same site by typing http://72.163.4.161. What is the issue?",
+      "o": [
+        "Default gateway",
+        "DHCP",
+        "DNS",
+        "TCP/IP protocol stack"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Domain Name Service (DNS) is used to translate a web address to an IP address. The address of the DNS server is provided via DHCP to host computers.​"
+    },
+    {
+      "n": 47,
+      "q": "What type of traffic is described as consisting of traffic that gets a lower priority if it is not mission-critical?",
+      "o": [
+        "data",
+        "video",
+        "voice"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 48,
+      "q": "What type of traffic is described as predictable and smooth?",
+      "o": [
+        "voice",
+        "video",
+        "data"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 49,
+      "q": "What type of traffic is described as not resilient to loss?",
+      "o": [
+        "video",
+        "voice",
+        "data"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 50,
+      "q": "What type of traffic is described as being able to tolerate a certain amount of latency, jitter, and loss without any noticeable effects?",
+      "o": [
+        "voice",
+        "video",
+        "data"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 51,
+      "q": "What type of traffic is described as having a high volume of data per packet?",
+      "o": [
+        "video",
+        "data",
+        "voice"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 52,
+      "q": "What type of traffic is described as consisting of traffic that requires a higher priority if interactive?",
+      "o": [
+        "data",
+        "video",
+        "voice"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 53,
+      "q": "What type of traffic is described as requiring latency to be no more than 150 milliseconds (ms)?",
+      "o": [
+        "voice",
+        "data",
+        "video"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 54,
+      "q": "What type of traffic is described as requiring latency to be no more than 400 milliseconds (ms)?",
+      "o": [
+        "video",
+        "data",
+        "voice"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 55,
+      "q": "What type of traffic is described as tending to be unpredictable, inconsistent, and bursty?",
+      "o": [
+        "video",
+        "voice",
+        "data"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 56,
+      "q": "What type of traffic is described as traffic that requires at least 30 Kbps of bandwidth?",
+      "o": [
+        "voice",
+        "video",
+        "data"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 57,
+      "q": "A network manager wants to add a time to log messages so that there is record of when the message was generated. What command should the administrator use on a Cisco router?",
+      "o": [
+        "service timestamps log datetime",
+        "show cdp interface",
+        "ntp server 10.10.14.9",
+        "clock timezone PST -7"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 58,
+      "q": "A network manager wants to add a time to log messages so that there is record of when the message was generated. What command should the administrator use on a Cisco router?",
+      "o": [
+        "service timestamps log datetime",
+        "show cdp interface",
+        "ntp server 10.10.14.9",
+        "copy running-config tftp"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 59,
+      "q": "A network manager wants to backup the running configuration to a file server. What command should the administrator use on a Cisco router?",
+      "o": [
+        "copy running-config tftp",
+        "dir",
+        "show file systems",
+        "cd usbflash0:"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 60,
+      "q": "A network manager wants lists the contents of flash. What command should the administrator use on a Cisco router?",
+      "o": [
+        "dir",
+        "lldp enable",
+        "service timestamps log datetime",
+        "show file systems"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 61,
+      "q": "A network manager wants to ensure that the device will ignore the startup config file during startup and bypass the required passwords. What command should the administrator use on a Cisco router?",
+      "o": [
+        "confreg 0x2142",
+        "copy usbflash0:/R1-Config",
+        "copy running-config tftp",
+        "config-register 0x2102"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 62,
+      "q": "A network manager wants to configure the router to load a new image from flash during bootup. What command should the administrator use on a Cisco router?",
+      "o": [
+        "boot system",
+        "clock set 14:25:00 nov 13 2018",
+        "copy tftp startup-config",
+        "copy flash: tftp:"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 63,
+      "q": "A network manager wants to determine the size of the Cisco IOS image file on the networking device. What command should the administrator use on a Cisco router?",
+      "o": [
+        "show flash:0",
+        "copy flash: tftp:",
+        "config-register 0x2102",
+        "confreg 0x2142"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 64,
+      "q": "A network manager wants to determine the size of the Cisco IOS image file on the networking device. What command should the administrator use on a Cisco router?",
+      "o": [
+        "show flash:0",
+        "clock timezone PST -7",
+        "lldp enable",
+        "ntp server 10.10.14.9"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 65,
+      "q": "A network manager wants to view the amount of available and free memory, the type of file system, and its permissions. What command should the administrator use on a Cisco router?",
+      "o": [
+        "show file systems",
+        "clock timezone PST -7",
+        "lldp enable",
+        "ntp server 10.10.14.9"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 66,
+      "q": "A network manager wants to view the amount of available and free memory, the type of file system, and its permissions. What command should the administrator use on a Cisco router?",
+      "o": [
+        "show file systems",
+        "clock timezone PST -7",
+        "copy usbflash0:/R1-Config",
+        "copy running-config tftp"
+      ],
+      "a": [
+        0
+      ]
+    }
+  ]
+});
+
+addEnsaExam(14, {
+  "module": "Emerging Network Technologies Exam",
+  "title": "Emerging Network Technologies Exam",
+  "questions": [
+    {
+      "n": 1,
+      "q": "What are two functions of hypervisors? (Choose two.)",
+      "o": [
+        "to partition the hard drive to run virtual machines",
+        "to protect the host from malware infection from the virtual machines",
+        "to manage virtual machines",
+        "to allocate physical system resources to virtual machines",
+        "to share the antivirus software across the virtual machines"
+      ],
+      "a": [
+        2,
+        3
+      ],
+      "why": "The hypervisor does not protect the hosting OS from malware. Neither does it allow sharing software across virtual machines. The hard drive of the supporting computer does not need to be partitioned to run virtual machines. The hypervisor creates and manages virtual machines on a host computer and allocates physical system resources to them."
+    },
+    {
+      "n": 2,
+      "q": "Which cloud computing opportunity would provide the use of network hardware such as routers and switches for a particular company?",
+      "o": [
+        "browser as a service (BaaS)",
+        "infrastructure as a service (IaaS)",
+        "software as a service (SaaS)",
+        "wireless as a service (WaaS)"
+      ],
+      "a": [
+        1
+      ],
+      "why": "This item is based on information contained in the presentation.\nRouters, switches, and firewalls are infrastructure devices that can be provided in the cloud."
+    },
+    {
+      "n": 3,
+      "q": "What technology allows users to access data anywhere and at any time?",
+      "o": [
+        "data analytics",
+        "cloud computing",
+        "virtualization",
+        "micromarketing"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Cloud computing allows organizations to eliminate the need for on-site IT equipment, maintenance, and management. Cloud computing allows organizations to expand their services or capabilities while avoiding the increased costs of energy and space."
+    },
+    {
+      "n": 4,
+      "q": "How does virtualization help with disaster recovery within a data center?",
+      "o": [
+        "guarantee of power",
+        "support of live migration",
+        "supply of consistent air flow",
+        "improvement of business practices"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Live migration allows moving of one virtual server to another virtual server that could be in a different location that is some distance from the original data center."
+    },
+    {
+      "n": 5,
+      "q": "Which type of hypervisor would most likely be used in a data center?",
+      "o": [
+        "Type 1",
+        "Type 2",
+        "Nexus",
+        "Hadoop"
+      ],
+      "a": [
+        0
+      ],
+      "why": "The two type of hypervisors are Type 1 and Type 2. Type 1 hypervisors are usually used on enterprise servers. Enterprise servers rather than virtualized PCs are more likely to be in a data center."
+    },
+    {
+      "n": 6,
+      "q": "What is a difference between the functions of Cloud computing and virtualization?",
+      "o": [
+        "Cloud computing utilizes data center technology whereas virtualization is not used in data centers.",
+        "Cloud computing requires hypervisor technology whereas virtualization is a fault tolerance technology.",
+        "Cloud computing separates the application from the hardware whereas virtualization separates the OS from the underlying hardware.",
+        "Cloud computing provides services on web-based access whereas virtualization provides services on data access through virtualized Internet connections."
+      ],
+      "a": [
+        2
+      ],
+      "why": "Cloud computing separates the application from the hardware. Virtualization separates the OS from the underlying hardware. Virtualization is a typical component within cloud computing. Virtualization is also widely used in data centers. Although the implementation of virtualization facilitates an easy server fault tolerance setup, it is not a fault tolerance technology by design. The Internet connection from a data center or service provider needs redundant physical WAN connections to ISPs.​​"
+    },
+    {
+      "n": 7,
+      "q": "Which is a characteristic of a Type 1 hypervisor?​",
+      "o": [
+        "does not require management console software",
+        "installed directly on a server​",
+        "installed on an existing operating system​",
+        "best suited for consumers and not for an enterprise environment"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Type 1 hypervisors are installed directly on a server and are known as \"bare metal\" solutions giving direct access to hardware resources. They also require a management console and are best suited for enterprise environments.​"
+    },
+    {
+      "n": 8,
+      "q": "What component is considered the brains of the ACI architecture and translates application policies​?",
+      "o": [
+        "the Nexus 9000 switch",
+        "the Application Policy Infrastructure Controller",
+        "the Application Network Profile endpoints",
+        "the hypervisor​"
+      ],
+      "a": [
+        1
+      ],
+      "why": "The ACI architecture consists of three core components: the Application Network Profile, the Application Policy Infrastructure Controller, which serves as the brains of the ACI architecture, and the Cisco Nexus 9000 switch. ​"
+    },
+    {
+      "n": 9,
+      "q": "Which two layers of the OSI model are associated with SDN network control plane functions that make forwarding decisions? (Choose two.)​",
+      "o": [
+        "Layer 1",
+        "Layer 2",
+        "Layer 3",
+        "Layer 4",
+        "Layer 5"
+      ],
+      "a": [
+        1,
+        2
+      ],
+      "why": "The SDN control plane uses the Layer 2 ARP table and the Layer 3 routing table to make decisions about forwarding traffic."
+    },
+    {
+      "n": 10,
+      "q": "What pre-populates the FIB on Cisco devices that use CEF to process packets?",
+      "o": [
+        "the routing table",
+        "the ARP table",
+        "the DSP",
+        "the adjacency table"
+      ],
+      "a": [
+        0
+      ],
+      "why": "CEF uses the FIB and adjacency table to make fast forwarding decisions without control plane processing. The adjacency table is pre-populated by the ARP table and the FIB is pre-populated by the routing table.​"
+    },
+    {
+      "n": 11,
+      "q": "What is a function of the data plane of a network device?",
+      "o": [
+        "resolving MAC addresses",
+        "building the routing table",
+        "forwarding traffic flows",
+        "sending information to the CPU for processing"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Networking devices operate in two planes; the data plane and the control plane. The control plane maintains Layer 2 and Layer 3 forwarding mechanisms using the CPU. The data plane forwards traffic flows."
+    },
+    {
+      "n": 12,
+      "q": "Which technology virtualizes the network control plane and moves it to a centralized controller?​",
+      "o": [
+        "SDN",
+        "IaaS",
+        "cloud computing",
+        "fog computing"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Networking devices operate in two planes: the data plane and the control plane. The control plane maintains Layer 2 and Layer 3 forwarding mechanisms using the CPU. The data plane forwards traffic flows. SDN virtualizes the control plane and moves it to a centralized network controller.​"
+    },
+    {
+      "n": 13,
+      "q": "Which statement describes the concept of cloud computing?",
+      "o": [
+        "separation of application from hardware",
+        "separation of operating system from hardware",
+        "separation of control plane from data plane",
+        "separation of management plane from control plane"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Cloud computing is used to separate the application or service from hardware. Virtualization separates the operating system from the hardware."
+    },
+    {
+      "n": 14,
+      "q": "Which cloud model provides services for a specific organization or entity?",
+      "o": [
+        "a hybrid cloud",
+        "a community cloud",
+        "a public cloud",
+        "a private cloud"
+      ],
+      "a": [
+        3
+      ],
+      "why": "Private clouds are used to provide services and applications to a specific organization and may be set up within the private network of the organization or managed by an outside organization."
+    },
+    {
+      "n": 15,
+      "q": "What two benefits are gained when an organization adopts cloud computing and virtualization? (Choose two.)",
+      "o": [
+        "provides a \"pay-as-you-go\" model, allowing organizations to treat computing and storage expenses as a utility",
+        "enables rapid responses to increasing data volume requirements",
+        "elimination of vulnerabilities to cyber attacks",
+        "distributed processing of large data sets in the size of terabytes",
+        "increases the dependance on onsite IT resources"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "why": "Organizations can use virtualization to consolidate the number of required servers by running many virtual servers on a single physical server. Cloud computing allows organizations to scale their solutions as required and to pay only for the resources they require."
+    },
+    {
+      "n": 16,
+      "q": "Which type of Hypervisor is implemented when a user with a laptop running the Mac OS installs a Windows virtual OS instance?",
+      "o": [
+        "virtual machine",
+        "bare metal",
+        "type 1",
+        "type 2"
+      ],
+      "a": [
+        3
+      ],
+      "why": "Type 2 hypervisors, also know as hosted hypervisors, are installed on top of an existing operating system, such as Mac OS, Windows, or Linux."
+    },
+    {
+      "n": 17,
+      "q": "Which action takes place in the assurance element of the IBN model?",
+      "o": [
+        "translation of policies",
+        "verification and corrective action",
+        "integrity checks",
+        "configuring systems"
+      ],
+      "a": [
+        1
+      ],
+      "why": "The assurance element of the IBN model is concerned with end-to-end verification of network-wide behavior."
+    },
+    {
+      "n": 18,
+      "q": "A small company is considering moving many of its data center functions to the cloud. What are three advantages of this plan? (Choose three.)",
+      "o": [
+        "The company only needs to pay for the amount of processing and storage capacity that it uses.",
+        "Cloud services are billed at a fixed fee no matter how much processing and storage are used by the company.",
+        "Cloud services enable the company to own and administer its own servers and storage devices.",
+        "The company can increase processing and storage capacity as needed and then decrease capacity when it is no longer needed.",
+        "Single-tenant data centers can easily grow to accommodate increasing data storage requirements.",
+        "The company does not need to be concerned about how to handle increasing data storage and processing demands with in-house data center equipment."
+      ],
+      "a": [
+        0,
+        3,
+        5
+      ],
+      "why": "Cloud computing offers many advantages to the company. Since the cloud data storage and processing facilities are owned by third-parties, the company does not need to be concerned about how it will handle increasing data storage and processing demands with its own data center equipment. The company can easily increase or decrease processing power and storage capacity based on need. Also, cloud services are billed by usage, so the company does not have the costs of supporting its own expensive data center that is not always used to maximum capacity."
+    },
+    {
+      "n": 19,
+      "q": "How is the YAML data format structure different from JSON?",
+      "o": [
+        "It uses indentations.",
+        "It uses hierarchical levels of nesting.",
+        "It uses brackets and commas.",
+        "It uses end tags."
+      ],
+      "a": [
+        0
+      ],
+      "why": "The structure in YAML is defined by indentations rather than brackets and commas."
+    },
+    {
+      "n": 20,
+      "q": "Which scenario describes the use of a public API?",
+      "o": [
+        "It can be used with no restrictions.",
+        "It is used only within an organization.",
+        "It requires a license.",
+        "It is used between a company and its business partners."
+      ],
+      "a": [
+        0
+      ],
+      "why": "Public, or open, APIs have no restrictions and are available to the public. Some API providers do require a user to obtain a free key or token prior to using the API in order to control the volume of API requests received and processed."
+    },
+    {
+      "n": 21,
+      "q": "In which situation would a partner API be appropriate?",
+      "o": [
+        "a vacation service site interacting with hotel databases to display information from all the hotels on its web site",
+        "company sales staff accessing internal sales data from their mobile devices",
+        "an internet search engine allowing developers to integrate the search engine into their own software applications",
+        "someone creating an account on an external app or website by using his or her social media credentials"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Partner API programs incorporate collaboration with other business. They facilitate communication\nand integration of software between a company and its business partners."
+    },
+    {
+      "n": 22,
+      "q": "What is the most widely used API for web services?",
+      "o": [
+        "REST",
+        "SOAP",
+        "JSON-RPC",
+        "XML-RPC"
+      ],
+      "a": [
+        0
+      ],
+      "why": "REST accounts for more than 80% of all API types used for web services, making it the most widely used web service API."
+    },
+    {
+      "n": 23,
+      "q": "Which RESTFul operation corresponds to the HTTP GET method?",
+      "o": [
+        "read",
+        "update",
+        "patch",
+        "post"
+      ],
+      "a": [
+        0
+      ],
+      "why": "RESTful operations correspond to the following HTTP methods (shown to the left with the RESTful operation on the right):\n- POST > Create\n- GET > Read\n- PUT/PATCH > Update\n- DELETE > Delete"
+    },
+    {
+      "n": 24,
+      "q": "What is REST?",
+      "o": [
+        "It is an architecture style for designing web service applications.",
+        "It is a way to store and interchange data in a structured format.",
+        "It is a human readable data structure that is used by applications for storing, transforming, and reading data.",
+        "It is a protocol that allows administrators to manage nodes on an IP network."
+      ],
+      "a": [
+        0
+      ],
+      "why": "REST is not a protocol or service, but rather a style of software architecture for designing web service applications."
+    },
+    {
+      "n": 25,
+      "q": "What is YAML?",
+      "o": [
+        "It is a web application.",
+        "It is a scripting language.",
+        "It is a data format and superset of JSON.",
+        "It is a compiled programming language."
+      ],
+      "a": [
+        2
+      ],
+      "why": "Like JSON, YAML Ain’t Markup Language (YAML) is a data format used by applications to store and transport data. YAML is considered a superset of JSON."
+    },
+    {
+      "n": 26,
+      "q": "What is a difference between the XML and HTML data formats?",
+      "o": [
+        "XML formats data in binary whereas HTML formats data in plain text.",
+        "XML does not use predefined tags whereas HTML does use predefined tags.",
+        "XML does not require indentation for each key/value pair but HTML does require indentation.",
+        "XML encloses data within a pair of tags whereas HTML uses a pair of quotation makes to enclose data."
+      ],
+      "a": [
+        1
+      ],
+      "why": "XML is a human readable data structure used to store, transfer, and read data by applications. Like HTML, XML uses a related set of tags to enclose data. However, unlike HTML, XML uses no predefined tags or document structure."
+    },
+    {
+      "n": 27,
+      "q": "Refer to the exhibit. Which data format is used to represent the data for network automation applications?",
+      "img": "images/ensa-cp5-q27.png",
+      "alt": "Exhibit for question 27",
+      "o": [
+        "XML",
+        "JSON",
+        "YAML",
+        "HTML"
+      ],
+      "a": [
+        1
+      ],
+      "why": "The common data formats that are used in many applications including network automation and programmability are as follows:\n- JavaScript Object Notation (JSON) - In JSON, the data known as an object is one or more key/value pairs enclosed in braces { }. Keys must be strings within double quotation marks.Keys and values are separated by a colon.\n- eXtensible Markup Language (XML) - In XML, the data is enclosed within a related set of tags <tag>data</tag>.\n- YAML Ainrsquo;t Markup Language (YAML) - In YAML, the data known as an object is one or more key value pairs. Key value pairs are separated by a colon without the use of quotation marks. YAML uses indentation to define its structure, without the use of brackets or commas."
+    },
+    {
+      "n": 28,
+      "q": "What is the function of the key contained in most RESTful APIs?",
+      "o": [
+        "It is the top-level object of the API query.",
+        "It is used to authenticate the requesting source.",
+        "It represents the main query components in the API request.",
+        "It is used in the encryption of the message by an API request."
+      ],
+      "a": [
+        1
+      ],
+      "why": "Many RESTful APIs, including public APIs, require a key. The key is used to identify the source of the request through authentication."
+    },
+    {
+      "n": 29,
+      "q": "Match the term to the RESTful API request http://www.mapquestapi.com/directions/v2/route?outFormat=json&key=KEY&from=San+Jose,Ca&to=Monterey,Ca component.",
+      "match": [
+        [
+          "key",
+          "key=KEY"
+        ],
+        [
+          "format",
+          "outFormat=json"
+        ],
+        [
+          "resources",
+          "directions/v2/route"
+        ],
+        [
+          "API server",
+          "http://www.mapquestapi.com"
+        ],
+        [
+          "parameters",
+          "from=San+Jose,Ca&to=Monterey,Ca"
+        ],
+        [
+          "query",
+          "outFormat=json&key=KEY&from=San+Jose,Ca&to=Monterey,Ca"
+        ]
+      ]
+    },
+    {
+      "n": 30,
+      "q": "Which two configuration management tools are developed using Ruby? (Choose two.)",
+      "o": [
+        "Chef",
+        "Ansible",
+        "Puppet",
+        "SaltStack",
+        "RESTCONF"
+      ],
+      "a": [
+        0,
+        2
+      ],
+      "why": "Chef and Puppet are configuration management tools developed using Ruby. Ansible and SaltStack are configuration management tools developed using Python. Ruby is typically considered a more difficult language to learn than Python. RESTCONF is a network management protocol."
+    },
+    {
+      "n": 31,
+      "q": "Which term is used to describe a set of instructions for execution by the configuration management tool Puppet?",
+      "o": [
+        "Pillar",
+        "Manifest",
+        "Playbook",
+        "Cookbook"
+      ],
+      "a": [
+        1
+      ],
+      "why": "The configuration management tool Puppet uses the name Manifest to describe the set of instructions to be executed."
+    },
+    {
+      "n": 32,
+      "q": "Which term is used to describe a set of instructions for execution by the configuration management tool SaltStack?",
+      "o": [
+        "Pillar",
+        "Manifest",
+        "Playbook",
+        "Cookbook"
+      ],
+      "a": [
+        0
+      ],
+      "why": "The configuration management tool SaltStack uses the name Pillar to describe the set of instructions to be executed."
+    },
+    {
+      "n": 33,
+      "q": "To avoid purchasing new hardware, a company wants to take advantage of idle system resources and consolidate the number of servers while allowing for multiple operating systems on a single hardware platform. What service or technology would support this requirement?",
+      "o": [
+        "Virtualization",
+        "Cisco ACI",
+        "Software defined networking",
+        "Dedicated servers"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 34,
+      "q": "To avoid purchasing new hardware, a company wants to take advantage of idle system resources and consolidate the number of servers while allowing for multiple operating systems on a single hardware platform. What service or technology would support this requirement?",
+      "o": [
+        "virtualization",
+        "cloud services",
+        "data center",
+        "dedicated servers"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 35,
+      "q": "Following a multicontinent advertising campaign for a new product, a company finds its client database and volume of orders are overloading its on-site computer systems but the company does not have any room to expand. What service or technology would support this requirement?",
+      "o": [
+        "cloud services",
+        "data center",
+        "virtualization",
+        "dedicated servers"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 36,
+      "q": "Because of enormous growth in web traffic, a company has planned to purchase additional servers to help handle the web traffic. What service or technology would support this requirement?",
+      "o": [
+        "Dedicated servers",
+        "APIC-EM",
+        "Cisco ACI",
+        "Software defined networking"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 37,
+      "q": "Because of enormous growth in web traffic, a company has planned to purchase additional servers to help handle the web traffic. What service or technology would support this requirement?",
+      "o": [
+        "dedicated servers",
+        "data center",
+        "virtualization",
+        "cloud services"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 38,
+      "q": "A company has recently become multinational. Employees are working remotely, in different time zones, and they need access to company services from any place at any time. What service or technology would support this requirement?",
+      "o": [
+        "cloud services",
+        "virtualization",
+        "dedicated servers",
+        "data center"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 39,
+      "q": "A company has recently become multinational. Employees are working remotely, in different time zones, and they need access to company services from any place at any time. What service or technology would support this requirement?",
+      "o": [
+        "cloud services",
+        "virtualization",
+        "dedicated servers",
+        "Cisco ACI"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 40,
+      "q": "ABCTech is investigating the use of automation for some of its products. In order to control and test these products, the programmers require Windows, Linux, and MAC OS on their computers. What service or technology would support this requirement?",
+      "o": [
+        "virtualization",
+        "software defined networking",
+        "Cisco ACI",
+        "dedicated servers"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 41,
+      "q": "ABCTech is investigating the use of automation for some of its products. In order to control and test these products, the programmers require Windows, Linux, and MAC OS on their computers. What service or technology would support this requirement?",
+      "o": [
+        "virtualization",
+        "dedicated servers",
+        "software defined networking",
+        "data center"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 42,
+      "q": "A network administrator has been tasked with creating a disaster recovery plan. As part of this plan, the administrator is looking for a backup site for all of the data on the company servers. What service or technology would support this requirement?",
+      "o": [
+        "data center",
+        "dedicated servers",
+        "software defined networking",
+        "virtualization"
+      ],
+      "a": [
+        0
+      ]
+    }
+  ]
+});
+
+addEnsaExam(14, {
+  "module": "CCNA (200-301) Certification Practice Exam",
+  "title": "CCNA (200-301) Certification Practice Exam",
+  "questions": [
+    {
+      "n": 1,
+      "q": "A technician needs to add a new wireless device to a small WLAN. The WLAN is a mixture of old and newer 802.11b and 802.11g devices. What choice for the new device would provide the most interoperability for present and future growth?",
+      "o": [
+        "Add a new 802.11a device.",
+        "Add a new 802.11b device.",
+        "Add a new 802.11g device.",
+        "Add a new 802.11n device."
+      ],
+      "a": [
+        3
+      ],
+      "why": "802.11n devices are interoperable with all the other standards, and provide more bandwidth than the other standards. 802.11a is not interoperable with any of the other standards. 802.11b and 802.11g interoperate with each other, but do not provide the bandwidth supplied by 802.11n devices."
+    },
+    {
+      "n": 2,
+      "q": "Refer to the exhibit. Match the packets with their destination IP address to the exiting interfaces on the router.",
+      "match": [
+        [
+          "packets with destination of 172.17.6.15",
+          "FastEthernet0/0"
+        ],
+        [
+          "packets with destination of 172.17.14.8",
+          "FastEthernet0/1"
+        ],
+        [
+          "packets with destination of 172.17.12.10",
+          "FastEthernet1/0"
+        ],
+        [
+          "packets with destination of 172.17.10.5",
+          "FastEthernet1/1"
+        ],
+        [
+          "packets with destination of 172.17.8.20",
+          "Serial0/0/0"
+        ]
+      ]
+    },
+    {
+      "n": 3,
+      "q": "When configuring a switch for SSH access, what other command that is associated with the login local command is required to be entered on the switch?",
+      "o": [
+        "enable secret password",
+        "password password",
+        "username,secret username,secret",
+        "login block-for seconds attempts number within seconds"
+      ],
+      "a": [
+        2
+      ],
+      "why": "The login local command designates that the local username database is used to authenticate interfaces such as console or vty."
+    },
+    {
+      "n": 4,
+      "q": "Which feature on a Cisco router permits the forwarding of traffic for which there is no specific route?",
+      "o": [
+        "next-hop",
+        "gateway of last resort",
+        "route source",
+        "outgoing interface"
+      ],
+      "a": [
+        1
+      ],
+      "why": "A default static route is used as a gateway of last resort to forward unknown destination traffic to a next hop/exit interface. The next-hop or exit interface is the destination to send traffic to on a network after the traffic is matched in a router. The route source is the location a route was learned from."
+    },
+    {
+      "n": 5,
+      "q": "Refer to the exhibit. A network administrator is reviewing port and VLAN assignments on switch S2 and notices that interfaces Gi0/1 and Gi0/2 are not included in the output. Why would the interfaces be missing from the output?",
+      "img": "images/ensa-cert-q5.gif",
+      "alt": "Exhibit for question 5",
+      "o": [
+        "There is a native VLAN mismatch between the switches.",
+        "There is no media connected to the interfaces.",
+        "They are administratively shut down.",
+        "They are configured as trunk interfaces."
+      ],
+      "a": [
+        3
+      ],
+      "why": "Interfaces that are configured as trunks do not belong to a VLAN and therefore will not show in the output of the show vlan brief commands."
+    },
+    {
+      "n": 6,
+      "q": "What is the purpose of setting the native VLAN separate from data VLANs?",
+      "o": [
+        "The native VLAN is for carrying VLAN management traffic only.",
+        "The security of management frames that are carried in the native VLAN can be enhanced.",
+        "A separate VLAN should be used to carry uncommon untagged frames to avoid bandwidth contention on data VLANs.",
+        "The native VLAN is for routers and switches to exchange their management information, so it should be different from data VLANs."
+      ],
+      "a": [
+        2
+      ],
+      "why": "When a Cisco switch trunk port receives untagged frames (unusual in well-designed networks), it forwards these frames to the native VLAN. When the native VLAN is moved away from data VLANs, those untagged frames will not compete for bandwidth in the data VLANs. The native VLAN is not designed for carrying management traffic, but rather it is for backward compatibility with legacy LAN scenarios."
+    },
+    {
+      "n": 7,
+      "q": "A network administrator is designing an IPv4 addressing scheme and requires these subnets.\n1 subnet of 100 hosts\n2 subnets of 80 hosts\n2 subnets of 30 hosts\n4 subnets of 20 hosts\nWhich combination of subnets and masks will provide the best addressing plan for these requirements?",
+      "o": [
+        "9 subnets of 126 hosts with a 255.255.255.128 mask",
+        "3 subnets of 126 hosts with a 255.255.255.128 mask\n6 subnets of 30 hosts with a 255.255.255.224 mask",
+        "3 subnets of 126 hosts with a 255.255.255.192 mask\n6 subnets of 30 hosts with a 255.255.255.240 mask",
+        "1 subnet of 126 hosts with a 255.255.255.192 mask\n2 subnets of 80 hosts with a 255.255.255.224 mask\n6 subnets of 30 hosts with a 255.255.255.240 mask"
+      ],
+      "a": [
+        1
+      ],
+      "why": "IPv4 subnets that require 100 and 80 hosts are provided by creating subnets of 126 usable addresses, each of which requires 7 host bits. The resulting mask is 255.255.255.128.\nSubnets that require 30 and 20 hosts are provided by creating subnets of 30 usable addresses, each of which requires 5 host bits. The resulting mask is 255.255.255.224.\nCreating nine subnets, each consisting of 126 usable addresses, would waste large numbers of addresses in the six smaller subnets."
+    },
+    {
+      "n": 8,
+      "q": "When creating an IPv6 static route, when must a next-hop IPv6 address and an exit interface both be specified?",
+      "o": [
+        "when CEF is enabled",
+        "when the static route is a default route",
+        "when the next hop is a link-local address",
+        "when the exit interface is a point-to-point interface"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Link-local addresses are only unique on a given link, and the same address could exist out multiple interfaces. For that reason, any time a static route specifies a link-local address as the next hop, it must also specify the exit interface. This is called a fully specified static route."
+    },
+    {
+      "n": 9,
+      "q": "If no bridge priority is configured in PVST, which criteria is considered when electing the root bridge?",
+      "o": [
+        "lowest IP address",
+        "lowest MAC address",
+        "highest IP address",
+        "highest MAC address"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Only one switch can be the root bridge for a VLAN. The root bridge is the switch with the lowest BID. The BID is determined by priority and the MAC address. If no priority is configured then all switches use the default priority and the election of the root bridge will be based on the lowest MAC address."
+    },
+    {
+      "n": 10,
+      "q": "Which two protocols provide gateway redundancy at Layer 3? (Choose two.)",
+      "o": [
+        "VRRP",
+        "STP",
+        "PVST",
+        "RSTP",
+        "HSRP"
+      ],
+      "a": [
+        0,
+        4
+      ],
+      "why": "HSRP (Hot Standby Routing Protocol) and VRRP (Virtual Router Redundancy Protocol) are both Layer 3 redundancy protocols. Both protocols allow multiple physical routers to act as a single virtual gateway router for hosts."
+    },
+    {
+      "n": 11,
+      "q": "Refer to the exhibit. All the displayed switches are Cisco 2960 switches with the same default priority and operating at the same bandwidth. Which three ports will be STP designated ports? (Choose three.)",
+      "img": "images/ensa-cert-q11.png",
+      "alt": "Exhibit for question 11",
+      "o": [
+        "fa0/9",
+        "fa0/10",
+        "fa0/11",
+        "fa0/13",
+        "fa0/20",
+        "fa0/21"
+      ],
+      "a": [
+        1,
+        3,
+        5
+      ],
+      "why": "Given that all the switches have the same default priority and are operating at the same bandwidth, the switch with the lowest MAC address will become the root bridge. This would be SW3 and all its ports would be designated ports. SW1 has a lower MAC address than SW2 has and therefore port fa0/10 will become the designated port on that link."
+    },
+    {
+      "n": 12,
+      "q": "Refer to the exhibit. A network administrator is reviewing the configuration of switch S1. Which protocol has been implemented to group multiple physical ports into one logical link?",
+      "img": "images/ensa-cert-q12.png",
+      "alt": "Exhibit for question 12",
+      "o": [
+        "PAgP",
+        "DTP",
+        "LACP",
+        "STP"
+      ],
+      "a": [
+        0
+      ],
+      "why": "The EtherChannel protocol PAgP provides the grouping of physical interfaces and utilizes the modes of auto and desirable. The EtherChannel protocol LACP provides the grouping of physical interfaces and utilizes the modes of passive and active. DTP and STP are not utilized to group multiple physical interfaces into a single logical link."
+    },
+    {
+      "n": 13,
+      "q": "What is the most likely cause when the output of the show interface command shows that a switch interface is up but the line protocol is down?",
+      "o": [
+        "A cable is not attached to the interface.",
+        "An incorrect default gateway has been configured.",
+        "An encapsulation type mismatch exists.",
+        "An incorrect cable type has been attached to the interface."
+      ],
+      "a": [
+        2
+      ],
+      "why": "A status of interface up, line protocol down usually indicates a problem with encapsulation. Having no cable, or the incorrect cable, attached to an interface would result in a status where both the interface and line protocol would be down. An incorrect default gateway will affect network communications, but the interface will still be in the up state."
+    },
+    {
+      "n": 14,
+      "q": "What are two load-balancing methods in the EtherChannel technology? (Choose two.)",
+      "o": [
+        "combination of source port and IP to destination port and IP",
+        "source IP to destination IP",
+        "source port to destination port",
+        "combination of source MAC and IP to destination MAC and IP",
+        "source MAC to destination MAC"
+      ],
+      "a": [
+        1,
+        4
+      ],
+      "why": "Depending on the hardware platform, one or more load-balancing methods can be implemented. These methods include source MAC to destination MAC load balancing or source IP to destination IP load balancing, across the physical links."
+    },
+    {
+      "n": 15,
+      "q": "Refer to the exhibit. Which interface on switch S1 should be configured as a DHCP snooping trusted port to help mitigate DHCP spoofing attacks?",
+      "img": "images/ensa-cert-q15.png",
+      "alt": "Exhibit for question 15",
+      "o": [
+        "G0/23",
+        "G0/1",
+        "G0/24",
+        "G0/22"
+      ],
+      "a": [
+        0
+      ],
+      "why": "When DHCP snooping is configured, the interface that connects to the DHCP server is configured as a trusted port. Trusted ports can source DHCP requests and acknowledgments. All ports not specifically configured as trusted are considered untrusted by the switch and can only source DHCP requests."
+    },
+    {
+      "n": 16,
+      "q": "Refer to the exhibit. A network technician issues the command show vlan to verify the VLAN configuration. Based on the output, which port should be assigned with native VLAN?",
+      "img": "images/ensa-cert-q16.png",
+      "alt": "Exhibit for question 16",
+      "o": [
+        "Gig0/1",
+        "Fa0/12",
+        "Fa0/20",
+        "Fa0/24"
+      ],
+      "a": [
+        2
+      ],
+      "why": "From the output, the port F0/20 is not shown, which means it is configured as a trunk port. A native VLAN can only be assigned to a trunk port."
+    },
+    {
+      "n": 17,
+      "q": "Data is being sent from a source PC to a destination server. Which three statements correctly describe the function of TCP or UDP in this situation? (Choose three.)",
+      "o": [
+        "The UDP destination port number identifies the application or service on the server which will handle the data.",
+        "TCP is the preferred protocol when a function requires lower network overhead.",
+        "UDP segments are encapsulated within IP packets for transport across the network.",
+        "The source port field identifies the running application or service that will handle data returning to the PC.",
+        "The TCP source port number identifies the sending host on the network.",
+        "The TCP process running on the PC randomly selects the destination port when establishing a session with the server."
+      ],
+      "a": [
+        0,
+        2,
+        3
+      ],
+      "why": "Layer 4 port numbers identify the application or service which will handle the data. The source port number is added by the sending device and will be the destination port number when the requested information is returned. Layer 4 segments are encapsulated within IP packets. UDP, not TCP, is used when low overhead is needed. A source IP address, not a TCP source port number, identifies the sending host on the network. Destination port numbers are specific ports that a server application or service monitors for requests."
+    },
+    {
+      "n": 18,
+      "q": "Refer to the exhibit. A network administrator issues the show lldp neighbors command to display information about neighboring devices. What can be determined based on the information?",
+      "img": "images/ensa-cert-q18.png",
+      "alt": "Exhibit for question 18",
+      "o": [
+        "Device B1 is a WLAN access point.",
+        "Device C1 is a switch.",
+        "Device A1 is connected to the port Fa0/5 on device B1.",
+        "Device C1 is connected to device B1 through the port Fa0/3."
+      ],
+      "a": [
+        1
+      ],
+      "why": "In the display of show lldp neighbors command, the letter B represents a bridge. It also means a switch. The letter R represents a router. If a neighboring device is a WLAN access point, the letter W is used. Device A1 is connected to the port Fa0/1 on device B1. Device A1 is connected to the port Fa0/3 on device C1, and for that reason device C1 cannot connect to device B1 through the same port, Fa0/3."
+    },
+    {
+      "n": 19,
+      "q": "Refer to the exhibit. A network administrator needs to add an ACE to the TRAFFIC-CONTROL ACL that will deny IP traffic from the subnet 172.23.16.0/20. Which ACE will meet this requirement?",
+      "img": "images/ensa-cert-q19.gif",
+      "alt": "Exhibit for question 19",
+      "o": [
+        "15 deny 172.23.16.0 0.0.15.255",
+        "5 deny 172.23.16.0 0.0.15.255",
+        "30 deny 172.23.16.0 0.0.15.255",
+        "5 deny 172.23.16.0 0.0.255.255"
+      ],
+      "a": [
+        1
+      ],
+      "why": "The only filtering criteria specified for a standard access list is the source IPv4 address. The wild card mask is written to identify what parts of the address to match, with a 0 bit, and what parts of the address should be ignored, which a 1 bit. The router will parse the ACE entries from lowest sequence number to highest. If an ACE must be added to an existing access list, the sequence number should be specified so that the ACE is in the correct place during the ACL evaluation process."
+    },
+    {
+      "n": 20,
+      "q": "Which ACE would permit traffic from hosts only on the 192.168.8.0/22 subnet?",
+      "o": [
+        "permit 192.168.8.0 0.0.7.255",
+        "permit 192.168.0.0 0.0.15.255",
+        "permit 192.168.8.0 0.0.3.255",
+        "permit 192.168.8.0 255.255.248.0"
+      ],
+      "a": [
+        2
+      ],
+      "why": "The only filtering criteria specified for a standard access list is the source IPv4 address. The wild card mask is written to identify what parts of the address to match, with a 0 bit, and what parts of the address should be ignored, which a 1 bit."
+    },
+    {
+      "n": 21,
+      "q": "Refer to the exhibit. Static NAT is being configured to allow PC 1 access to the web server on the internal network. What two addresses are needed in place of A and B to complete the static NAT configuration? (Choose two.)",
+      "img": "images/ensa-cert-q21.gif",
+      "alt": "Exhibit for question 21",
+      "o": [
+        "A = 209.165.201.2",
+        "A = 10.1.0.13",
+        "B = 209.165.201.1",
+        "B = 209.165.201.7",
+        "B = 10.0.254.5"
+      ],
+      "a": [
+        1,
+        2
+      ],
+      "why": "Static NAT is a one-to-one mapping between an inside local address and an inside global address. By using static NAT, external devices can initiate connections to internal devices by using the inside global addresses. The NAT devices will translate the inside global address to the inside local address of the target host."
+    },
+    {
+      "n": 22,
+      "q": "What is the purpose of the overload keyword in the ip nat inside source list 1 pool NAT_POOL overload command?",
+      "o": [
+        "It allows many inside hosts to share one or a few inside global addresses.",
+        "It allows a pool of inside global addresses to be used by internal hosts.",
+        "It allows external hosts to initiate sessions with internal hosts.",
+        "It allows a list of internal hosts to communicate with a specific group of external hosts."
+      ],
+      "a": [
+        0
+      ],
+      "why": "Dynamic NAT uses a pool of inside global addresses that are assigned to outgoing sessions. If there are more internal hosts than public addresses in the pool, then an administrator can enable port address translation with the addition of the overload keyword. With port address translation, many internal hosts can share a single inside global address because the NAT device will track the individual sessions by Layer 4 port number."
+    },
+    {
+      "n": 23,
+      "q": "Refer to the exhibit. Which source address is being used by router R1 for packets being forwarded to the Internet?",
+      "img": "images/ensa-cert-q23.gif",
+      "alt": "Exhibit for question 23",
+      "o": [
+        "198.51.100.3",
+        "209.165.202.141",
+        "10.6.15.2",
+        "209.165.200.225"
+      ],
+      "a": [
+        3
+      ],
+      "why": "The source address for packets forwarded by the router to the Internet will be the inside global address of 209.165.200.225. This is the address that the internal addresses from the 10.6.15.0 network will be translated to by NAT."
+    },
+    {
+      "n": 24,
+      "q": "Refer to the exhibit. Packets destined to which two networks will require the router to perform a recursive lookup? (Choose two.)",
+      "img": "images/ensa-cert-q24.jpg",
+      "alt": "Exhibit for question 24",
+      "o": [
+        "10.0.0.0/8",
+        "64.100.0.0/16",
+        "128.107.0.0/16",
+        "172.16.40.0/24",
+        "192.168.1.0/24",
+        "192.168.2.0/24"
+      ],
+      "a": [
+        0,
+        5
+      ]
+    },
+    {
+      "n": 25,
+      "q": "Which protocol defines port-based authentication to restrict unauthorized hosts from connecting to the LAN through publicly accessible switch ports?",
+      "o": [
+        "802.1x",
+        "RADIUS",
+        "TACACS+",
+        "SSH"
+      ],
+      "a": [
+        0
+      ],
+      "why": "802.1x is an IEEE standard that defines port-based access control. By authenticating each client that attempts to connect to the LAN, 802.1x provides protection from unauthorized clients."
+    },
+    {
+      "n": 26,
+      "q": "Which two protocols are used to provide server-based AAA authentication? (Choose two.)",
+      "o": [
+        "SSH",
+        "TACACS+",
+        "RADIUS",
+        "802.1x",
+        "SNMP"
+      ],
+      "a": [
+        1,
+        2
+      ],
+      "why": "Server-based AAA authentication uses an external TACACS or RADIUS authentication server to maintain a username and password database. When a client establishes a connection with an AAA enabled device, the device authenticates the client by querying the authentication servers."
+    },
+    {
+      "n": 27,
+      "q": "What are two benefits of using virtualization? (Choose two.)",
+      "o": [
+        "The performance of a virtual machine is faster than the performance of the operating system running on physical hardware.",
+        "Because all virtual operating systems are contained within a single virtual network, networking connections are simplified.",
+        "The virtual machine is no longer dependent on a specific hardware platform.",
+        "The operating system of the virtual machine does not require licensing when it is virtualized.",
+        "Multiple virtual machines can be running simultaneously on a single physical device."
+      ],
+      "a": [
+        2,
+        4
+      ],
+      "why": "Virtualization provides many benefits:\n- Aggregation of multiple guest operating systems on a single device\n- Less power usage\n- Faster OS recovery\n- OS independence of hardware platform"
+    },
+    {
+      "n": 28,
+      "q": "Refer to the exhibit. Which access list configuration on router R1 will prevent traffic from the 192.168.2.0 LAN from reaching the Restricted LAN while permitting traffic from any other LAN?",
+      "img": "images/ensa-cert-q28.gif",
+      "alt": "Exhibit for question 28",
+      "o": [
+        "R1(config-std-nacl)# permit any\nR1(config-std-nacl)# deny 192.168.2.0\nR1(config)# interface G0/2\nR1(config-if)# ip access-group BLOCK_LAN2 out",
+        "R1(config-std-nacl)# deny 192.168.2.0\nR1(config-std-nacl)# permit any\nR1(config)# interface G0/2\nR1(config-if)# ip access-group BLOCK_LAN2 out",
+        "R1(config-std-nacl)# deny 192.168.3.0\nR1(config-std-nacl)# permit any\nR1(config)# interface G0/2\nR1(config-if)# ip access-group BLOCK_LAN2 in",
+        "R1(config-std-nacl)# permit any\nR1(config-std-nacl)# deny 192.168.3.0\nR1(config)# interface G0/2\nR1(config-if)# ip access-group BLOCK-LAN2 in"
+      ],
+      "a": [
+        1
+      ],
+      "why": "The correct access list syntax requires that the deny source IP address (192.168.2.0) statement come before the permit statement so that only traffic sourced from the 192.168.2.0 LAN is denied. Then the access list must be applied on interface G0/2 in the outbound direction."
+    },
+    {
+      "n": 29,
+      "q": "An IT security specialist enables port security on a switch port of a Cisco switch. What is the default violation mode in use until the switch port is configured to use a different violation mode?",
+      "o": [
+        "restrict",
+        "disabled",
+        "protect",
+        "shutdown"
+      ],
+      "a": [
+        3
+      ],
+      "why": "If no violation mode is specified when port security is enabled on a switch port, then the security violation mode defaults to shutdown."
+    },
+    {
+      "n": 30,
+      "q": "In FHRP terminology, what represents a set of routers that present the illusion of a single router to hosts?",
+      "o": [
+        "standby router",
+        "virtual router",
+        "forwarding router",
+        "default gateway"
+      ],
+      "a": [
+        1
+      ],
+      "why": "In FHRP multiple routers are configured to work together to present to hosts a single gateway router. This single gateway router is a virtual router which has a virtual IP address that is used by hosts as a default gateway."
+    },
+    {
+      "n": 31,
+      "q": "An administrator who is troubleshooting connectivity issues on a switch notices that a switch port configured for port security is in the err-disabled state. After verifying the cause of the violation, how should the administrator re-enable the port without disrupting network operation?",
+      "o": [
+        "Reboot the switch.",
+        "Issue the shutdown command followed by the no shutdown command on the interface.",
+        "Issue the no switchport port-security command, then re-enable port security.",
+        "Issue the no switchport port-security violation shutdown command on the interface."
+      ],
+      "a": [
+        1
+      ],
+      "why": "If an interface that has been protected with port security goes into the err-disabled state, then a violation has occurred and the administrator should investigate the cause of the violation. Once the cause is determined, the administrator can issue the shutdown command followed by the no shutdown command to enable the interface."
+    },
+    {
+      "n": 32,
+      "q": "What are two syntax rules for writing a JSON array? (Choose two.)",
+      "o": [
+        "Values are enclosed in square brackets.",
+        "Each value in the array is separated by a comma.",
+        "A semicolon separates the key and list of values.",
+        "A space must separate each value in the array.",
+        "The array can include only one value type."
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "why": "A JSON array is a collection of ordered values within square brackets [ ]. The values in the array are separated by a comma. For example \"users\" : [\"bob\", \"alice\", \"eve\"]."
+    },
+    {
+      "n": 33,
+      "q": "Which type of API would be used to allow authorized salespeople of an organization access to internal sales data from their mobile devices?",
+      "o": [
+        "private",
+        "public",
+        "open",
+        "partner"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Private, or internal, APIs are used only within an organization and are for company access to data and services for internal use."
+    },
+    {
+      "n": 34,
+      "q": "What is a characteristic of the REST API?",
+      "o": [
+        "most widely used API for web services",
+        "considered slow, complex, and rigid",
+        "evolved into what became SOAP",
+        "used for exchanging XML structured information over HTTP or SMTP"
+      ],
+      "a": [
+        0
+      ],
+      "why": "REST accounts for more than 80% of all API types used for web services, making it the most widely used web service API."
+    },
+    {
+      "n": 35,
+      "q": "Refer to the exhibit. In the displayed JSON data representation, which symbol should be used to replace the question mark in lines 2 and 15?",
+      "img": "images/ensa-cert-q35.png",
+      "alt": "Exhibit for question 35",
+      "o": [
+        "commas ,",
+        "braces { }",
+        "square brackets [ ]",
+        "double quotation marks \" \""
+      ],
+      "a": [
+        2
+      ],
+      "why": "In the JSON syntax, square brackets [ ] are used to enclose an array."
+    },
+    {
+      "n": 36,
+      "q": "Refer to the exhibit. What does the hyphen symbol (–) indicate in the YAML data structure?",
+      "img": "images/ensa-cert-q36.png",
+      "alt": "Exhibit for question 36",
+      "o": [
+        "a single key/value pair",
+        "an element in an array",
+        "a string being used for both the key and value",
+        "a key/value pair that represents an IP address"
+      ],
+      "a": [
+        1
+      ],
+      "why": "In YAML syntax, key value pairs are separated by a colon without the use of quotation marks and a hyphen is used to separate each element in a list or an array."
+    },
+    {
+      "n": 37,
+      "q": "What is an architectural constraint to which a true RESTful API web service must adhere?",
+      "o": [
+        "It operates as a cloud service.",
+        "It runs as client/server model.",
+        "It uses HTTPS to transport data.",
+        "It must support the XML data format."
+      ],
+      "a": [
+        1
+      ],
+      "why": "Conforming to the constraints of the REST architecture is generally referred to as being “RESTful”. An API can be considered “RESTful” if it has the following features:\n- Client/server - The client handles the front end and the server handles the back end.\n- Stateless - No client data is stored on the server between requests. The session state is stored on the client.\n- Cacheable - Clients can cache responses locally to improve performance."
+    },
+    {
+      "n": 38,
+      "q": "A user is reading a book from the website https://www.books-info.com/author50/book1.html#page150. Which term is used to describe the component www.books-info.com/author50/book1.html?",
+      "o": [
+        "URI",
+        "URL",
+        "URN",
+        "protocol",
+        "fragment"
+      ],
+      "a": [
+        2
+      ],
+      "why": "In the website link https://www.books-info.com/author50/book1.html#page150, different terms are used to describe its components:\n- Protocol - https\n- Fragment - #page150\n- Uniform Resource Name (URN) - www.books-info.com/author50/book1.html\n- Uniform Resource Locator (URL) - https://www.books-info.com/author50/book1.html\n- Uniform Resource Identifier (URI) - https://www.books-info.com/author50/book1.html#page150"
+    },
+    {
+      "n": 39,
+      "q": "What are three components used in the query portion of a typical RESTful API request? (Choose three.)",
+      "o": [
+        "key",
+        "format",
+        "protocol",
+        "resources",
+        "API server",
+        "parameters"
+      ],
+      "a": [
+        0,
+        1,
+        5
+      ],
+      "why": "The query portion in a RESTful API request specifies the data format and information the client is requesting from the API service. Queries can include the following:\n- Format - JSON, YAML, XML, and other supported data format\n- Key - for authentication of the requesting source\n- Parameters - used to send information pertaining to the query request"
+    },
+    {
+      "n": 40,
+      "q": "Which term describes the process of managing configuration changes of network devices in an orderly fashion?",
+      "o": [
+        "automation",
+        "provisioning",
+        "orchestration",
+        "version control"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Configuration management tools typically include automation and orchestration. Automation is automatically performing a task on a system. Arranging the automated tasks into a coordinated process or workflow is called orchestration."
+    },
+    {
+      "n": 41,
+      "q": "Which two configuration management tools are developed using Python? (Choose two.)",
+      "o": [
+        "Chef",
+        "Ansible",
+        "Puppet",
+        "SaltStack",
+        "NETCONF"
+      ],
+      "a": [
+        1,
+        3
+      ],
+      "why": "Ansible and SaltStack are configuration management tools developed using Python. Chef and Puppet are configuration management tools developed using Ruby. Ruby is typically considered a more difficult language to learn than Python. NETCONF is a network management protocol."
+    },
+    {
+      "n": 42,
+      "q": "A programmer is using Ansible as the configuration management tool. Which term is used to describe a set of instructions for execution?",
+      "o": [
+        "Pillar",
+        "Manifest",
+        "Playbook",
+        "Cookbook"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Ansible uses the name Playbook to describe the set of instructions to be executed."
+    },
+    {
+      "n": 43,
+      "q": "Which function of the Cisco intent-based networking system (IBNS) enables network operators to express the expected networking behavior that will best support the business intent?",
+      "o": [
+        "activation",
+        "translation",
+        "assurance",
+        "ACL analysis"
+      ],
+      "a": [
+        1
+      ],
+      "why": "The translation feature of Cisco IBNS enables network operators to express the expected network behavior that will best support the business intent."
+    },
+    {
+      "n": 44,
+      "q": "A network administrator of a college is configuring WLAN security with WPA2 Enterprise authentication. Which server is required when deploying this type of authentication?",
+      "o": [
+        "AAA",
+        "DHCP",
+        "SNMP",
+        "RADIUS"
+      ],
+      "a": [
+        3
+      ],
+      "why": "WAP2 Enterprise provides stronger secure user authentication than WPA2 PSK does. Instead of using a pre-shared key for all users to access a WLAN, WPA2 Enterprise requires that users enter their own username and password credentials to be authenticated before they can access the WLAN. The RADIUS server is required for deploying WPA2 Enterprise authentication."
+    },
+    {
+      "n": 45,
+      "q": "A network administrator is configuring security for new WLANs on a Cisco 3500 series WLC. What is the default protocol used for authentication key management?",
+      "o": [
+        "AES",
+        "802.11",
+        "WPA2",
+        "802.1X"
+      ],
+      "a": [
+        3
+      ],
+      "why": "By default, the Cisco 3500 series WLC will create all new WLANs to use WPA2 with Advanced Encryption Standard (AES). 802.1X is the default key management protocol used for authentication traffic between the WLC and the RADIUS serve."
+    },
+    {
+      "n": 46,
+      "q": "In an OSPF network when are DR and BDR elections required?",
+      "o": [
+        "when all the routers in an OSPF area cannot form adjacencies",
+        "when the two adjacent neighbors are in two different networks",
+        "when the routers are interconnected over a common Ethernet network",
+        "when the two adjacent neighbors are interconnected over a point-to-point link"
+      ],
+      "a": [
+        2
+      ],
+      "why": "When the routers are interconnected over a common Ethernet network, then a designated router (DR) and a backup DR (BDR) must be elected."
+    },
+    {
+      "n": 47,
+      "q": "An employee is logging into a company account and another employee stands in such a way to see the account ID and password. Which kind of threat is this?",
+      "o": [
+        "adware",
+        "data interception and theft",
+        "identity theft",
+        "spyware"
+      ],
+      "a": [
+        2
+      ],
+      "why": "- Spyware and adware - types of software installed on a user device that secretly collects information about the user\n- Data interception and theft - captures private information from the network of an organization\n- Identity theft – steals the login credentials of a user in order to access private data"
+    },
+    {
+      "n": 48,
+      "q": "What is a spyware threat?",
+      "o": [
+        "A malicious person attacks user devices or network resources.",
+        "Login credentials of a user are stolen and used to access private data.",
+        "Software installed on a user device secretly collects information about the user.",
+        "Private information is captured from the network of an organization."
+      ],
+      "a": [
+        2
+      ],
+      "why": "A spyware threat is a type of software which is installed on a user device that secretly collects information about the user."
+    },
+    {
+      "n": 49,
+      "q": "Which security solution identifies incoming threats and blocks them from entering the corporate network?",
+      "o": [
+        "access control lists",
+        "virtual private networks",
+        "intrusion prevention systems",
+        "firewall filtering"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Larger networks and corporate networks use antivirus, antispyware, and firewall filtering, but they also have other security methods and devices. For example, dedicated firewall systems can filter large amounts of traffic with more granularity. Access control lists filter access and control traffic forwarding based on IP addresses and applications. Intrusion prevention systems identify fast-spreading threats, such as zero-day or zero-hour attacks. Finally, virtual private networks provide secure access into an organization for remote workers."
+    },
+    {
+      "n": 50,
+      "q": "An employee who travels constantly for work needs to access the company network remotely. Which security mechanism offers a secure connection?",
+      "o": [
+        "access control list",
+        "intrusion prevention system",
+        "virtual private network",
+        "dedicated firewall system"
+      ],
+      "a": [
+        2
+      ],
+      "why": "A virtual private network (VPN) provides remote workers secure access into an organization."
+    },
+    {
+      "n": 51,
+      "q": "Which feature or function does an AP provide in a wireless LAN?",
+      "o": [
+        "An AP is easier to configure and to set up than Wi-Fi range extenders.",
+        "Each AP advertises one or more SSIDs and a user can choose to connect to the closest SSID.",
+        "A wireless device has to be associated to an AP in order to have access to network resources.",
+        "A wireless client can connect to more than one AP at a time."
+      ],
+      "a": [
+        2
+      ],
+      "why": "Although range extenders are easy to set up and configure, the best solution would be to install another wireless access point to provide dedicated wireless access to the user devices. Wireless clients use their wireless NIC to discover nearby APs advertising their SSID. Clients then attempt to associate and authenticate with an AP. After being authenticated, wireless users have access to network resources."
+    },
+    {
+      "n": 52,
+      "q": "What is a difference between autonomous APs and controller-based APs in wireless LANs?",
+      "o": [
+        "Controller-based APs support PAgP and LACP protocols, whereas autonomous APs do not.",
+        "When wireless demands increase, controller-based APs provide a better solution than do autonomous APs.",
+        "Autonomous APs are easier to configure and manage than are controller-based APs.",
+        "Autonomous APs require no initial configuration, whereas the lightweight APs require an initial configuration before communicating with a WLAN controller."
+      ],
+      "a": [
+        1
+      ],
+      "why": "When the wireless demands increase, more autonomous APs would be required. Each of them operates independently of the others and each one requires manual configuration and management. This would become overwhelming if many APs are needed. Controller-based APs require no initial configuration and are often called lightweight APs. Controller-based APs are useful in situations where many APs are required in the network. As more APs are added, each AP is automatically configured and managed by the WLC. The WLC does not support PaGP or LACP."
+    },
+    {
+      "n": 53,
+      "q": "A network engineer is giving a tour of the company network operations center to a college class. The engineer is trying to describe how a WAN and connectivity to the internet relate to the network infrastructure. Which statement correctly describes network infrastructure and network communication?",
+      "o": [
+        "A LAN connects small networks to large global networks.",
+        "The internet is a worldwide collection of interconnected networks owned by an organization.",
+        "LANs are used to connect WANs around the world.",
+        "Communication across the internet requires application of recognized technologies and standards."
+      ],
+      "a": [
+        3
+      ],
+      "why": "LAN means “local-area network”. A LAN is a network infrastructure that spans a small geographical area. LANs are used within an organization. WANs are used to connect organizations or to connect a company to the internet. The internet is a worldwide collection of interconnected networks not owned by any individual or group. Ensuring effective communication across this diverse infrastructure requires the application of consistent and commonly recognized technologies and standards."
+    },
+    {
+      "n": 54,
+      "q": "What two types of always-on internet connections are commonly used by teleworkers to communicate with a company? (Choose two.)",
+      "o": [
+        "DSL",
+        "leased line",
+        "cable",
+        "Metro Ethernet",
+        "cellular"
+      ],
+      "a": [
+        0,
+        2
+      ],
+      "why": "Remote workers typically require a connection to an ISP to access the internet. Connection options vary greatly between ISPs and geographical locations. However, popular choices include cable, DSL, wireless WANs, and mobile services. Cable and DSL are the connection options that provide a high bandwidth, high availability, and an always-on connection to the internet."
+    },
+    {
+      "n": 55,
+      "q": "How are network data transmissions calculated?",
+      "o": [
+        "throughput + goodput = bandwidth",
+        "goodput + traffic overhead = throughput",
+        "goodput + latency = bandwidth",
+        "throughput + latency = goodput"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Bandwidth is the capacity at which a medium can carry data. Throughput is usually lower than the bandwidth because of a number of factors like type and amount of traffic. Goodput is throughput minus traffic overhead for establishing sessions, acknowledgments, encapsulation, and retransmitted bits."
+    },
+    {
+      "n": 56,
+      "q": "Two recent networking graduates from a local college have just been hired by a communication company to work on various network cabling projects throughout the state. Why would the company consider using fiber-optic cabling in long-haul networks?",
+      "o": [
+        "to provide backbone cabling to applications and interconnecting infrastructure devices for customers",
+        "to provide always-on broadband services to customers in homes and small businesses",
+        "to provide connectivity between countries or between cities",
+        "to provide high capacity solutions for teleworkers"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Fiber-optic cabling is now being used in four types of industry: enterprise networks (backbone cabling applications and interconnecting infrastructure devices); fiber-to-the-home (always-on broadband services to homes and small businesses); long-haul networks (connecting countries to countries and cities to cities); and submarine cable networks (reliable high-speed, high-capacity solutions capable of surviving in harsh undersea environments at up to transoceanic distances)."
+    },
+    {
+      "n": 57,
+      "q": "Refer to the exhibit. A PC with the MAC address of 0800.069d.3841 attached to port Fa0/8 is sending data to a device that has the MAC address of 6400.6a5a.6821. What will the switch do first to handle the data transfer?",
+      "img": "images/ensa-cert-q57.png",
+      "alt": "Exhibit for question 57",
+      "o": [
+        "The switch will add the address 0800.069d.3841 to the MAC address table.",
+        "The switch will add the address 6400.6151.6821 to the MAC address table.",
+        "The switch will send the frame to port Fa0/6.",
+        "The switch will flood the frame out all ports except port Fa0/8.",
+        "The switch will send the frame to ports Fa0/4 and Fa0/6."
+      ],
+      "a": [
+        0
+      ],
+      "why": "A switches performs two functions when it receives a frame:\n- The switch examines the source MAC address and adds it to the MAC address table if it is not already in the table.\n- The switch examines the destination MAC address. If the MAC address is in the MAC address table, the frame is sent to the appropriate port. If the MAC address is not in the MAC address table, the frame is sent to all ports that have devices attached except the port the frame came in on."
+    },
+    {
+      "n": 58,
+      "q": "A technician is reviewing a report of slowness during peak traffic periods and is looking at performance on a particular switch. What should the technician be aware of about memory buffering on a switch?",
+      "o": [
+        "Shared memory allows traffic received on one port to be transmitted to another port without moving the data to a different queue.",
+        "The port-based memory method is more appropriate to asymmetric switching.",
+        "The amount of buffer memory required by a port is dynamically allocated when port-based memory is used.",
+        "If shared memory is used, a single frame can delay the transmission of all others in memory because of a busy destination port."
+      ],
+      "a": [
+        0
+      ],
+      "why": "When shared memory buffering method is used, the frames in the buffer are dynamically linked to the destination port, enabling a packet to be received on one port and then transmitted on another port without moving it to a different queue. This buffering method deposits all frames into a common memory buffer shared by all switch ports, and the amount of buffer memory required by a port is dynamically allocated. In port-based memory, it is possible for a single frame to delay the transmission of all the frames in memory because of a busy destination port."
+    },
+    {
+      "n": 59,
+      "q": "A technician is troubleshooting a network device and suspects there might be a duplex mismatch. What could cause a duplex mismatch?",
+      "o": [
+        "auto-MDIX detection failure",
+        "interconnection of unlike devices",
+        "interface misconfiguration",
+        "data corruption"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Duplex mismatches are typically caused by a misconfigured interface or, in rare instances, by a failed autonegotiation. Duplex mismatches may be difficult to troubleshoot because the communication between devices still occurs."
+    },
+    {
+      "n": 60,
+      "q": "A technician must accommodate at least 500 subnets from address 172.16.0.0/16. What is an appropriate subnet mask and corresponding number of available host IP addresses per subnet to meet the requirement?",
+      "o": [
+        "255.255.255.0 and 128 hosts",
+        "255.255.255.192 and 126 hosts",
+        "255.255.255.128 and 126 hosts",
+        "255.255.255.224 and 128 hosts"
+      ],
+      "a": [
+        2
+      ],
+      "why": "The network address 172.16.0.0 has a default mask of 255.255.0.0 (/16). This address has 16 bits in the network portion and 16 bits in the host portion. To have at least 500 subnets, you need to borrow 9 bits (subnets) from the host portion (2^9 = 512 subnets), leaving 7 bits to create hosts. Thus the resulting netmask is 255.255.255.128, and the number of hosts per subnet is 2^7 = 128 - 2 = 126 hosts."
+    },
+    {
+      "n": 61,
+      "q": "An instructor is reviewing student answers on a previous term exam to prepare for a lecture on IPv6. What would be a good point for the instructor to make when explaining an IPv6 GUA (global unicast address)?",
+      "o": [
+        "It can be configured statically or assigned dynamically on a router.",
+        "It is considered a best practice to use the IPV6 GUA address of the router as the default gateway address for Windows hosts.",
+        "It can only be configured statically on a host interface by using the ipv6 address command.",
+        "It is routable on the IPv6 internet."
+      ],
+      "a": [
+        3
+      ],
+      "why": "IPv6 GUA address can be configured statically on a router, and statically and dynamically on a host interface. It is a best practice to use the link-local address of the routers as the default gateways for hosts."
+    },
+    {
+      "n": 62,
+      "q": "A group of network technicians is discussing IPv6 multicast processes. What is a feature of one type of IPv6 multicast address that should be discussed?",
+      "o": [
+        "It has the prefix fe00::/8.",
+        "It can be a source or a destination address.",
+        "A solicited-node multicast address is similar to the all-routers multicast address.",
+        "The all-nodes multicast group has the same effect as an IPv4 broadcast address."
+      ],
+      "a": [
+        3
+      ],
+      "why": "IPv6 multicast addresses can only be destination addresses; they cannot be source addresses. They have the prefix ff00::/8. There are two common IPv6 assigned multicast groups: the all-nodes multicast group that has the same effect as a broadcast address in IPv4; and the all-routers multicast group that is a multicast group that all IPv6 routers join. A solicited-node multicast address is similar to the all-nodes multicast address."
+    },
+    {
+      "n": 63,
+      "q": "A network engineer has been asked to prepare a router and to ensure that it can route IPv6 packets. Which command should the network engineer ensure has been entered on the router?",
+      "o": [
+        "ipv6 enable",
+        "ipv6 route",
+        "ipv6 unicast-routing",
+        "ipv6 address"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Depending on the version of IOS, a Cisco router may need IPv6 routing turned on. Once IPv6 is turned on, IPv6-related commands can be issued and the router configured for IPv6 routing. Use the ipv6 unicast-routing command to enable IPv6 on a router."
+    },
+    {
+      "n": 64,
+      "q": "A network administrator configures a router with the ipv6 route ::/0 Serial2/0 command. What is the purpose of this command?",
+      "o": [
+        "to add a dynamic route for the destination network ::/0 to the routing table",
+        "to enable a router to forward packets for which there is no route in the routing table",
+        "to forward packets destined for the network ::/0 to the serial 2/0 interface",
+        "to forward all packets to the serial 2/0 interface"
+      ],
+      "a": [
+        1
+      ],
+      "why": "The ipv6 route ::/0 command is used to create an IPv6 default route. A default route is used when a destination packet matches no other entry in the routing table and directs the packet to the internet provider or another router. S2/0, Serial2/0, or any other interface that follows the command is the interface used to send the packet outbound."
+    },
+    {
+      "n": 65,
+      "q": "Consider the following static route configured on a Cisco router:\nipv6 route 2001:db8:acad:4::/64 2001:db8:acad:3::2\nWhat remote network is specified in this route?",
+      "o": [
+        "2001:db8:acad:2::0/64",
+        "2001:db8:acad:3::/64",
+        "2001:db8:acad:4::/64",
+        "2001:db8:acad:0::/64"
+      ],
+      "a": [
+        2
+      ],
+      "why": "The ipv6 route command is used to configure an IPv6 static route. The first IPv6 address given is the remote network number, and the second IPv6 address within the command is the next-hop IP address of the neighbor router."
+    },
+    {
+      "n": 66,
+      "q": "A network engineer is examining Cisco router configurations across an internetwork. Consider the following routing table entry,O 10.0.4.0/24 [110/50] via 10.0.3.2, 00:24:22, Serial0/1/1,What is the administrative distance of this route?",
+      "o": [
+        "24",
+        "50",
+        "110",
+        "160"
+      ],
+      "a": [
+        2
+      ],
+      "why": "When a router learns about a destination network from multiple sources, the administrative distance (AD) helps the router to determine which route to put into the routing table. The lower AD number is the one placed in the routing table. The administrative distance for an OSPF route is 110."
+    },
+    {
+      "n": 67,
+      "q": "A network engineer is examining the routing table of a Cisco router. Consider the following routing table entry:\nS 10.2.2.0/30 [1/0] via 10.1.1.2, 00:00:13, Serial0/0/0\nWhat is the significance of the Serial0/0/0?",
+      "o": [
+        "It is the interface on the next-hop router that is directly connected to the 10.1.1.0/24 network.",
+        "It is the interface R4 uses to send data that is destined for 10.2.2.0/30.",
+        "It is the R4 interface through which the OSPF update was learned.",
+        "It is the interface on the next-hop router that is directly connected to the 10.2.2.0/30 network."
+      ],
+      "a": [
+        1
+      ],
+      "why": "A static route in the routing table is shown with an S at the beginning of the entry. If the route was entered as an IPv4 directly connected static route, then the routing table entry shows the remote network and at the end would be the interface the router uses to send data to that particular destination network."
+    },
+    {
+      "n": 68,
+      "q": "The routing table of a Cisco router has four static routes for network 10.0.0.0. Which route is the best match for a packet entering the router with a destination of 10.16.0.10?",
+      "o": [
+        "S 10.0.0.0/8 [1/0] via 202.16.0.2",
+        "S 10.16.0.0/24 [1/0] via 202.16.0.2",
+        "S 10.16.0.0/16 is directly connected, GigabitEthernet 0/0",
+        "S 10.0.0.0/16 is directly connected, GigabitEthernet 0/1"
+      ],
+      "a": [
+        1
+      ],
+      "why": "When a router has multiple routing choices to a destination network, the one chosen to send the packet will be the address with the longest match. 10.16.0.0/24 has more bits that match the packet being routed than the entry with a /8 or the two entries with a /16."
+    },
+    {
+      "n": 69,
+      "q": "A network engineer examining the configuration of a Cisco router sees a network entry in a routing table listed with a code O. Which kind of route is this?",
+      "o": [
+        "a static route",
+        "a route used for the default gateway",
+        "a route dynamically learned through the OSPF routing protocol",
+        "a route for a network directly connected to the local router interface"
+      ],
+      "a": [
+        2
+      ],
+      "why": "A routing table includes a code that describes how a router learned that particular route. Common codes seen in a routing table include the following:\n- L - An address assigned to a local interface\n- C - A directly connected network\n- S - A static route to a remote network\n- O - A route learned through the OSPF routing protocol\n- * - A route that is a candidate for a default route"
+    },
+    {
+      "n": 70,
+      "q": "When two or more routes to the same destination are learned from different routing protocols, what does a router use to choose between the routes?",
+      "o": [
+        "cost",
+        "administrative distance",
+        "hop count",
+        "metric"
+      ],
+      "a": [
+        1
+      ],
+      "why": "A routing protocol selects a particular route that is the best path to a remote network based on a metric calculated by the routing protocol. The RIP routing protocol uses hop count as the metric. OSPF calculates a cost value. EIGRP calculates a metric based on bandwidth and delay. The administrative distance is used to select the best route learned from different routing protocols."
+    },
+    {
+      "n": 71,
+      "q": "What is the recommended Cisco best practice for configuring an OSPF-enabled router so that each router can be easily identified when troubleshooting routing issues?",
+      "o": [
+        "Use the highest IP address assigned to an active interface participating in the routing process.",
+        "a route dynamically learned through the OSPF routing protocol",
+        "Use the highest active interface IP address that is configured on the router.",
+        "Use a loopback interface configured with the highest IP address on the router."
+      ],
+      "a": [
+        1
+      ],
+      "why": "A routing table includes a code that describes how a router learned that particular route. Common codes seen in a routing table include the following:\n- L - An address assigned to a local interface\n- C - A directly connected network\n- S - A static route to a remote network\n- O - A route learned through the OSPF routing protocol\n- * - A route that is a candidate for a default route"
+    },
+    {
+      "n": 72,
+      "q": "When configuring a wireless LAN, to which category does a home wireless router belong?",
+      "o": [
+        "autonomous AP",
+        "LWAPP-protocol based",
+        "controller-based AP",
+        "CAPWAP-protocol based"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Wireless access points can be categorized as either autonomous APs or controller-based APs. Autonomous APs are standalone devices that are configured using a command line interface or a GUI from the devices. Controller-based APs require no initial configuration. The configuration and management are through a WLAN controller (WLC)."
+    },
+    {
+      "n": 73,
+      "q": "In a controller-based wireless network, the WLC device may have multiple ports connected to a switch to form a bundle that provides load-balancing and redundancy. Which protocol supports the port bundle between a Cisco WLC and a Cisco switch?",
+      "o": [
+        "LAG",
+        "LACP",
+        "PAgP",
+        "CAPWAP"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Cisco WLCs can use multiple ports to connect to the switching infrastructure. These ports are configured as a link aggregation group (LAG) to bundle them together. LAG provides redundancy and load-balancing. However, the WLCs do not support Port Aggregation Protocol (PAgP) or Link Aggregation Control Protocol (LACP)."
+    },
+    {
+      "n": 74,
+      "q": "In a controller-based wireless network, a Cisco WLC device has four ports connected to a switch to form a bundle. This bundle will provide load-balancing and redundancy. Which two configurations must be performed on the four switch ports that connect to the WLC? (Choose two.)",
+      "o": [
+        "native VLAN",
+        "trunking mode",
+        "default VLAN",
+        "LACP",
+        "EtherChannel"
+      ],
+      "a": [
+        1,
+        4
+      ],
+      "why": "Cisco WLCs can use multiple ports to connect to the switching infrastructure. These ports are configured as a link aggregation group (LAG) to bundle them together. All the ports on the switch that are connected to the WLC need to be configured with trunking and EtherChannel on."
+    },
+    {
+      "n": 75,
+      "q": "A company deploys FlexConnect APs in the remote office and uses CAPWAP to allow a WLC in their corporate headquarters office to manage WLANs in the remote office. One day the network administrator in the remote office notices that the FlexConnect APs are operating in the standalone mode. Which two functions can these APs perform in this mode? (Choose two.)",
+      "o": [
+        "client authentication locally",
+        "association of roaming clients",
+        "re-association of roaming clients",
+        "switching client data traffic locally",
+        "frame translation to other protocols"
+      ],
+      "a": [
+        0,
+        3
+      ],
+      "why": "A routing table includes a code that describes how a router learned that particular route. Common codes seen in a routing table include the following:\n- L - An address assigned to a local interface\n- C - A directly connected network\n- S - A static route to a remote network\n- O - A route learned through the OSPF routing protocol\n- * - A route that is a candidate for a default route"
+    },
+    {
+      "n": 76,
+      "q": "A pharmaceutical company wants to contract the services of a cloud provider to store employee data and company-specific applications with strict access security. Which type of cloud would be the most appropriate for this scenario?",
+      "o": [
+        "public cloud",
+        "private cloud",
+        "hybrid cloud",
+        "community cloud"
+      ],
+      "a": [
+        1
+      ],
+      "why": "There are four primary types of clouds: public, private, hybrid, and community. Public clouds offer cloud-based applications and services to the general population. Private clouds offer cloud-based applications and services for a specific organization or entity, such as a government. Hybrid clouds are made up of two or more types of clouds, where each part remains a distinct object, but both are connected using a single architecture. Community clouds are used by multiple organizations that have similar needs and concerns."
+    },
+    {
+      "n": 77,
+      "q": "Two students are discussing routers and one statement that is said between them is accurate. Which statement is that?",
+      "o": [
+        "A directly-connected network is automatically added to the routing table of an adjacency neighbor if both routers are Cisco routers.",
+        "Remote networks can only be added after they are learned by routers through dynamic routing protocols.",
+        "A gateway of last resort is added to the routing table when the router boots up.",
+        "A default route provides a way for packets that do not match a specific route in the routing table to be forwarded."
+      ],
+      "a": [
+        3
+      ],
+      "why": "A directly connected network is added to the routing table when an interface is configured with an IP address and subnet mask (prefix length) and activated. Routers can learn about networks through static routes or dynamic routing protocols. A routing table may or may not contain a gateway of last resort."
+    },
+    {
+      "n": 78,
+      "q": "A network administrator is configuring the SNMP function on a Cisco 3500 series WLC. The task is to add an SNMP trap server to which this WLC will forward SNMP log messages. Which tab should the administrator use to add the SNMP trap server information?",
+      "o": [
+        "MONITOR",
+        "COMMANDS",
+        "CONTROLLER",
+        "MANAGEMENT"
+      ],
+      "a": [
+        3
+      ],
+      "why": "On the Cisco 3500 series WLC, click the MANAGEMENT tab. SNMP is listed at the top of the menu on the left. Click SNMP to expand the sub-menus, and then click Trap Receivers. Click New... to configure a new SNMP trap receiver."
+    },
+    {
+      "n": 79,
+      "q": "A network administrator is configuring a WLAN with WPA2 Enterprise on a Cisco 3500 series WLC. Client authentications will be handled by a RADIUS server. Which tab should the administrator use to add the RADIUS server information?",
+      "o": [
+        "WLANs",
+        "WIRELESS",
+        "SECURITY",
+        "MANAGEMENT"
+      ],
+      "a": [
+        2
+      ],
+      "why": "To configure the WLC with the RADIUS server information, click the SECURITY tab > RADIUS > Authentication. Click New... to add the RADIUS server information."
+    },
+    {
+      "n": 80,
+      "q": "Which two statements describe an Internet-based connectivity option? (Choose two.)",
+      "o": [
+        "ADSL2+ provides higher upload bandwidth than downstream bandwidth.",
+        "In cable technology, each local subscriber has a separate direct connection to the provider headend.",
+        "LTE is a newer 5G mobile access technology.",
+        "When using a satellite to connect to the internet, the reception of signals can be affected by storms.",
+        "VPNs provide security for teleworkers who use DSL to access the corporate network through the internet."
+      ],
+      "a": [
+        3,
+        4
+      ],
+      "why": "ADSL2+ provides higher downstream bandwidth to the user than upload bandwidth. In cable technology all the local subscribers share the same cable bandwidth. LTE refers to a newer and faster technology that is part of 4G technology. In satellite internet connection, trees and heavy rains can affect reception of the signals. To address security concerns, broadband services provide capabilities for using VPN connections to a network device that accepts VPN connections, which is typically located at the corporate site."
+    },
+    {
+      "n": 81,
+      "q": "In an Intent-Based Networking architecture, which two items are considered parts of an overlay fabric? (Choose two.)",
+      "o": [
+        "router",
+        "server",
+        "switch",
+        "CAPWAP",
+        "IPsec protocol"
+      ],
+      "a": [
+        3,
+        4
+      ],
+      "why": "From the perspective of Intent-Base Networking (IBN), the physical and virtual network infrastructure is a fabric. Fabric is a term used to describe an overlay that represents the logical topology used to virtually connect to devices. The overlay limits the number of devices the network administrator must program. For example, the overlay is where encapsulation protocols like IP security (IPsec) and Control and Provisioning of Wireless Access Points (CAPWAP) occur."
+    },
+    {
+      "n": 82,
+      "q": "A network administrator is using the Cisco DNA Center to monitor network health and to troubleshoot network issues. Which area should the administrator use to perform these tasks?",
+      "o": [
+        "POLICY",
+        "PROVISION",
+        "PLATFORM",
+        "ASSURANCE"
+      ],
+      "a": [
+        3
+      ],
+      "why": "The Cisco DNA Center has five main areas:\n- Design - Model the entire network, from sites and buildings to devices and links, both physical and virtual, across campus, branch, WAN and cloud.\n- Policy - Use policies to automate and simplify network management, reducing cost and risk while speeding rollout of new and enhanced services.\n- Provision - Provide new services to users with ease, speed, and security across your enterprise network, regardless of network size and complexity.\n- Assurance - Use proactive monitoring and insights from the network, devices, and applications to predict problems faster and ensure that policy and configuration changes achieve the business intent and the user experience you want.\n- Platform - Use APIs to integrate with the preferred IT systems to create end-to-end solutions and add support for multi-vendor devices."
+    },
+    {
+      "n": 83,
+      "q": "Refer to the exhibit. A corporate network is using NTP to synchronize the time across devices. What can be determined from the displayed output?",
+      "img": "images/ensa-cert-q83.png",
+      "alt": "Exhibit for question 83",
+      "o": [
+        "Router03 time is synchronized to a stratum 2 time server.",
+        "The interface on Router03 that connects to the time sever has the IPv4 address 209.165.200.225.",
+        "The time on Router03 may not be reliable because it is offset by more than 7 seconds to the time server.",
+        "Router03 is a stratum 2 device that can provide NTP service to other devices in the network."
+      ],
+      "a": [
+        3
+      ],
+      "why": "The show ntp status command displays that Router03 is now a stratum 2 device synchronized with the NTP server at 209.165.220.225 and can provide NTP service to other devices in the network. The clock offset is only 7.0883 milliseconds, not 7.0883 seconds."
+    },
+    {
+      "n": 84,
+      "q": "A network engineer wants to synchronize the time of a router with an NTP server at the IPv4 address 209.165.200.225. The exit interface of the router is configured with an IPv4 address of 192.168.212.11. Which global configuration command should be used to configure the NTP server as the time source for this router?",
+      "o": [
+        "ntp server 209.165.200.225",
+        "ntp peer 209.165.200.225",
+        "ntp server 192.168.212.11",
+        "ntp peer 192.168.212.11"
+      ],
+      "a": [
+        0
+      ],
+      "why": "The global configuration command ntp server server ip-address will set the server at that address as the time source for the router. The ntp peer command which enables a router to both update the time of another similarly configured router, and also synchronize with that router if necessary, is not appropriate in this case."
+    },
+    {
+      "n": 85,
+      "q": "When an end device requests services from a DHCPv4 server it receives a host IPv4 address and a subnet mask. Which two other IPv4 addresses are also typically provided to a DCHPv4 client? (Choose two.)",
+      "o": [
+        "LAN default gateway address",
+        "DNS server address",
+        "LAN NTP server address",
+        "local HTTP web server address",
+        "automatic private IPv4 address"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "why": "LAN NTP server and local HTTP web server addresses are not provided by DHCP. Automatic private IPv4 addresses (APIPA) are used by DHCP clients when the clients fail to connect to a DHCPv4 server."
+    },
+    {
+      "n": 86,
+      "q": "A network engineer is configuring a Cisco router as a DHCP relay. When issuing the ip helper-address command in the interface configuration mode which IPv4 address is added to the command?",
+      "o": [
+        "DHCPv4 server address",
+        "DHCPv4 client address",
+        "DHCPv4 client default gateway address",
+        "DHCPv4 subnet address"
+      ],
+      "a": [
+        0
+      ],
+      "why": "The IPv4 address of the remote DHCPv4 server is used in the ip helper-address interface configuration command of the router."
+    },
+    {
+      "n": 87,
+      "q": "A network engineer is examining the configuration of a router and notices that interface Gi0/0 has been configured with the ip address dhcp command. Which statement describes the IP address condition of this interface?",
+      "o": [
+        "The router interface is configured as a DHCPv4 client.",
+        "The router is configured as a DHCPv4 server.",
+        "No IP address is required for this interface to operate.",
+        "The interface will use an IPv6 address instead of an IPv4 address."
+      ],
+      "a": [
+        0
+      ],
+      "why": "Configuring the ip address dhcp command on a Cisco router interface will cause it to function as a DHCPv4 client and request an IPv4 address from the uplink router or service provider."
+    },
+    {
+      "n": 88,
+      "q": "What are the three categories of tools that can be used in IP networks to implement QoS? (Choose three.)",
+      "o": [
+        "classification and marking",
+        "congestion management",
+        "congestion avoidance",
+        "integrated services",
+        "differentiated services",
+        "best effort"
+      ],
+      "a": [
+        0,
+        1,
+        2
+      ],
+      "why": "Best effort is the default packet forwarding design and provides no QoS. Differentiated services and integrated services are models of applying QoS mechanisms. Classification and marking, congestion management, and congestion avoidance are the three categories of QoS tools that are applied to IP networks."
+    },
+    {
+      "n": 89,
+      "q": "Which is a QoS model that a network engineer would implement to ensure a source to destination quality of service standard for a specified data flow?",
+      "o": [
+        "integrated services",
+        "differentiated services",
+        "best effort",
+        "class-based weighted fair queuing",
+        "low latency queuing"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Best effort is the default packet forwarding design and provides no QoS. The differentiated services model enforces and applies QoS mechanisms on a hop-by-hop basis, not source to destination. Class-based weighted fair queuing and low latency queuing are queuing algorithms."
+    },
+    {
+      "n": 90,
+      "q": "A network engineer is configuring secure remote access to a Cisco router. Which two commands would be issued in the line configuration mode of the router to implement SSH? (Choose two.)",
+      "o": [
+        "login local",
+        "transport input ssh",
+        "crypto key generate rsa",
+        "ip ssh version 2",
+        "username admin secret ccna"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "why": "The login local command directs the router to use local authentication (a username/password pair set in global configuration). The transport input ssh command directs the router to only accept SSH connections. The commands crypto key generate rsa, ip ssh version 2, and username admin secret ccna are SSH configuration commands that are issued in the global configuration mode, not in the line configuration mode."
+    },
+    {
+      "n": 91,
+      "q": "In computer network communications which data transfer process does the application layer protocol FTP use?",
+      "o": [
+        "client-server",
+        "peer-to-peer",
+        "server message block",
+        "Gnutella"
+      ],
+      "a": [
+        0
+      ],
+      "why": "FTP uses a client-server process. Gnutella is a peer-to-peer protocol. Server message block is a protocol used to share structured network resources."
+    },
+    {
+      "n": 92,
+      "q": "When testing a new web server, a network administrator cannot access the home page when the server name is entered into a web browser on a PC. Pings to both the IPv4 and IPv6 addresses of the server are successful. What could be the problem?",
+      "o": [
+        "DNS is not resolving the server name to an IPv4 or IPv6 address.",
+        "ARP is not discovering the MAC address of the server.",
+        "DHCP has not assigned an IPv4 or IPv6 address to the server.",
+        "An FTP client must be installed on the PC."
+      ],
+      "a": [
+        0
+      ],
+      "why": "Given that pings to the IPv4 and IPv6 addresses of the server are successful then ARP and IP address assignments to both the server and the PC are working. Web services use HTTP, so an FTP client is not required on the PC."
+    },
+    {
+      "n": 93,
+      "q": "A network engineer is using SNMP manager software to monitor and manage network performance. In addition to polling network devices at regular time intervals, the engineer is configuring the devices to generate messages that inform the SNMP manager of specified events. What message type is configured on those devices that allows them to send unsolicited messages?",
+      "o": [
+        "trap",
+        "set request",
+        "get-bulk-request",
+        "get-response"
+      ],
+      "a": [
+        0
+      ],
+      "why": "A network device stores information for SNMP in the MIB. This information can be sent to the SNMP manager when specifically requested with a get message. Unsolicited messages that are sent when pre-configured specified events occur are trap messages."
+    },
+    {
+      "n": 94,
+      "q": "SNMP has been implemented on a network to monitor and manage devices. Which SNMP authentication process is preferred when SNMP managers communicate with SNMP agents?",
+      "o": [
+        "plain-text community string",
+        "community string encryption",
+        "username authentication",
+        "MD5 or SHA authentication"
+      ],
+      "a": [
+        3
+      ],
+      "why": "Plain-text community strings used by SNMPv1 and SNMPv2c provide minimal authentication. The username method available in SNMPv3 is better than community string authentication, however, using MD5 or SHA authentication in SNMPv3 is the most secure form of authentication."
+    },
+    {
+      "n": 95,
+      "q": "A network engineer is configuring a Cisco switch when this message is displayed.\n%LINK-3-UPDOWN: Interface Port-channel1, changed state to up\nWhat is the Syslog severity level of this message?",
+      "o": [
+        "Alert",
+        "Error",
+        "Notification",
+        "Informational"
+      ],
+      "a": [
+        1
+      ],
+      "why": "The message is Syslog severity level 3, which denotes an error condition."
+    },
+    {
+      "n": 96,
+      "q": "An administrator needs to implement a 2.4GHz WLAN that requires multiple APs. Which two are characteristics of the 2.4GHz channels? (Choose two.)",
+      "o": [
+        "Each channel is allotted 22 MHz bandwidth.",
+        "Each channel is separated from the next channel by 20 MHz.",
+        "If three adjacent APs are required, the non-overlapping channels 1, 21, and 41 are recommended.",
+        "They can provide faster data transmission for wireless clients in heavily populated wireless networks than 5GHz channels.",
+        "There are 11 channels for North America identified by the 802.11b standard."
+      ],
+      "a": [
+        0,
+        4
+      ],
+      "why": "The 2.4 GHz band is subdivided into multiple channels. Each channel is allotted 22 MHz bandwidth and is separated from the next channel by 5 MHz. If there are three adjacent APs, use channels 1, 6, and 11. The 802.11b standard identifies 11 channels for North America. 5GHz wireless can provide faster data transmission for wireless clients in heavily populated wireless networks because of the large amount of non-overlapping wireless channels."
+    },
+    {
+      "n": 97,
+      "q": "Which two 802.11 WLAN standards operate in both the 2.4 GHz and in the 5 GHz frequency bands? (Choose two.)",
+      "o": [
+        "802.11a",
+        "802.11b",
+        "802.11g",
+        "802.11n",
+        "802.11ac",
+        "802.11ax"
+      ],
+      "a": [
+        3,
+        5
+      ],
+      "why": "The frequency bands allocated to 802.11 wireless LANs are: 2.4 GHz (UHF) - 802.11b/g/n/ax; and 5 GHz (SHF) - 802.11a/n/ac/ax."
+    },
+    {
+      "n": 98,
+      "q": "An administrator issues the show vlan brief command on a Cisco switch and the output shows that all ports are currently assigned to the default VLAN. What conclusion can be drawn?",
+      "o": [
+        "There is a security risk because the management VLAN and the native VLAN are the same.",
+        "All user data traffic will be separated and secured from other users.",
+        "The switch cannot be remotely managed using Telnet or SSH until a management VLAN has been created.",
+        "Layer 2 control traffic is not associated with any VLAN."
+      ],
+      "a": [
+        0
+      ],
+      "why": "In the show vlan brief output, if all ports are currently assigned to the default VLAN 1, then no native VLAN is explicitly assigned and no other VLANs are active. Therefore, the network is designed with the native VLAN the same as the management VLAN. This is considered a security risk. By default, all Layer 2 control traffic is associated with VLAN 1."
+    },
+    {
+      "n": 99,
+      "q": "What is a benefit of PortFast configured on a Cisco switch port?",
+      "o": [
+        "It allows the port to avoid a 30 second delay to access the network by immediately transitioning from disabled to forwarding state.",
+        "It avoids the creation of a spanning tree loop with other directly connected switches.",
+        "It minimizes the time that trunk ports must wait for spanning tree to converge.",
+        "It allows a device connected to this port to access the network without waiting for STP convergence on each VLAN."
+      ],
+      "a": [
+        3
+      ],
+      "why": "When a switch port is configured with PortFast, that port transitions from blocking to forwarding state immediately, bypassing the usual 802.1D STP transition states (the listening and learning states) and avoiding a 30 second delay. You can use PortFast on access ports to allow devices connected to these ports, such as DHCP clients, to access the network immediately, rather than waiting for IEEE 802.1D STP to converge on each VLAN."
+    },
+    {
+      "n": 100,
+      "q": "What defines a two-tier spine-leaf topology?",
+      "o": [
+        "The spine tier can be implemented with Cisco Nexus 9500 switches connected to each other and to the leaf switches.",
+        "Everything is two hops from everything else.",
+        "The APIC controller manipulates the data path directly.",
+        "The Cisco APICs and all other devices in the network physically attach to leaf switches."
+      ],
+      "a": [
+        3
+      ],
+      "why": "In this two-tier topology, everything is one hop from everything else. The leaf switches (Cisco Nexus 9300) always attach to the spines (Cisco Nexus 9500), but never to each other. Similarly, the spine switches only attach to the leaf and core switches. The Cisco APICs and all other devices in the network physically attach to leaf switches. When compared to SDN, the APIC controller does not manipulate the data path directly."
+    },
+    {
+      "n": 101,
+      "q": "What is the purpose of a First Hop Redundancy Protocol?",
+      "o": [
+        "to provide a list of IP addresses of devices that can assume the role of the forwarding router",
+        "to provide a physical link to a new default router to replace the unreachable default gateway",
+        "to provide two or more routers working together, sharing an IP and MAC address of a virtual default gateway",
+        "to provide a dynamic method by which devices on a LAN can determine the address of a new default gateway"
+      ],
+      "a": [
+        2
+      ],
+      "why": "One way to prevent a single point of failure at the default gateway is to implement a virtual router. FHRP implements this type of router redundancy, where multiple routers are configured to work together to present the illusion of a single router to the hosts on the LAN. By sharing an IP address and a MAC address, two or more routers can act as a single virtual router."
+    },
+    {
+      "n": 102,
+      "q": "A wireless network engineer is implementing updated wireless equipment within the company. Which statement describes a wireless security protocol?",
+      "o": [
+        "WPA3-Personal uses 802.1X/EAP authentication that requires the use of a 192-bit cryptographic suite.",
+        "WPA2-Personal is intended for home or small office networks and uses 802.1X/EAP authentication.",
+        "WPA2-Enterprise is intended for enterprise networks and users must authenticate using 802.1X standard.",
+        "WPA secures the data using the Rivest Cipher 4 encryption method with a static key."
+      ],
+      "a": [
+        2
+      ],
+      "why": "WPA2-Personal is intended for home or small office networks, and users authenticate using a pre-shared key. WPA2-Enterprise is intended for enterprise networks, and users must authenticate using 802.1X standard. WPA secures the data with the Temporal Key Integrity Protocol encryption algorithm. WPA3-Enterprise uses 802.1X/EAP authentication, that requires the use of a 192-bit cryptographic suite and eliminates the mixing of security protocols for previous 802.11 standards."
+    },
+    {
+      "n": 103,
+      "q": "Which statement is an accurate description of a VPN type?",
+      "o": [
+        "In a Clientless VPN the connection is secured using a web browser IPsec connection.",
+        "In a Client-based VPN, users initiate a connection using VPN client software and the VPN gateway does the data encryption.",
+        "Site-to-site VPNs are typically created and secured using SSL.",
+        "In a site-to-site VPN internal hosts have no knowledge that a VPN is being used."
+      ],
+      "a": [
+        3
+      ],
+      "why": "In a Clientless VPN the connection is secured using a web browser SSL connection. In a Client-based VPN users must initiate the VPN connection using the VPN client and then authenticate to the destination VPN gateway. Site-to-site VPNs are typically created and secured using IP security (IPsec)."
+    },
+    {
+      "n": 104,
+      "q": "What characterizes a floating static route?",
+      "o": [
+        "It provides load balancing with another static route to the same destination.",
+        "It serves as a backup to an OSPF-learned route as long as it is configured with an administrative distance of 105.",
+        "It is configured with a lower administrative distance than the primary router.",
+        "It is a less trustworthy route than the primary route."
+      ],
+      "a": [
+        3
+      ],
+      "why": "Floating static routes are static routes that are used to provide a backup path to a primary static or dynamic route in the event of a link failure. If it is created as a backup to an OSPF-learned route it can be configured with an administrative distance value higher than the OSPF administrative distance, which is 110. The administrative distance of a static route can be increased to make the route less desirable than that of another static route or a route learned through a dynamic routing protocol."
+    },
+    {
+      "n": 105,
+      "q": "What defines a host route on a Cisco router?",
+      "o": [
+        "A host route is designated with a C in the routing table.",
+        "The link-local address is added automatically to the routing table as an IPv6 host route.",
+        "A static IPv6 host route must include the interface type and the interface number of the next hop router.",
+        "An IPv4 static host route configuration uses a destination IP address of a specific device and a /32 subnet mask."
+      ],
+      "a": [
+        3
+      ],
+      "why": "A host route is an IPv4 address with a 32-bit mask, or an IPv6 address with a 128-bit mask. When an active interface on a router is configured with an IPv4 or IPv6 address, a local host route is automatically added to the routing table. A host route is marked with L in the output of the routing table. For IPv6 static routes, the next-hop address can be the link-local address of the adjacent router. In this case you must specify the interface type and the interface number of the local router."
+    },
+    {
+      "n": 106,
+      "q": "What characteristic describes how data or voice VLANs are configured on a network?",
+      "o": [
+        "A switch port that has been configured in access mode can only belong to one data VLAN at a time.",
+        "Voice VLANs are configured on a trunk link between the IP phone and the switch.",
+        "The switchport access vlan command must specify a VLAN currently configured in the vlan.dat file.",
+        "Data and voice VLANs have a different value range for VLAN IDs."
+      ],
+      "a": [
+        0
+      ],
+      "why": "A switch access port can belong to only one data VLAN at a time, but a port can also be associated to a voice VLAN. A switch access port connecting to an IP phone must support VLAN traffic for voice and data. The switchport access vlan command forces the creation of a VLAN if it does not already exist on the switch."
+    },
+    {
+      "n": 107,
+      "q": "A network administrator is considering whether PoE features are required in a specific network installation. Which option provides valid information about PoE?",
+      "o": [
+        "PoE allows the switch to deliver power to a device over the existing power grid.",
+        "The PoE pass-through feature is only supported by the Cisco Catalyst 3560-C Series compact switch model or higher.",
+        "Any switch port can be configured with IOS commands to function as a PoE port.",
+        "It can be used by IP phones, allowing them to be installed anywhere that there is an Ethernet cable."
+      ],
+      "a": [
+        3
+      ],
+      "why": "The Power over Ethernet (PoE) feature allows the switch to deliver power to a device over the existing Ethernet cabling. This feature can be used by IP phones and some wireless access points, allowing them to be installed anywhere that there is an Ethernet cable. The Cisco Catalyst 2960-C and 3560-C Series compact switches support the PoE pass-through feature. It allows a network administrator to power PoE devices connected to the switch, as well as the switch itself, by drawing power from certain upstream switches."
+    },
+    {
+      "n": 108,
+      "q": "A network engineer is designing a borderless switched network in a hierarchical fashion. Which guideline might cause the engineer to implement a three-tier layer model?",
+      "o": [
+        "Fault isolation is one of the primary purposes of the distribution layer.",
+        "The core layer provides differentiated services to various classes of service applications at the edge of the network.",
+        "The access layer provides aggregation of Layer 2 broadcast domains.",
+        "Access layer L2 switches connect to distribution layer L3 switches, which implement routing, quality of service, and security."
+      ],
+      "a": [
+        3
+      ],
+      "why": "The three-tier layer hierarchical model consists of the access, distribution, and core layers. The core layer is the network backbone and the primary purpose is to provide fault isolation and high-speed backbone connectivity. The distribution layer interfaces between the access layer and the core layer to provide functions like intelligent switching, routing, network access policy functions to access the rest of the network, and differentiated services to various classes of service applications at the edge of the network. The access layer represents the network edge, where traffic enters or exits the campus network. Traditionally, the primary function of an access layer switch is to provide network access to the user."
+    },
+    {
+      "n": 109,
+      "q": "A network engineer is designing a borderless switched network in a hierarchical fashion. Why might the engineer consider using a two-tier layer model?",
+      "o": [
+        "It is recommended in smaller campus locations where there are fewer users accessing the network.",
+        "It consists of a collapsed layer composed of the access and the distribution layer, and a second layer composed of the core layer.",
+        "The access layer in this model has different functions from the access layer in the three-tier layer model.",
+        "The primary function of the collapsed layer is to provide network access to the user."
+      ],
+      "a": [
+        0
+      ],
+      "why": "In smaller campus locations where there are fewer users accessing the network or in campus sites consisting of a single building, separate core and distribution layers may not be needed. In this scenario, the recommendation is the two-tier campus network design, also known as the collapsed core network design. The access layer represents the network edge, where traffic enters or exits the campus network, and it has the same functions and it has the same functions on the three-tier and two-tier layer models. Traditionally, the primary function of an access layer switch is to provide network access to the user."
+    },
+    {
+      "n": 110,
+      "q": "Students in a data networking class are reviewing materials in preparation for a quiz. Which statement describes the operation of an access control method for shared network media?",
+      "o": [
+        "In a contention-based multiaccess network, each node has its own time to use the medium.",
+        "The controlled-based access method, used on legacy bus-topology Ethernet LANs, decided the order of each device to transmit.",
+        "The CSMA/CA method attempts to avoid collisions by having each device informing others how long the media will be unavailable.",
+        "In the CSMA/CD method, when two devices transmit at the same time, a collision is detected and data is resent immediately."
+      ],
+      "a": [
+        2
+      ],
+      "why": "In a controlled-based multiaccess network, each node has its own time to use the medium. CSMA/CA is a contention-based access method used in wireless LANs to detect if the media is clear. CSMA/CA does not detect collisions, but attempts to avoid them by waiting before transmitting. Each device that transmits includes the time duration that it needs for the transmission. In a CSMA/CD when two devices transmit at the same time, a collision will occur. The data sent by both devices will be corrupted and will need to be resent when the media is idle. The controlled-based access method was used on Legacy ring-topology Ethernet LANs to decide the turn for the device to transmit."
+    },
+    {
+      "n": 111,
+      "q": "Which is a characteristic of EtherChannel?",
+      "o": [
+        "EtherChannel uses physical ports that have been upgraded to provide a faster connection.",
+        "STP will not block redundant EtherChannel bundles between two switches.",
+        "STP treats all interfaces in an EtherChannel bundle as a single logical link.",
+        "EtherChannel configuration is applied to each physical port."
+      ],
+      "a": [
+        2
+      ],
+      "why": "Because EtherChannel creates one logical link out of a number of physical ports, STP will treat the one logical link as an individual connection. When a physical port that is part of the logical link fails, the link will stay active and STP will not recalculate."
+    },
+    {
+      "n": 112,
+      "q": "PT Activity\nOpen the PT Activity. Perform the tasks in the activity instructions and then answer the question.\nWhich task has to be performed on Router 1 for it to establish an OSPF adjacency with Router 2?",
+      "file": "files/ensa-cert-q112.pka",
+      "o": [
+        "Issue the clear ip ospf process command.",
+        "Remove the passive-interface command from interface FastEthernet 0/0.",
+        "Add the network 10.0.1.0 0.0.0.255 area 0 command to the OSPF process.",
+        "Change the subnet mask of interface FastEthernet 0/0 to 255.255.255.0."
+      ],
+      "a": [
+        3
+      ],
+      "why": "Each interface on the link connecting the OSPF routers must be in the same subnet for an adjacency to be established. The IP address subnet mask on FastEthernet interface 0/0 must be changed to 255.255.255.0. The FastEthernet interface 0/0 is not passive. The 10.0.1.0/24 network is only connected to Router2 so should not be advertised by Router1. The clear ip ospf process command will start the OPSF process on Router1 but will not cause an adjacency to be established if the subnet mask mismatch on the connecting interfaces still exists."
+    },
+    {
+      "n": 113,
+      "q": "Match the FHRP protocols to the appropriate description.",
+      "match": [
+        [
+          "a Cisco proprietary FHRP that provides load sharing in addition to redundancy",
+          "GLBP"
+        ],
+        [
+          "a Cisco proprietary FHRP that provides redundancy through use of an active device and standby device",
+          "HSRP"
+        ],
+        [
+          "an open standard FHRP that provides redundancy through use of a virtual routers master and one or more backups",
+          "VRRP"
+        ]
+      ]
+    },
+    {
+      "n": 114,
+      "q": "Match the STP port state with the appropriate description.",
+      "match": [
+        [
+          "The port does not participate in spanning tree and does not forward frames.",
+          "disabled"
+        ],
+        [
+          "The port receives BPDU frames but does not forward frames.",
+          "blocking"
+        ],
+        [
+          "The port prepares to participate in frame forwarding and begins to populate the MAC address table.",
+          "learning"
+        ]
+      ]
+    },
+    {
+      "n": 115,
+      "q": "What action takes place when a frame entering a switch has a unicast destination MAC address appearing in the MAC address table?",
+      "o": [
+        "The switch forwards the frame out of the specified port.",
+        "The switch replaces the old entry and uses the more current port.",
+        "The switch will forward the frame out all ports except the incoming port.",
+        "The switch purges the entire MAC address table."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 116,
+      "q": "What action takes place when the source MAC address of a frame entering a switch appears in the MAC address table associated with a different port?",
+      "o": [
+        "The switch replaces the old entry and uses the more current port.",
+        "The switch updates the refresh timer for the entry.",
+        "The switch forwards the frame out of the specified port.",
+        "The switch purges the entire MAC address table."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 117,
+      "q": "What action takes place when the source MAC address of a frame entering a switch appears in the MAC address table associated with a different port?",
+      "o": [
+        "The switch replaces the old entry and uses the more current port.",
+        "The switch updates the refresh timer for the entry.",
+        "The switch will forward the frame out all ports except the incoming port.",
+        "The switch resets the refresh timer on all MAC address table entries."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 118,
+      "q": "What action takes place when a frame entering a switch has a unicast destination MAC address that is not in the MAC address table?",
+      "o": [
+        "The switch will forward the frame out all ports except the incoming port.",
+        "The switch replaces the old entry and uses the more current port.",
+        "The switch forwards the frame out of the specified port.",
+        "The switch resets the refresh timer on all MAC address table entries."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 119,
+      "q": "What action takes place when the source MAC address of a frame entering a switch is not in the MAC address table?",
+      "o": [
+        "The switch adds the MAC address and incoming port number to the table.",
+        "The switch updates the refresh timer for the entry.",
+        "The switch replaces the old entry and uses the more current port.",
+        "The switch adds a MAC address table entry for the destination MAC address and the egress port."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 120,
+      "q": "What action takes place when a frame entering a switch has a broadcast destination MAC address?",
+      "o": [
+        "The switch will forward the frame out all ports except the incoming port.",
+        "The switch forwards the frame out of the specified port.",
+        "The switch replaces the old entry and uses the more current port.",
+        "The switch adds a MAC address table entry mapping for the destination MAC address and the ingress port."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 121,
+      "q": "What action takes place when a frame entering a switch has a broadcast destination MAC address?",
+      "o": [
+        "The switch will forward the frame out all ports except the incoming port.",
+        "The switch adds the MAC address and incoming port number to the table.",
+        "The switch updates the refresh timer for the entry.",
+        "The switch adds a MAC address table entry for the destination MAC address and the egress port."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 122,
+      "q": "What action takes place when the source MAC address of a frame entering a switch is in the MAC address table?",
+      "o": [
+        "The switch updates the refresh timer for the entry.",
+        "The switch replaces the old entry and uses the more current port.",
+        "The switch forwards the frame out of the specified port.",
+        "The switch adds a MAC address table entry for the destination MAC address and the egress port."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 123,
+      "q": "What action takes place when the source MAC address of a frame entering a switch is in the MAC address table?",
+      "o": [
+        "The switch updates the refresh timer for the entry.",
+        "The switch adds the MAC address and incoming port number to the table.",
+        "The switch replaces the old entry and uses the more current port.",
+        "The switch adds a MAC address table entry for the destination MAC address and the egress port."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 124,
+      "q": "What action takes place when a frame entering a switch has a multicast destination MAC address?",
+      "o": [
+        "The switch will forward the frame out all ports except the incoming port.",
+        "The switch forwards the frame out of the specified port.",
+        "The switch replaces the old entry and uses the more current port.",
+        "The switch adds a MAC address table entry mapping for the destination MAC address and the ingress port."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 125,
+      "q": "Which LAN attack involves the sending of a double-tagged 802.1Q frame to the switch?",
+      "o": [
+        "VLAN double-tagging attack",
+        "DHCP starvation attack",
+        "DHCP spoofing attack",
+        "VLAN hopping attack"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 126,
+      "q": "Which LAN attack enables traffic from one VLAN to be seen by another VLAN without the aid of a router?",
+      "o": [
+        "VLAN hopping attack",
+        "VLAN double-tagging attack",
+        "DHCP starvation attack",
+        "DHCP spoofing attack"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 127,
+      "q": "Which LAN attack enables traffic from one VLAN to be seen by another VLAN without the aid of a router?",
+      "o": [
+        "VLAN hopping attack",
+        "DHCP spoofing attack",
+        "ARP attack",
+        "DHCP starvation attack"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 128,
+      "q": "Which LAN attack involves a rogue server connected to the network providing false IP configuration parameters to legitimate clients?",
+      "o": [
+        "DHCP starvation attack",
+        "DHCP spoofing attack",
+        "ARP attack",
+        "VLAN double-tagging attack"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 129,
+      "q": "Which LAN attack involves a rogue server connected to the network providing false IP configuration parameters to legitimate clients?",
+      "o": [
+        "DHCP starvation attack",
+        "STP attack",
+        "address spoofing attack",
+        "ARP attack"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 130,
+      "q": "Which LAN attack spoofs the root bridge to change the topology of a network?",
+      "o": [
+        "address spoofing attack",
+        "STP attack",
+        "ARP attack",
+        "DHCP spoofing attack"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 131,
+      "q": "Which LAN attack spoofs the root bridge to change the topology of a network?",
+      "o": [
+        "address spoofing attack",
+        "DHCP spoofing attack",
+        "ARP attack",
+        "DHCP starvation attack"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 132,
+      "q": "Which LAN attack involves sending unsolicited ARP replies, with the MAC Address of the threat actor and the IP address of the default gateway, to other hosts on a subnet?",
+      "o": [
+        "ARP attack",
+        "DHCP spoofing attack",
+        "address spoofing attack",
+        "DHCP starvation attack"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 133,
+      "q": "Which LAN attack allows for identification of connected Cisco devices which are sending unencrypted broadcasts?",
+      "o": [
+        "CDP reconnaissance",
+        "STP attack",
+        "address spoofing attack",
+        "ARP attack"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 134,
+      "q": "Which LAN attack prevents hosts from obtaining dynamically assigned IP addresses?",
+      "o": [
+        "DHCP starvation attack",
+        "VLAN double-tagging attack",
+        "DHCP spoofing attack",
+        "ARP attack"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 135,
+      "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, the next-hop address can be ......",
+      "o": [
+        "an IPv6 link-local address on the adjacent router.",
+        "the interface type and interface number.",
+        "the \"show ipv6 route static\" command.",
+        "a destination host route with a /128 prefix."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 136,
+      "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, and traffic is to be directed to one specific server, the static route requires ......",
+      "o": [
+        "a destination host route with a /128 prefix.",
+        "an administrative distance of 2.",
+        "the \"show ipv6 route static\" command.",
+        "the next-hop address of two different adjacent routers."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 137,
+      "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, and traffic is to be directed to one specific server, the static route requires ......",
+      "o": [
+        "a destination host route with a /128 prefix.",
+        "an administrative distance of 2.",
+        "a directly connected multiaccess network.",
+        "the \"ipv6 unicast-routing\" command."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 138,
+      "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, a fully-specified configuration should be used with ......",
+      "o": [
+        "a directly connected multiaccess network.",
+        "the \"ipv6 unicast-routing\" command.",
+        "the next-hop address of two different adjacent routers.",
+        "an administrative distance of 2."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 139,
+      "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, a fully-specified configuration should be used with ......",
+      "o": [
+        "a directly connected multiaccess network.",
+        "the \"ipv6 unicast-routing\" command.",
+        "the next-hop address of two different adjacent routers.",
+        "a destination host route with a /128 prefix."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 140,
+      "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, it is possible that the same IPv6 link-local address is used for ......",
+      "o": [
+        "the next-hop address of two different adjacent routers.",
+        "an administrative distance of 2.",
+        "the \"ipv6 unicast-routing\" command.",
+        "a destination host route with a /128 prefix."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 141,
+      "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, as a default route, the destination network is ......",
+      "o": [
+        "::/0.",
+        "a directly connected multiaccess network.",
+        "the \"ipv6 unicast-routing\" command.",
+        "the next-hop address of two different adjacent routers."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 142,
+      "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, and traffic is to be directed to one specific server, the static route requires ......",
+      "o": [
+        "a destination host route with a /128 prefix.",
+        "the interface type and interface number.",
+        "the \"show ipv6 route static\" command.",
+        "an administrative distance of 2."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 143,
+      "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, the use of a link-local address as a next-hop address requires entering ......",
+      "o": [
+        "the interface type and interface number.",
+        "the \"show ipv6 route static\" command.",
+        "a destination host route with a /128 prefix.",
+        "an administrative distance of 2."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 144,
+      "q": "What characteristic completes the following statement?\nWhen an IPv6 static route is configured, the use of a link-local address as a next-hop address requires entering ......",
+      "o": [
+        "the interface type and interface number.",
+        "the \"show ipv6 route static\" command.",
+        "the next-hop address of two different adjacent routers.",
+        "the \"ipv6 unicast-routing\" command."
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 145,
+      "q": "What term describes holding packets in memory until resources become available to transmit them?",
+      "o": [
+        "queuing",
+        "playout delay",
+        "queuing delay",
+        "weighted fair queuing (WFQ)",
+        "low latency queuing (LLQ)"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 146,
+      "q": "What term describes a default queuing method where packets are sent out of an interface in the order in which they arrive?",
+      "o": [
+        "first-in, first-out (FIFO)",
+        "weighted fair queuing (WFQ)",
+        "class-based weighted fair queuing (CBWFQ)",
+        "queuing delay",
+        "jitter"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 147,
+      "q": "What term describes a default queuing method where packets are sent out of an interface in the order in which they arrive?",
+      "o": [
+        "first-in, first-out (FIFO)",
+        "weighted fair queuing (WFQ)",
+        "low latency queuing (LLQ)",
+        "traffic shaping",
+        "weighted random early detection (WRED)"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 148,
+      "q": "What term describes a process where a router simply discards any packet that arrives at the end of a queue that has completely used up its packet-holding resources?",
+      "o": [
+        "tail drop",
+        "weighted random early detection (WRED)",
+        "traffic shaping",
+        "low latency queuing (LLQ)",
+        "weighted fair queuing (WFQ)"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 149,
+      "q": "What term describes a process where a router simply discards any packet that arrives at the end of a queue that has completely used up its packet-holding resources?",
+      "o": [
+        "tail drop",
+        "weighted fair queuing (WFQ)",
+        "low latency queuing (LLQ)",
+        "playout delay",
+        "queuing delay"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 150,
+      "q": "What term describes allowing delay-sensitive packets such as voice to be sent before packets in other queues based on strict priority queuing (PQ)?",
+      "o": [
+        "low latency queuing (LLQ)",
+        "weighted fair queuing (WFQ)",
+        "class-based weighted fair queuing (CBWFQ)",
+        "tail drop",
+        "playout delay"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 151,
+      "q": "What term describes allowing delay-sensitive packets such as voice to be sent before packets in other queues based on strict priority queuing (PQ)?",
+      "o": [
+        "low latency queuing (LLQ)",
+        "weighted fair queuing (WFQ)",
+        "class-based weighted fair queuing (CBWFQ)",
+        "traffic marking",
+        "policing"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 152,
+      "q": "What term describes adding a value to the packet header, as close to the source as possible, so that the packet matches a defined policy?",
+      "o": [
+        "traffic marking",
+        "policing",
+        "traffic shaping",
+        "weighted random early detection (WRED)",
+        "tail drop"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 153,
+      "q": "What term describes adding a value to the packet header, as close to the source as possible, so that the packet matches a defined policy?",
+      "o": [
+        "traffic marking",
+        "policing",
+        "tail drop",
+        "low latency queuing (LLQ)",
+        "weighted fair queuing (WFQ)"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 154,
+      "q": "What term describes a process where a router simply discards any packet that arrives at the end of a queue that has completely used up its packet-holding resources?",
+      "o": [
+        "tail drop",
+        "bandwidth",
+        "congestion",
+        "latency",
+        "jitter"
+      ],
+      "a": [
+        0
+      ]
+    }
+  ]
+});
+
+addEnsaExam(14, {
+  "module": "ENSA Practice Final Exam",
+  "title": "ENSA Practice Final Exam",
+  "questions": [
+    {
+      "n": 1,
+      "q": "If a router has two interfaces and is routing both IPv4 and IPv6 traffic, how many ACLs could be created and applied to it?",
+      "o": [
+        "4",
+        "6",
+        "8",
+        "12",
+        "16"
+      ],
+      "a": [
+        2
+      ],
+      "why": "In calculating how many ACLs can be configured, use the rule of \"three Ps\": one ACL per protocol, per direction, per interface. In this case, 2 interfaces x 2 protocols x 2 directions yields 8 possible ACLs."
+    },
+    {
+      "n": 2,
+      "q": "Which three statements are generally considered to be best practices in the placement of ACLs? (Choose three.)",
+      "o": [
+        "Place standard ACLs close to the source IP address of the traffic.",
+        "Place extended ACLs close to the destination IP address of the traffic.",
+        "Filter unwanted traffic before it travels onto a low-bandwidth link.",
+        "Place extended ACLs close to the source IP address of the traffic.",
+        "Place standard ACLs close to the destination IP address of the traffic.",
+        "For every inbound ACL placed on an interface, there should be a matching outbound ACL."
+      ],
+      "a": [
+        2,
+        3,
+        4
+      ],
+      "why": "Extended ACLs should be placed as close as possible to the source IP address, so that traffic that needs to be filtered does not cross the network and use network resources. Because standard ACLs do not specify a destination address, they should be placed as close to the destination as possible. Placing a standard ACL close to the source may have the effect of filtering all traffic, and limiting services to other hosts. Filtering unwanted traffic before it enters low-bandwidth links preserves bandwidth and supports network functionality. Decisions on placing ACLs inbound or outbound are dependent on the requirements to be met."
+    },
+    {
+      "n": 3,
+      "q": "An administrator has configured an access list on R1 to allow SSH administrative access from host 172.16.1.100. Which command correctly applies the ACL?",
+      "o": [
+        "R1(config-if)# ip access-group 1 in",
+        "R1(config-if)# ip access-group 1 out",
+        "R1(config-line)# access-class 1 in",
+        "R1(config-line)# access-class 1 out"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Administrative access over SSH to the router is through the vty lines. Therefore, the ACL must be applied to those lines in the inbound direction. This is accomplished by entering line configuration mode and issuing the access-class command."
+    },
+    {
+      "n": 4,
+      "q": "Refer to the exhibit. The network administrator that has the IP address of 10.0.70.23/25 needs to have access to the corporate FTP server (10.0.54.5/28). The FTP server is also a web server that is accessible to all internal employees on networks within the 10.x.x.x address. No other traffic should be allowed to this server. Which extended ACL would be used to filter this traffic, and how would this ACL be applied? (Choose two.)",
+      "img": "images/ensa-pf-q4.png",
+      "alt": "Exhibit for question 4",
+      "o": [
+        "access-list 105 permit ip host 10.0.70.23 host 10.0.54.5\naccess-list 105 permit tcp any host 10.0.54.5 eq www\naccess-list 105 permit ip any any",
+        "access-list 105 permit tcp host 10.0.54.5 any eq www\naccess-list 105 permit tcp host 10.0.70.23 host 10.0.54.5 eq 20\naccess-list 105 permit tcp host 10.0.70.23 host 10.0.54.5 eq 21",
+        "access-list 105 permit tcp host 10.0.70.23 host 10.0.54.5 eq 20\naccess-list 105 permit tcp host 10.0.70.23 host 10.0.54.5 eq 21\naccess-list 105 permit tcp 10.0.0.0 0.255.255.255 host 10.0.54.5 eq www\naccess-list 105 deny ip any host 10.0.54.5\naccess-list 105 permit ip any any",
+        "R2(config)# interface gi0/0\nR2(config-if)# ip access-group 105 in",
+        "R1(config)# interface gi0/0\nR1(config-if)# ip access-group 105 out",
+        "R1(config)# interface s0/0/0\nR1(config-if)# ip access-group 105 out"
+      ],
+      "a": [
+        2,
+        4
+      ],
+      "why": "The first two lines of the ACL allow host 10.0.70.23 FTP access to the server that has the IP address of 10.0.54.5. The next line of the ACL allows HTTP access to the server from any host that has an IP address that starts with the number 10. The fourth line of the ACL denies any other type of traffic to the server from any source IP address. The last line of the ACL permits anything else in case there are other servers or devices added to the 10.0.54.0/28 network. Because traffic is being filtered from all other locations and for the 10.0.70.23 host device, the best place to put this ACL is closest to the server."
+    },
+    {
+      "n": 5,
+      "q": "Refer to the exhibit. A network administrator is configuring a standard IPv4 ACL. What is the effect after the command no access-list 10 is entered?",
+      "img": "images/ensa-pf-q5.png",
+      "alt": "Exhibit for question 5",
+      "o": [
+        "ACL 10 is disabled on Fa0/1.",
+        "ACL 10 is removed from the running configuration.",
+        "ACL 10 will be disabled and removed after R1 restarts.",
+        "ACL 10 is removed from both the running configuration and the interface Fa0/1."
+      ],
+      "a": [
+        1
+      ],
+      "why": "The R1(config)# no access-list <access-list number> command removes the ACL from the running-config immediately. However, to disable an ACL on an interface, the command R1(config-if)# no ip access-group should be entered."
+    },
+    {
+      "n": 6,
+      "q": "Which command will backup the configuration that is stored in NVRAM to a TFTP server?",
+      "o": [
+        "copy running-config tftp",
+        "copy tftp running-config",
+        "copy startup-config tftp",
+        "copy tftp startup-config"
+      ],
+      "a": [
+        2
+      ],
+      "why": "The startup configuration file is stored in NVRAM, and the running configuration is stored in RAM. The copy command is followed by the source, then the destination."
+    },
+    {
+      "n": 7,
+      "q": "Refer to the exhibit. What has to be done in order to complete the static NAT configuration on R1?",
+      "img": "images/ensa-pf-q7.jpg",
+      "alt": "Exhibit for question 7",
+      "o": [
+        "R1 should be configured with the command ip nat inside source static 209.165.200.1 192.168.11.11.",
+        "R1 should be configured with the command ip nat inside source static 209.165.200.200 192.168.11.11.",
+        "Interface S0/0/0 should be configured with the command ip nat outside.",
+        "Interface Fa0/0 should be configured with the command no ip nat inside."
+      ],
+      "a": [
+        2
+      ],
+      "why": "In order for NAT translations to work properly, both an inside and outside interface must be configured for NAT translation on the router."
+    },
+    {
+      "n": 8,
+      "q": "A network administrator is troubleshooting the dynamic NAT that is configured on router R2. Which command can the administrator use to see the total number of active NAT translations and the number of addresses that are allocated from the NAT pool?",
+      "o": [
+        "R2# show ip nat statistics",
+        "R2# show ip nat translations",
+        "R2# show running-config",
+        "R2# clear ip nat translation"
+      ],
+      "a": [
+        0
+      ],
+      "why": "R2# show ip nat translations will display the current NAT translations. It will not provide the information on how many addresses are still left in the pool. R2# clear ip nat translation is used to clear the translation table of old entries so that when the R2# show ip nat translations command is issued, the current NAT translation entries are displayed. R2# show running-config will display the configuration parameters only. R2# show ip nat statistics will display information about the total number of active translations, NAT configuration parameters, the number of addresses in the pool, and the number that have been allocated."
+    },
+    {
+      "n": 9,
+      "q": "Which type of NAT maps a single inside local address to a single inside global address?",
+      "o": [
+        "dynamic",
+        "static",
+        "port address translation",
+        "overloading"
+      ],
+      "a": [
+        1
+      ],
+      "why": "A one-to-one mapping of an inside local address to an inside global address is accomplished through static NAT."
+    },
+    {
+      "n": 10,
+      "q": "What is correct in relation to NAT for IPv6?",
+      "o": [
+        "It is used to convert private IPv6 addresses to public IPv6 addresses.​",
+        "It is a temporary mechanism to assist in the migration from IPv4 to IPv6.",
+        "NAT64 has been deprecated by IETF in favor of NAT-PT.",
+        "Dual stack is an example of implementation of NAT for IPv6."
+      ],
+      "a": [
+        1
+      ],
+      "why": "NAT for IPv6 is a temporary measure to aid in the move from IPv4 to IPv6. NAT64 is replacing NAT-PT. Dual stack is a method for running IPv4 and IPv6 on the same network."
+    },
+    {
+      "n": 11,
+      "q": "Match the OSPF state with the order in which it occurs.",
+      "match": [
+        [
+          "Second state",
+          "Init state"
+        ],
+        [
+          "Seventh state",
+          "Full state"
+        ],
+        [
+          "Fifth state",
+          "Exchange state"
+        ],
+        [
+          "First state",
+          "Down state"
+        ],
+        [
+          "Fourth state",
+          "Exstart state"
+        ],
+        [
+          "Third state",
+          "Two-way state"
+        ],
+        [
+          "Sixth state",
+          "Loading state"
+        ]
+      ]
+    },
+    {
+      "n": 12,
+      "q": "What are the two purposes of an OSPF router ID? (Choose two.)",
+      "o": [
+        "to facilitate the establishment of network convergence",
+        "to uniquely identify the router within the OSPF domain",
+        "to facilitate the transition of the OSPF neighbor state to Full",
+        "to facilitate router participation in the election of the designated router",
+        "to enable the SPF algorithm to determine the lowest cost path to remote networks"
+      ],
+      "a": [
+        1,
+        3
+      ],
+      "why": "OSPF router ID does not contribute to SPF algorithm calculations, nor does it facilitate the transition of the OSPF neighbor state to Full. Although the router ID is contained within OSPF messages when router adjacencies are being established, it has no bearing on the actual convergence process."
+    },
+    {
+      "n": 13,
+      "q": "Which command will a network engineer issue to verify the configured hello and dead timer intervals on a point-to-point WAN link between two routers that are running OSPFv2?",
+      "o": [
+        "show ip ospf neighbor",
+        "show ip ospf interface serial 0/0/0",
+        "show ipv6 ospf interface serial 0/0/0",
+        "show ip ospf interface fastethernet 0/1"
+      ],
+      "a": [
+        1
+      ],
+      "why": "The show ip ospf interface serial 0/0/0 command will display the configured hello and dead timer intervals on a point-to-point serial WAN link between two OSPFv2 routers. The show ipv6 ospf interface serial 0/0/0 command will display the configured hello and dead timer intervals on a point-to-point serial link between two OSPFv3 routers. The show ip ospf interface fastethernet 0/1 command will display the configured hello and dead timer intervals on a multiaccess link between two (or more) OSPFv2 routers. The show ip ospf neighbor command will display the dead interval elapsed time since the last hello message was received, but does not show the configured value of the timer."
+    },
+    {
+      "n": 14,
+      "q": "What is a characteristic of the distribution layer in the three layer hierarchical model?",
+      "o": [
+        "acts as the backbone for the network, aggregating and distributing network traffic throughout the campus",
+        "provides access to the rest of the network through switching, routing, and network access policies",
+        "distributes access to end users",
+        "represents the network edge"
+      ],
+      "a": [
+        1
+      ],
+      "why": "One of the functions of the distribution layer is aggregating large-scale wiring closet networks. Providing access to end users is a function of the access layer, which is the network edge. Acting as a backbone is a function of the core layer."
+    },
+    {
+      "n": 15,
+      "q": "Refer to the exhibit. A network administrator has configured ACL 9 as shown. Users on the 172.31.1.0 /24 network cannot forward traffic through router CiscoVille. What is the most likely cause of the traffic failure?",
+      "o": [
+        "The permit statement specifies an incorrect wildcard mask.",
+        "The sequence of the ACEs is incorrect.",
+        "The established keyword is not specified.",
+        "The port number for the traffic has not been identified with the eq keyword."
+      ],
+      "a": [
+        1
+      ],
+      "why": "When verifying an ACL, the statements are always listed in a sequential order. Even though there is an explicit permit for the traffic that is sourced from network 172.31.1.0 /24, it is being denied due to the previously implemented ACE of CiscoVille(config)# access-list 9 deny 172.31.0.0 0.0.255.255. The sequence of the ACEs must be modified to permit the specific traffic that is sourced from network 172.31.1.0 /24 and then to deny 172.31.0.0 /16."
+    },
+    {
+      "n": 16,
+      "q": "A network technician has used the access-llst 1 permit 172.16.0.0 0.0.0.255 command to configure NAT on an edge router to translate only four networks, 172.16.0.0 /24, 172.16.1.0 /24, 172.16.2.0 /24, and 172.16.3.0 /24. After receiving complaints about limited access to the Internet, issuing the show ip nat translations command reveals that some networks are missing from the output. Which change will resolve the problem?",
+      "o": [
+        "The access list should be replaced with access-list 1 permit 172.16.0.0 255.255.255.0.",
+        "The access list should be replaced with access-list 1 permit 172.16.0.0 0.0.1.255.",
+        "The access list should be replaced with access-list 1 permit 172.16.0.0 0.0.0.255.",
+        "The access list should be replaced with access-list 1 permit 172.16.0.0 0.0.3.255."
+      ],
+      "a": [
+        3
+      ],
+      "why": "The ACL in the original configuration will only permit the first subnet, 172.16.0.0, to be translated. The first option uses a subnet mask when it should use a wildcard mask. The second option will only permit the first two networks, 172.16.0.0 and 172.16.1.0. The third option uses an invalid wildcard mask that will allow translation of the entire 172.16.0.0 network. The fourth option is the correct option as it allows translation of just the four subnets."
+    },
+    {
+      "n": 17,
+      "q": "Refer to the exhibit. The Gigabit interfaces on both routers have been configured with subinterface numbers that match the VLAN numbers connected to them. PCs on VLAN 10 should be able to print to the P1 printer on VLAN 12. PCs on VLAN 20 should print to the printers on VLAN 22. What interface and in what direction should you place a standard ACL that allows printing to P1 from data VLAN 10, but stops the PCs on VLAN 20 from using the P1 printer? (Choose two.)",
+      "img": "images/ensa-pf-q17.png",
+      "alt": "Exhibit for question 17",
+      "o": [
+        "R1 Gi0/1.12",
+        "R1 S0/0/0",
+        "R2 S0/0/1",
+        "R2 Gi0/1.20",
+        "Inbound",
+        "Outbound"
+      ],
+      "a": [
+        0,
+        5
+      ],
+      "why": "A standard access list is commonly placed as close to the destination network as possible because access control expressions in a standard ACL do not include information about the destination network.\nThe destination in this example is printer VLAN 12 which has router R1 Gigabit subinterface 0/1/.12 as its gateway. A sample standard ACL that only allows printing from data VLAN 10 (192.168.10.0/24), for example, and no other VLAN would be as follows:\nR1(config)# access-list 1 permit 192.168.10.0 0.0.0.255\nR1(config)# access-list 1 deny any\nR1(config)# interface gigabitethernet 0/1.12\nR1(config-if)# ip access-group 1 out"
+    },
+    {
+      "n": 18,
+      "q": "Refer to the exhibit. R1 is configured for static NAT. What IP address will Internet hosts use to reach PC1?",
+      "img": "images/ensa-pf-q18.png",
+      "alt": "Exhibit for question 18",
+      "o": [
+        "192.168.0.10",
+        "192.168.0.1",
+        "209.165.200.225",
+        "209.165.201.1"
+      ],
+      "a": [
+        2
+      ],
+      "why": "In static NAT a single inside local address, in this case 192.168.0.10, will be mapped to a single inside global address, in this case 209.165.200.225. Internet hosts will send packets to PC1 and use as a destination address the inside global address 209.165.200.225."
+    },
+    {
+      "n": 19,
+      "q": "Refer to the exhibit. Why are routers R1 and R2 not able to establish an OSPF adjacency?​",
+      "img": "images/ensa-pf-q19.gif",
+      "alt": "Exhibit for question 19",
+      "o": [
+        "The router ID values are not the same in both routers.",
+        "The serial interfaces are not in the same area.",
+        "The process numbers are not the same in both routers.",
+        "A backbone router cannot establish an adjacency with an ABR router."
+      ],
+      "a": [
+        1
+      ],
+      "why": "On router R1, the network 192.168.10.0/30 is defined in the wrong area (area 1). It has to be defined in area 0 in order to establish adjacency with router R2, which has the network 192.168.10.0/30 defined in area 0."
+    },
+    {
+      "n": 20,
+      "q": "A user reports that the workstation cannot connect to a networked printer in the office in order to print a report created with word processing software. Which troubleshooting action by the helpdesk technician would follow the divide-and-conquer approach?",
+      "o": [
+        "Ask the user to launch the web browser.",
+        "Ask the user to save the working document.",
+        "Ask the user to issue the ipconfig command.",
+        "Ask the user to unplug and reattach the network cable."
+      ],
+      "a": [
+        2
+      ],
+      "why": "The ipconfig command can be used to check the IP settings of the workstation, an internet layer issue, so this is the divide-and-conquer approach. Based on the result, the technician can further investigate either from the lower layer (for example, looking for a network connectivity issue) or the upper layer (for example, checking whether the application is working properly). To ask the user to unplug and reattach the network cable is the bottom-up approach. Asking the user to launch a web browser (to check if an application can start normally) and to save the document (to check that the application is performing normally and to preserve the working document) is the top-down approach."
+    },
+    {
+      "n": 21,
+      "q": "Which type of tool would an administrator use to capture packets that are going to and from a particular device?",
+      "o": [
+        "NMS tool",
+        "Knowledge base",
+        "Baselining tool",
+        "Protocol analyzer"
+      ],
+      "a": [
+        3
+      ],
+      "why": "Protocol analyzers capture packets as they enter or leave a device and can display those packets in real time. An NMS tool is used to monitor and configure network devices. A knowledge base is a repository of information that pertains to the operation and troubleshooting of a specific device or service. A baselining tool is used to measure network or device performance during normal operations, so that abnormal conditions can be easily spotted."
+    },
+    {
+      "n": 22,
+      "q": "Which number represents the most severe level of syslog logging?",
+      "o": [
+        "0",
+        "1",
+        "7",
+        "10",
+        "100"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Syslog levels are numbered 0 through 7, with 0 being the most severe and 7 being the least severe."
+    },
+    {
+      "n": 23,
+      "q": "Which SNMP message type informs the network management system (NMS) immediately of certain specified events?",
+      "o": [
+        "GET request",
+        "SET request",
+        "GET response",
+        "Trap"
+      ],
+      "a": [
+        3
+      ],
+      "why": "A GET request retrieves the value of a specific MIB variable. A SET request modifies the value of an MIB variable. A GET response contains the value of the requested variable. A Trap transmits an unsolicited alarm condition immediately after the event occurs."
+    },
+    {
+      "n": 24,
+      "q": "Which three traffic-related factors would influence selecting a particular WAN link type? (Choose three.)",
+      "o": [
+        "type of traffic",
+        "amount of traffic",
+        "cost of the link",
+        "security needs",
+        "distance between sites",
+        "reliability"
+      ],
+      "a": [
+        0,
+        1,
+        3
+      ],
+      "why": "The traffic-related factors that influence selecting a particular WAN link type include the type of traffic, amount of traffic, quality requirements, and security requirements. Quality requirements include ensuring that traffic that cannot tolerate delay gets priority treatment as well as important business transactional traffic."
+    },
+    {
+      "n": 25,
+      "q": "Which two statements describe remote access VPNs? (Choose two.)",
+      "o": [
+        "Remote access VPNs are used to connect entire networks, such as a branch office to headquarters.",
+        "End users are not aware that VPNs exists.",
+        "A leased line is required to implement remote access VPNs.",
+        "Client software is usually required to be able to access the network.",
+        "Remote access VPNs support the needs of telecommuters and mobile users."
+      ],
+      "a": [
+        3,
+        4
+      ],
+      "why": "Remote access VPNs are designed to provide for the needs of telecommuters and mobile users through the use of software that is installed on the client to encrypt and encapsulate the data. Remote access VPNs can be used across a variety of WAN connections. Users must access the client software to initiate the VPN connection."
+    },
+    {
+      "n": 26,
+      "q": "Which statement describes a feature of site-to-site VPNs?",
+      "o": [
+        "The VPN connection is not statically defined.",
+        "VPN client software is installed on each host.",
+        "Internal hosts send normal, unencapsulated packets.",
+        "Individual hosts can enable and disable the VPN connection."
+      ],
+      "a": [
+        2
+      ],
+      "why": "Site-to-site VPNs are statically defined VPN connections between two sites that use VPN gateways. The internal hosts do not require VPN client software and send normal, unencapsulated packets onto the network where they are encapsulated by the VPN gateway."
+    },
+    {
+      "n": 27,
+      "q": "Which two types of devices are specific to WAN environments and are not found on a LAN? (Choose two.)",
+      "o": [
+        "Access layer switch",
+        "Broadband modem",
+        "Core switch",
+        "CSU/DSU​",
+        "Distribution layer router"
+      ],
+      "a": [
+        1,
+        3
+      ],
+      "why": "Broadband modems and CSU/DSUs are examples of WAN devices. Core switches can be found on both WANs and LANs. Access layer switches and distribution layer routers are found only on LANs."
+    },
+    {
+      "n": 28,
+      "q": "What is the significant characteristic of worm malware?",
+      "o": [
+        "Worm malware disguises itself as legitimate software.",
+        "A worm can execute independently of the host system.",
+        "A worm must be triggered by an event on the host system.",
+        "Once installed on a host system, a worm does not replicate itself."
+      ],
+      "a": [
+        1
+      ],
+      "why": "Worm malware can execute and copy itself without being triggered by a host program. It is a significant network and Internet security threat."
+    },
+    {
+      "n": 29,
+      "q": "What is the best description of Trojan horse malware?",
+      "o": [
+        "It is the most easily detected form of malware.",
+        "It is malware that can only be distributed over the Internet.",
+        "It is software that causes annoying but not fatal computer problems.",
+        "It appears as useful software but hides malicious code."
+      ],
+      "a": [
+        3
+      ],
+      "why": "The best description of Trojan horse malware, and what distinguishes it from viruses and worms, is that it appears as useful software but hides malicious code. Trojan horse malware may cause annoying computer problems, but can also cause fatal problems. Some Trojan horses may be distributed over the Internet, but they can also be distributed by USB memory sticks and other means. Specifically targeted Trojan horse malware can be some of the most difficult malware to detect."
+    },
+    {
+      "n": 30,
+      "q": "Which type of security threat can be described as software that attaches itself to another program to execute a specific unwanted function?",
+      "o": [
+        "virus",
+        "worm",
+        "proxy Trojan horse",
+        "denial of service Trojan horse"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Viruses can be malicious and destructive or simply change something about the computer such as words or images, and that do not necessarily cause the computer to malfunction. Viruses can be spread through shared media such as CDs or memory sticks, but can also be delivered via the Internet and email."
+    },
+    {
+      "n": 31,
+      "q": "Which technology provides laptops the ability to function on a cellular network?",
+      "o": [
+        "Mobile hotspot",
+        "Bluetooth",
+        "Infrared",
+        "802.11 Wi-Fi"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Mobile hotspots allow a laptop to connect to a cellular network and gain WAN access. Bluetooth and infrared wireless work for short distances. 802.11 Wi-Fi technology provides laptops with access to a local network.​"
+    },
+    {
+      "n": 32,
+      "q": "What is the function of ASICs in a multilayer switch?",
+      "o": [
+        "They provide power to devices such as IP phones and wireless access points through Ethernet ports.",
+        "They streamline forwarding of IP packets in a multilayer switch by bypassing the CPU.",
+        "They prevent Layer 2 loops by disabling redundant links between switches.",
+        "They aggregate multiple physical switch ports into a single logical port."
+      ],
+      "a": [
+        1
+      ],
+      "why": "ASICs are application-specific integrated circuits and they allow a multilayer switch to forward IP packets without calling on the CPU to make routing decisions. By using ASICs a switch can forward IP packets almost as fast as it can forward Layer 2 frames."
+    },
+    {
+      "n": 33,
+      "q": "Refer to the exhibit. If the switch reboots and all routers have to re-establish OSPF adjacencies, which routers will become the new DR and BDR?",
+      "img": "images/ensa-pf-q33.gif",
+      "alt": "Exhibit for question 33",
+      "o": [
+        "Router R4 will become the DR and router R1 will become the BDR.",
+        "Router R2 will become the DR and router R3 will become the BDR.",
+        "Router R1 will become the DR and router R2 will become the BDR.",
+        "Router R4 will become the DR and router R3 will become the BDR."
+      ],
+      "a": [
+        0
+      ],
+      "why": "OSPF elections of a DR are based on the following in order of precedence:\n- highest pritority from 1 -255 (0 = never a DR)\n- highest router ID\n- highest IP address of a loopback or active interface in the absence of a manually configured router ID. Loopback IP addresses take higher precedence than other interfaces.In this case routers R4 and R1 have the highest router priority. Between the two, R3 has the higher router ID. Therefore, R4 will become the DR and R1 will become the BDR."
+    },
+    {
+      "n": 34,
+      "q": "Refer to the exhibit. What is the OSPF cost to reach the router A LAN 172.16.1.0/24 from B?",
+      "img": "images/ensa-pf-q34.png",
+      "alt": "Exhibit for question 34",
+      "o": [
+        "782",
+        "74",
+        "128",
+        "65"
+      ],
+      "a": [
+        3
+      ],
+      "why": "The formula used to calculate the OSPF cost is as follows:\nCost = reference bandwidth / interface bandwidth\nThe default reference bandwidth is 10^8 (100,000,000); therefore, the formula is\nCost = 100,000,000 bps / interface bandwidth in bps\nThus the cost to reach the A LAN 172.16.1.0/24 from B is as follows:\nSerial link (1544 Kbps) from B to A cost => 100,000,000 / 1,544,000 = 64\nGigabit Ethernet link on A cost => 100,000,000 / 1,000,000,000 = 1\nTotal cost to reach 172.16.1.0/24 = 64 + 1 = 65"
+    },
+    {
+      "n": 35,
+      "q": "What is the port density of a switch?",
+      "o": [
+        "the bandwidth of a port",
+        "the throughput of a port",
+        "the number of available ports on a switch",
+        "the combined bandwidth of all ports on a switch"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Port density refers to the number of available ports on a switch. Bandwidth is the wire speed of a single port on a switch. The combined bandwidth of all ports on a switch is the forwarding rate."
+    },
+    {
+      "n": 36,
+      "q": "Which VPN solution allows the use of a web browser to establish a secure, remote-access VPN tunnel to the ASA?",
+      "o": [
+        "clientless SSL",
+        "client-based SSL",
+        "site-to-site using a preshared key",
+        "site-to-site using an ACL"
+      ],
+      "a": [
+        0
+      ],
+      "why": "When a web browser is used to securely access the corporate network, the browser must use a secure version of HTTP to provide SSL encryption. A VPN client is not required to be installed on the remote host, so a clientless SSL connection is used."
+    },
+    {
+      "n": 37,
+      "q": "Which two methods help to prevent the disruption of network services? (Choose two.)",
+      "o": [
+        "using VLANs to segment network traffic",
+        "changing the routing protocols at regular intervals",
+        "installing duplicate equipment to provide failover services",
+        "using redundant connections to provide alternate physical paths",
+        "removing switches which cause loops"
+      ],
+      "a": [
+        2,
+        3
+      ],
+      "why": "Using duplicate equipment and using redundant paths are two methods to help prevent network disruptions. The use of VLANs would not affect network availability. Changing the routing protocol could actually reduce availability during convergence. Loops, which are created by the provision of redundant paths, are managed by protocols without removing devices."
+    },
+    {
+      "n": 38,
+      "q": "Which QoS mechanism allows delay-sensitive data, such as voice, to be sent first before packets in other queues are sent?",
+      "o": [
+        "CBWFQ",
+        "FIFO",
+        "LLQ",
+        "FCFS"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Low latency queuing (LLQ) adds a priority queue to CBWFQ from which delay-sensitive traffic, such as voice traffic, can be transmitted ahead of packets in other queues."
+    },
+    {
+      "n": 39,
+      "q": "What is a difference between the functions of Cloud computing and virtualization?",
+      "o": [
+        "Cloud computing utilizes data center technology whereas virtualization is not used in data centers.",
+        "Cloud computing requires hypervisor technology whereas virtualization is a fault tolerance technology.",
+        "Cloud computing separates the application from the hardware whereas virtualization separates the OS from the underlying hardware.",
+        "Cloud computing provides services on web-based access whereas virtualization provides services on data access through virtualized Internet connections."
+      ],
+      "a": [
+        2
+      ],
+      "why": "Cloud computing separates the application from the hardware. Virtualization separates the OS from the underlying hardware. Virtualization is a typical component within cloud computing. Virtualization is also widely used in data centers. Although the implementation of virtualization facilitates an easy server fault tolerance setup, it is not a fault tolerance technology by design. The Internet connection from a data center or service provider needs redundant physical WAN connections to ISPs.​​"
+    },
+    {
+      "n": 40,
+      "q": "Refer to the exhibit. A network administrator has configured OSPFv2 on the two Cisco routers as shown. The routers are unable to form a neighbor adjacency. What should be done to fix the problem?",
+      "img": "images/ensa-pf-q40.png",
+      "alt": "Exhibit for question 40",
+      "o": [
+        "Remove the FastEthernet0/0 passive interface configuration on router R1.",
+        "Add the command network 192.168.20.1 0.0.0.0 area 0 on router R1.",
+        "Add the command network 192.168.30.0 0.0.0.255 area 0 on router R1.",
+        "Change the IP address on S0/0 of router R2 to 192.168.20.2."
+      ],
+      "a": [
+        3
+      ],
+      "why": "In order to form OSPFv2 neighbor adjacencies, two connected router interfaces must share the same subnet. Router R2 is shown in the topology with an IP address of 192.168.20.5 and does not exist on the same subnet as the 192.168.20.1 /30 IP address of S0/0 on router R1."
+    },
+    {
+      "n": 41,
+      "q": "Which QoS technique retains excess packets in a separate queue for later transmission?",
+      "o": [
+        "classifying",
+        "marking",
+        "queuing",
+        "shaping"
+      ],
+      "a": [
+        3
+      ],
+      "why": "As network traffic exits an interface it is queued and then shaped to smooth out the packet output rate. Classification and marking should occur early on to identify traffic and classify how the traffic should be treated."
+    },
+    {
+      "n": 42,
+      "q": "Which two layers of the OSI model are associated with SDN network control plane functions that make forwarding decisions? (Choose two.)​",
+      "o": [
+        "Layer 1",
+        "Layer 2",
+        "Layer 3",
+        "Layer 4",
+        "Layer 5"
+      ],
+      "a": [
+        1,
+        2
+      ],
+      "why": "The SDN control plane uses the Layer 2 ARP table and the Layer 3 routing table to make decisions about forwarding traffic."
+    },
+    {
+      "n": 43,
+      "q": "What is a feature of an IPS?",
+      "o": [
+        "It can stop malicious packets.",
+        "It has no impact on latency.",
+        "It is deployed in offline mode.",
+        "It is primarily focused on identifying possible incidents."
+      ],
+      "a": [
+        0
+      ],
+      "why": "An advantage of an intrusion prevention systems (IPS) is that it can identify and stop malicious packets. However, because an IPS is deployed inline, it can add latency to the network."
+    },
+    {
+      "n": 44,
+      "q": "Which type of Hypervisor is implemented when a user with a laptop running the Mac OS installs a Windows virtual OS instance?",
+      "o": [
+        "virtual machine",
+        "bare metal",
+        "type 1",
+        "type 2"
+      ],
+      "a": [
+        3
+      ],
+      "why": "Type 2 hypervisors, also know as hosted hypervisors, are installed on top of an existing operating system, such as Mac OS, Windows, or Linux."
+    },
+    {
+      "n": 45,
+      "q": "When JSON data format is being used, what characters are used to hold objects?",
+      "o": [
+        "double braces { }",
+        "double brackets [ ]",
+        "double quotations \" \"",
+        "double colons : :"
+      ],
+      "a": [
+        0
+      ],
+      "why": "A JavaScript Object Notation (JSON) object is a key-value data format that is typically rendered in curly braces { }."
+    },
+    {
+      "n": 46,
+      "q": "Refer to the exhibit. Which data format is used to represent the data for network automation applications?",
+      "img": "images/ensa-pf-q46.png",
+      "alt": "Exhibit for question 46",
+      "o": [
+        "XML",
+        "HTML",
+        "YAML",
+        "JSON"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Common data formats that are used in many applications including network automation and programmability include these:\n- JavaScript Object Notation (JSON) - In JSON, the data known as an object is one or more key/value pairs enclosed in braces { }. Keys must be strings within double quotation marks Keys and values are separated by a colon.\n- eXtensible Markup Language (XML) - In XML, the data is enclosed within a related set of tags <tag>data</tag>.\n- YAML Ain’t Markup Language (YAML) - In YAML, the data known as an object is one or more key value pairs. Key value pairs are separated by a colon without the use of quotation marks. YAML uses indentation to define its structure, without the use of brackets or commas."
+    },
+    {
+      "n": 47,
+      "q": "A user is reading a book from the website https://www.books-info.com/author1a/book2.html#page100. Which part of the web link is called a fragment?",
+      "o": [
+        "https://",
+        "/author1a",
+        "#page100",
+        "/book2.html"
+      ],
+      "a": [
+        2
+      ],
+      "why": "In the website URI https://www.books-info.com/author1a/book2.html#page100, the components include the following:\n- Protocol/scheme - HTTPS, FTP, SFTP, mailto, NNTP, etc.\n- Hostname - www.books-info.com\n- Path and file name - /author1a/book2.html\n- Fragment - #page100"
+    },
+    {
+      "n": 48,
+      "q": "Which two types of VPNs are examples of enterprise-managed remote access VPNs? (Choose two.)",
+      "o": [
+        "IPsec VPN",
+        "Clientless SSL VPN",
+        "GRE over IPsec VPN",
+        "Client-based IPsec VPN",
+        "IPsec Virtual Tunnel Interface VPN"
+      ],
+      "a": [
+        1,
+        3
+      ],
+      "why": "Enterprise managed VPNs can be deployed in two configurations:\n- Remote Access VPN - This VPN is created dynamically when required to establish a secure connection between a client and a VPN server. Remote access VPNs include client-based IPsec VPNs and clientless SSL VPNs.\n- Site-to-site VPN - This VPN is created when interconnecting devices are preconfigured with information to establish a secure tunnel. VPN traffic is encrypted only between the interconnecting devices, and internal hosts have no knowledge that a VPN is used. Site-to-site VPNs include IPsec, GRE over IPsec, Cisco Dynamic Multipoint (DMVPN), and IPsec Virtual Tunnel Interface (VTI) VPNs."
+    },
+    {
+      "n": 49,
+      "q": "Which type of OSPFv2 packet contains an abbreviated list of the LSDB of a sending router and is used by receiving routers to check against the local LSDB?",
+      "o": [
+        "link-state update",
+        "link-state request",
+        "database description",
+        "link-state acknowledgment"
+      ],
+      "a": [
+        2
+      ],
+      "why": "The database description (DBD) packet contains an abbreviated list of the LSDB sent by a neighboring router and is used by receiving routers to check against the local LSDB."
+    },
+    {
+      "n": 50,
+      "q": "When an OSPF network is converged and no network topology change has been detected by a router, how often will LSU packets be sent to neighboring routers?",
+      "o": [
+        "every 5 minutes",
+        "every 10 minutes",
+        "every 30 minutes",
+        "every 60 minutes"
+      ],
+      "a": [
+        2
+      ],
+      "why": "After all LSRs have been satisfied for a given router, the adjacent routers are considered synchronized and in a full state. Updates (LSUs) are sent to neighbors only under the following conditions:\n- when a network topology change is detected (incremental updates)\n- every 30 minutes"
+    },
+    {
+      "n": 51,
+      "q": "What defines a two-tier spine-leaf topology?",
+      "o": [
+        "The spine tier can be implemented with Cisco Nexus 9500 switches connected to each other and to the leaf switches.",
+        "Everything is two hops from everything else.",
+        "The APIC controller manipulates the data path directly.",
+        "The Cisco APICs and all other devices in the network physically attach to leaf switches."
+      ],
+      "a": [
+        3
+      ],
+      "why": "In this two-tier topology, everything is one hop from everything else. The leaf switches (Cisco Nexus 9300) always attach to the spines (Cisco Nexus 9500), but never to each other. Similarly, the spine switches only attach to the leaf and core switches. The Cisco APICs and all other devices in the network physically attach to leaf switches. When compared to SDN, the APIC controller does not manipulate the data path directly."
+    },
+    {
+      "n": 52,
+      "q": "Which step in the link-state routing process is described by a router building a link-state database based on received LSAs?",
+      "o": [
+        "building the topology table",
+        "executing the SPF algorithm",
+        "selecting the router ID",
+        "declaring a neighbor to be inaccessible"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 53,
+      "q": "A technician is tasked with using ACLs to secure a router. When would the technician use the access-class 20 in configuration option or command?",
+      "o": [
+        "to secure administrative access to the router",
+        "to display all restricted traffic",
+        "to secure management traffic into the router",
+        "to remove all ACLs from the router"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 54,
+      "q": "What term describes adding a value to the packet header, as close to the source as possible, so that the packet matches a defined policy?",
+      "o": [
+        "traffic marking",
+        "policing",
+        "traffic shaping",
+        "weighted random early detection (WRED)",
+        "tail drop"
+      ],
+      "a": [
+        0
+      ]
+    },
+    {
+      "n": 55,
+      "q": "Why would a network administrator use the config-register 0x2102 command on a Cisco network device?",
+      "o": [
+        "to ensure that the device loads the startup configuration file during startup",
+        "to learn device names, IOS versions, and the number and type of interfaces of connected devices",
+        "to back up the running configuration onto a USB drive",
+        "to monitor and manage network performance, find and solve network problems, and plan for network growth"
+      ],
+      "a": [
+        0
+      ]
+    }
+  ]
+});
+
+COURSES.find(c => c.course === "ENSA").quizzes.push({
+  "module": "Module 15: CCNA 200-301 Exam v1.1 Supplemental Module",
+  "title": "15.1.6 Check Your Understanding",
+  "questions": [
+    {
+      "n": 1,
+      "q": "TechHealth Innovations is developing a system that can create personalized healthcare plans by analyzing vast amounts of patient data and generating new treatment recommendations tailored to individual needs. Which type of AI is TechHealth Innovations using?",
+      "o": [
+        "Generative AI",
+        "Discriminative AI"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Generative AI is used to create new content or outputs based on learned patterns from existing data. In this scenario, TechHealth Innovations is using Generative AI to produce personalized healthcare plans by analyzing patient data and generating tailored treatment recommendations."
+    },
+    {
+      "n": 2,
+      "q": "Which of the following is an example of Narrow AI?",
+      "o": [
+        "Google Translate using Neural Machine Translation (NMT)",
+        "A system that can perform multiple types of tasks like a human",
+        "An AI capable of creating new art and music independently",
+        "A general AI that understands and responds to a wide range of human emotions"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Google Translate, utilizing Neural Machine Translation (NMT), is a prime example of Narrow AI. It excels in translating text between languages but does not possess broader understanding or capabilities beyond this specific task."
+    },
+    {
+      "n": 3,
+      "q": "What was significant about Google DeepMind's AlphaZero in the context of AI development?",
+      "o": [
+        "It learned to play chess by playing against itself using reinforcement learning",
+        "It relied on a vast database of chess strategies to win games",
+        "It was the first AI to defeat a human chess champion",
+        "It utilized rule-based decision trees for gameplay"
+      ],
+      "a": [
+        0
+      ],
+      "why": "AlphaZero's ability to learn chess by playing against itself using reinforcement learning marked a significant advancement in AI. This self-learning approach enabled it to develop novel strategies without human input."
+    },
+    {
+      "n": 4,
+      "q": "What differentiates Machine Learning (ML) from traditional programming?",
+      "o": [
+        "ML enables machines to learn from data without explicit programming",
+        "ML requires detailed, step-by-step instructions for task completion",
+        "ML systems cannot improve over time with more data",
+        "ML focuses only on processing textual data"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Machine Learning allows systems to analyze data and recognize patterns without explicit programming. This self-improvement capability distinguishes ML from traditional programming, where detailed instructions are necessary."
+    },
+    {
+      "n": 5,
+      "q": "GreenEnergy Solutions is implementing a system to improve the efficiency of their solar panel arrays. The system must analyze incoming data to predict which panels are likely to fail based on historical performance metrics and environmental conditions. Which type of AI is GreenEnergy Solutions using?",
+      "o": [
+        "Generative AI",
+        "Discriminative AI"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Discriminative AI is used to classify data and predict outcomes based on learned patterns. In this scenario, GreenEnergy Solutions is using Discriminative AI to analyze performance metrics and environmental conditions to predict potential failures in their solar panels."
+    }
+  ]
+});
+
+COURSES.find(c => c.course === "ENSA").quizzes.push({
+  "module": "Module 15: CCNA 200-301 Exam v1.1 Supplemental Module",
+  "title": "15.1.14 Check Your Understanding - Vocabulary",
+  "questions": [
+    {
+      "n": 1,
+      "q": "Choose the AI term that matches each description (Part 1 of 2).",
+      "match": [
+        [
+          "An approach to machine translation that translates using large amounts of bilingual text data to create translations that are both fluent and accurate.",
+          "Neural Machine Translation (NMT)"
+        ],
+        [
+          "Specialized in performing specific tasks with expertise, such as facial recognition or voice assistants.",
+          "Narrow AI"
+        ],
+        [
+          "A branch of AI that focuses on the interaction between computers and human language, enabling machines to understand, interpret, and generate human language in a meaningful way.",
+          "Natural Language Processing (NLP)"
+        ],
+        [
+          "Involves algorithms that analyze historical data to forecast future events or behaviors, making it invaluable for applications ranging from weather forecasting to personalized shopping experiences.",
+          "Predictive AI"
+        ],
+        [
+          "Artificial intelligence systems that can create new content, whether it be text, images, music, or even code, based on the patterns and knowledge they have learned from large datasets.",
+          "Generative AI"
+        ],
+        [
+          "Systems and algorithms that focus on understanding past and present data to provide insights and a clear picture of the current state or historical events. This type of AI is often used in data analysis, business intelligence, and reporting tools.",
+          "Descriptive AI"
+        ]
+      ]
+    },
+    {
+      "n": 2,
+      "q": "Choose the AI term that matches each description (Part 2 of 2).",
+      "match": [
+        [
+          "The phenomenon where an AI model generates information or responses that are not based on the actual data or reality it was trained on, effectively producing false or misleading outputs.",
+          "Hallucination"
+        ],
+        [
+          "Advanced forms of NLP that utilize massive datasets to understand and generate human language with a high degree of complexity, allowing for more nuanced and contextually accurate interactions.",
+          "Large Language Models (LLM)"
+        ],
+        [
+          "A technique that helps alleviate the issue of models generating inaccurate and out-of-date responses in LLMs.",
+          "Retrieval-Augmented Generation (RAG)"
+        ],
+        [
+          "A class of machine learning frameworks where one neural network creates new data and another network tests how believable it is, continually improving until the created data is quite similar to the real thing. A common application is in creating realistic images or photos from scratch, which can be used in video game design or special effects in movies.",
+          "Generative Adversarial Networks (GANs)"
+        ],
+        [
+          "The process of designing and refining input queries to effectively communicate with AI models, thereby guiding them to generate more accurate, relevant, and useful responses.",
+          "Prompt engineering"
+        ],
+        [
+          "Computational models inspired by the human brain that consist of layers of interconnected nodes, or \"neurons,\" which work together to recognize patterns and learn from data.",
+          "Neural networks"
+        ]
+      ]
+    }
+  ]
+});
+
+COURSES.find(c => c.course === "ENSA").quizzes.push({
+  "module": "Module 15: CCNA 200-301 Exam v1.1 Supplemental Module",
+  "title": "15.2.5 Scenario - Network Upgrade at TechWave Solutions",
+  "questions": [
+    {
+      "n": 1,
+      "q": "Scenario and PlayersTechWave Solutions is undergoing a significant network upgrade to support its growing clientele and the increasing demand for more efficient, secure, and scalable network infrastructure. The company is transitioning from traditional network management practices to implementing IBN with integrated AI-driven analytics. TechWave Solutions employees that are responsible for the network include:\n- Khalil Omar: The Chief Technology Officer (CTO) of TechWave Solutions, who oversees the company's technological advancements and strategic implementations.\n- Priya Patel: A network engineer at TechWave Solutions, specializing in network automation and cybersecurity.\n- Ethan Rodriguez: A junior network administrator at TechWave Solutions, currently learning about advanced networking concepts.ProblemDuring the upgrade process, Priya notices several challenges related to the manual configuration of network devices. Despite efforts to automate certain tasks, inconsistencies in network performance and security vulnerabilities persist. Khalil, aware of these issues, decides to leverage IBN and AI to streamline network operations and enhance overall efficiency.\nPriya and Ethan are tasked with deploying the new IBN system, ensuring it integrates seamlessly with the existing network infrastructure while addressing current inefficiencies and vulnerabilities. They need to configure the IBN system to automate network policies, optimize traffic flow, and improve security measures based on AI-driven insights.EvaluationPriya and Ethan have identified the following specific issues in their current network setup:\n- High Latency: Due to inefficient routing and traffic congestion.\n- Security Vulnerabilities: Inconsistent firewall configurations across different network segments.\n- Manual Configuration Errors: Leading to network downtime and performance issues.\n- Scalability Challenges: Difficulty in scaling the network to accommodate new devices and users.They must use their knowledge of IBN and AI to propose and implement solutions that address these issues.QuestionWhich of the following steps should Priya and Ethan prioritize to effectively implement the IBN and AI-driven network management system at TechWave Solutions?",
+      "o": [
+        "Automate routing configurations and traffic management using AI-driven insights.",
+        "Implement a phased rollout of the IBN system to gradually replace the existing network infrastructure.",
+        "Develop custom AI models tailored to the company's specific network traffic patterns and security needs.",
+        "Integrate IBN with existing network monitoring tools to enhance visibility and control."
+      ],
+      "a": [
+        0
+      ],
+      "why": "This step is crucial for optimizing traffic flow, reducing latency, and leveraging AI to predict and manage network behavior efficiently."
+    }
+  ]
+});
+
+COURSES.find(c => c.course === "ENSA").quizzes.push({
+  "module": "Module 15: CCNA 200-301 Exam v1.1 Supplemental Module",
+  "title": "15.4.4 Practice - In-Band Management",
+  "questions": [
+    {
+      "n": 1,
+      "q": "You are managing the network for an international company and notice that the Out-of-Band (OOB) management pathway is temporarily unavailable. What should you do to ensure secure in-band management traffic?",
+      "o": [
+        "Send management traffic over the in-band pathway, ensuring it is encrypted using a VPN.",
+        "Send management traffic over the in-band pathway, but increase monitoring to detect any security issues.",
+        "Wait for the OOB management pathway to become available and then resume management activities.",
+        "Send management traffic over the in-band pathway, but only during off-peak hours to minimize exposure."
+      ],
+      "a": [
+        0
+      ],
+      "why": "Ensuring the in-band management traffic is encrypted using a VPN is the best approach to maintain security when OOB management is unavailable."
+    }
+  ]
+});
+
+COURSES.find(c => c.course === "ENSA").quizzes.push({
+  "module": "Module 15: CCNA 200-301 Exam v1.1 Supplemental Module",
+  "title": "15.4.6 Scenario - OOB Management",
+  "questions": [
+    {
+      "n": 1,
+      "q": "ScenarioYou are the network manager for Globex Corporation, a large multinational company with offices in several countries. Globex relies on its robust network infrastructure to support daily operations, secure financial transactions, and facilitate communication across its global teams.\nRecently, the CEO of Globex Corporation announced the launch of a critical new project that requires setting up a secure, high-performance network segment to handle sensitive financial data. This segment must be operational within a month to meet regulatory compliance and project deadlines.\nYour network comprises hundreds of devices, including routers, switches, and servers, and spans both small and large office environments. You have a mix of in-band and out-of-band management systems already in place. However, you face a significant challenge: the network team has detected unusual traffic patterns, indicating a potential security threat. At the same time, your out-of-band (OOB) management pathway has become temporarily unavailable due to maintenance issues.The ProblemYou need to quickly and securely set up the new network segment for the critical project while ensuring that the current network remains secure and operational. With the OOB management pathway down, you must decide how to proceed with managing and securing the network devices. Additionally, you must address the detected security threat without delaying the project.QuestionGiven this scenario, how would you proceed to achieve the objectives while ensuring the security and performance of the network?",
+      "o": [
+        "Delay the project until the OOB management pathway is available to ensure maximum security.",
+        "Proceed with setting up the new network segment using in-band management with enhanced security measures such as VPNs and secure protocols (IPsec, SSH). Simultaneously, address the security threat by increasing network monitoring and implementing strong access controls.",
+        "Set up the new network segment using in-band management with basic security measures (like Telnet). Focus on addressing the security threat thoroughly before implementing enhanced security measures for the new segment.",
+        "Set up the new network segment using in-band management with enhanced security measures, but temporarily halt network monitoring to reallocate resources to the new setup. Resume monitoring once the new segment is operational."
+      ],
+      "a": [
+        1
+      ],
+      "why": "Good plan! This approach balances project deadlines and security needs. Proceeding with in-band management using enhanced security measures (such as VPNs and secure protocols like IPsec and SSH) ensures the new segment is set up on time while maintaining high security. Simultaneously, addressing the security threat by increasing network monitoring and implementing strong access controls helps protect the network from potential breaches. This approach minimizes risks and ensures project deadlines and regulatory compliance are met."
+    }
+  ]
+});
+
+COURSES.find(c => c.course === "ENSA").quizzes.push({
+  "module": "Module 15: CCNA 200-301 Exam v1.1 Supplemental Module",
+  "title": "15.4.10 Scenario - Crisis Management at Nova Enterprises",
+  "questions": [
+    {
+      "n": 1,
+      "q": "ScenarioNova Enterprises, a multinational corporation, has recently expanded by acquiring several smaller companies, significantly increasing the complexity of its network infrastructure. The expansion has led to frequent network downtimes and security vulnerabilities due to the current network management system's inability to handle the increased load.\nNova Enterprises has a diverse array of old and new network devices across various global locations, including offices, manufacturing plants, and remote workstations.ProblemThe network's instability is affecting business operations. The existing system, which relies on basic WebUI features for individual device management, is overwhelmed by the demands of the growing network. Alex, the network administrator, must choose a robust solution to efficiently manage the entire network, ensuring security, uptime, and streamlined management across all devices and locations.QuestionConsidering the complexity and geographical distribution of Nova Enterprises' network, which management tool should Alex recommend for implementation to ensure optimal network stability and security?",
+      "o": [
+        "Cisco Catalyst Center, because its advanced management features and on-premises deployment are well-suited for handling large, complex networks that require detailed oversight.",
+        "Cisco Meraki Dashboard, due to its user-friendly, cloud-based platform that simplifies remote management across distributed networks, making it ideal for smaller, less complex environments.",
+        "Continue using WebUI for individual device management, as upgrading to a more sophisticated system may not be cost-effective.",
+        "Implement both Cisco Catalyst Center and Cisco Meraki Dashboard, utilizing each one’s strengths according to different network segments' needs."
+      ],
+      "a": [
+        0
+      ],
+      "why": "The Cisco Catalyst Center is the most suitable choice for Nova Enterprises. Given the network's large size and complexity, especially after the recent acquisitions, the advanced features and on-premises deployment of the Catalyst Center will provide the necessary control and oversight needed to manage such an extensive infrastructure effectively."
+    }
+  ]
+});
+
+COURSES.find(c => c.course === "ENSA").quizzes.push({
+  "module": "Module 15: CCNA 200-301 Exam v1.1 Supplemental Module",
+  "title": "15.7.7 Check Your Understanding - REST-Based Authentication Types",
+  "questions": [
+    {
+      "n": 1,
+      "q": "Which authentication method involves obtaining an authorization code and exchanging it for an access token?",
+      "o": [
+        "Basic authentication",
+        "Access token authentication",
+        "API key authentication",
+        "OAuth authentication"
+      ],
+      "a": [
+        3
+      ],
+      "why": "OAuth authentication involves obtaining an authorization code and exchanging it for an access token, making it highly secure and suitable for applications requiring user-specific permissions and third-party integrations."
+    },
+    {
+      "n": 2,
+      "q": "Which authentication method involves issuing a token after an initial authentication process, with the token sent in the Authorization header of each HTTP request?",
+      "o": [
+        "Basic authentication",
+        "Access token authentication",
+        "API key authentication",
+        "OAuth authentication"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Access token authentication involves issuing a token after an initial authentication process. This token is sent in the Authorization header of each HTTP request. It is suitable for scenarios where security is a priority, such as web and mobile applications."
+    },
+    {
+      "n": 3,
+      "q": "Which authentication method involves sending a username and password in the Authorization header of each HTTP request?",
+      "o": [
+        "Basic authentication",
+        "Access token authentication",
+        "API key authentication",
+        "OAuth authentication"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Basic authentication involves sending a username and password in the Authorization header of each HTTP request. It is simple and quick to implement but less secure since the credentials are sent with every request and do not expire unless manually changed."
+    },
+    {
+      "n": 4,
+      "q": "Which authentication method uses a unique identifier embedded in the request for access, typically found in the headers, query parameters, or body?",
+      "o": [
+        "Basic authentication",
+        "Access token authentication",
+        "API key authentication",
+        "OAuth authentication"
+      ],
+      "a": [
+        2
+      ],
+      "why": "API key authentication involves embedding a unique identifier, called the API key, in the request. The API key can be found in either the headers, query parameters, or body. This method is common for public APIs and third-party service integrations due to its simplicity in generating, distributing, and managing keys."
+    }
+  ]
+});
+
+COURSES.find(c => c.course === "ENSA").quizzes.push({
+  "module": "Module 15: CCNA 200-301 Exam v1.1 Supplemental Module",
+  "title": "15.8.2 Module Quiz",
+  "questions": [
+    {
+      "n": 1,
+      "q": "Match the network technology to the correct evolution order from earliest (first) to most recent development (fifth).",
+      "match": [
+        [
+          "ARPANET",
+          "First"
+        ],
+        [
+          "Original Local Area Networks",
+          "Second"
+        ],
+        [
+          "Switching and Routing",
+          "Third"
+        ],
+        [
+          "VMs and Cloud Computing",
+          "Fourth"
+        ],
+        [
+          "Software-Designed Networking",
+          "Fifth"
+        ]
+      ]
+    },
+    {
+      "n": 2,
+      "q": "What are four examples of tools or applications that play crucial roles in realizing the potential of AI and IBN-driven networks? (Choose four.)",
+      "o": [
+        "Python",
+        "Ansible",
+        "DALL-E",
+        "AlphaZero",
+        "NETCONF",
+        "Google Gemini",
+        "Deep Blue",
+        "RESTCONF"
+      ],
+      "a": [
+        0,
+        1,
+        4,
+        7
+      ],
+      "why": "Tools like Python (Netmiko and NAPALM), Ansible, Terraform, NETCONF, and RESTCONF play crucial roles in realizing the potential of AI and IBN-driven networks. Using these tools, network engineers can implement the detailed, dynamic configurations necessary to achieve the sophisticated network behaviors that IBN and AI envision."
+    },
+    {
+      "n": 3,
+      "q": "Which AI model makes the AI process and decisions clear and understandable to the user?",
+      "o": [
+        "UAI",
+        "XAI",
+        "BlackBox AI",
+        "Predictive AI"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Explainable AI (XAI) models aim to make AI processes and decisions clear and understandable to humans. It ensures transparency and trust in AI decisions, allowing professionals to understand and validate the AI's reasoning."
+    },
+    {
+      "n": 4,
+      "q": "What is the main purpose of AI in a network management environment?",
+      "o": [
+        "AI streamlines configuration, management, and maintains and troubleshoots network issues.",
+        "AI makes and approves strategic planning decisions.",
+        "AI reduces the need for networking and planning professionals.",
+        "AI purchases required hardware based on statistical analysis and budget."
+      ],
+      "a": [
+        0
+      ],
+      "why": "In Network Management, AI automates critical functions to enhance efficiency and reduce human error. It aids in network planning by predicting future demands, streamlines configuration and management, and proactively maintains and troubleshoots network issues."
+    },
+    {
+      "n": 5,
+      "q": "Which AI application can assist in the configuration and troubleshooting of networks?",
+      "o": [
+        "AlphaZero",
+        "Deep Blue",
+        "BlackBox AI",
+        "ChatGPT"
+      ],
+      "a": [
+        3
+      ],
+      "why": "ChatGPT, Claude, Gemini or another generative AI LLM are tools that can help configure and troubleshoot networks."
+    },
+    {
+      "n": 6,
+      "q": "A router in a remote branch office requires some updates and modifications. Which two applications are the best for the manager to use to make the changes? (Choose two.)",
+      "o": [
+        "Telnet",
+        "SSH",
+        "Console Port",
+        "HTTPS",
+        "BlackBox AI"
+      ],
+      "a": [
+        1,
+        3
+      ],
+      "why": "HTTPS ensures that sensitive information, such as login credentials and configuration settings, remains confidential and cannot be intercepted by unauthorized parties.\nSSH is widely used for remote administration of network devices due to its strong security features, including public-key authentication and data integrity verification."
+    },
+    {
+      "n": 7,
+      "q": "To configure a Cisco router with full administrative privileges, a network administrator entered the following commands:\nR1(config)# username admin privilege 0 secret cisco123\nR1(config)# no ip http server\nR1(config)# ip http secure-server\nR1(config)# ip http authentication local\nR1(config)# access-list 10 permit 192.168.1.0 0.0.0.255\nR1(config)# ip http access-class ipv4 10\nWhat configuration error did the administrator make?",
+      "o": [
+        "There is no error, the configuration will work as required.",
+        "The http secure server should have been removed as well as the http server.",
+        "The level for full privileges is entered incorrectly.",
+        "The http authentication should be remote."
+      ],
+      "a": [
+        2
+      ],
+      "why": "To access all WebUI features, users must have a privilege level of 15. IOS defines two privilege levels by default: 0 (user mode) and 15 (privileged mode). Users with privilege 15 can use the CLI configuration mode, install software, erase configurations, and reload the router."
+    },
+    {
+      "n": 8,
+      "q": "Which technique or application was designed to manage networking devices on a per-device basis?",
+      "o": [
+        "OOB Management",
+        "Meraki Dashboard",
+        "Catalyst Center",
+        "WebUI"
+      ],
+      "a": [
+        3
+      ],
+      "why": "WebUI provides basic features on a per-device basis. While it can be useful for a network technician in the field using their smartphone, it's limited in scope and functionality.\nCisco Catalyst Center and Cisco Meraki Dashboard not only support all available features of WebUI, but also allow for centralized management of multiple devices through a single user interface.\nOOB management is generally suitable for large enterprise networks, providing high security and mitigating the risk of insecure management protocols on the production network."
+    },
+    {
+      "n": 9,
+      "q": "A network manager is responsible for finding a cloud-based solution for managing small to medium-sized or distributed networks. What solution should the manager select?",
+      "o": [
+        "Cisco Catalyst Control",
+        "Cisco Meraki Dashboard",
+        "WebUI",
+        "Inbound Management"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Meraki Dashboard is a better choice for managing a straightforward, cloud-based solution for small to medium-sized or distributed networks. Catalyst Center works well for managing a large enterprise network that needs comprehensive control and advanced features with on-premises deployment."
+    },
+    {
+      "n": 10,
+      "q": "In May 2023, what are two critical reasons that AI researchers and Top Executives signed a \"Statement of AI Risks\"? (Choose two.)",
+      "o": [
+        "To ensure that AI systems use Unsupervised Learning to embrace diversity.",
+        "To highlight the devastating potential risks of unregulated AI technologies to humanity.",
+        "To call for governance to ensure that AI developments do not pose serious threats to mankind.",
+        "To propose that AI training data is both historic and recent.",
+        "To ensure that no workers lose their jobs or are affected adversely due to the involvement of AI."
+      ],
+      "a": [
+        1,
+        2
+      ],
+      "why": "The 23-word statement, signed in May 2023, by prominent AI researchers and Business CEOs, highlights the devastating risks of unregulated AI technologies to humanity and urges policymakers to recognize and mitigate these dangers. The coalition calls for comprehensive governance and oversight to ensure AI developments do not pose serious threats to humanity, emphasizing the need for ethical frameworks and regulatory measures."
+    },
+    {
+      "n": 11,
+      "q": "Match the different learning methods of AI with a description.",
+      "match": [
+        [
+          "An AI system learns a game using a reward function that gives positive values for winning and negative values for losing.",
+          "Reinforcement Learning"
+        ],
+        [
+          "ChatGPT produces incorrect or misleading information because the model relies on patterns in its training data rather than on factual accuracy.",
+          "Hallucination"
+        ],
+        [
+          "Predicting security threats by training AI systems with datasets that have already been tagged with outcomes.",
+          "Supervised Learning"
+        ],
+        [
+          "This method ensures that the responses to an inquiry are based on real-world information from retrieved documents improving factual accuracy.",
+          "Retrieval-Augmented Generation (RAG)"
+        ],
+        [
+          "A streaming service captures the video habits of its customers and recommends specific movies for them to watch next.",
+          "Unsupervised Learning"
+        ]
+      ]
+    },
+    {
+      "n": 12,
+      "q": "A ChatGTP processes a customer request for help with a script. The script contains a harmful or risky portion of code. What is this scenario describing?",
+      "o": [
+        "Private GTP instance",
+        "Public GTP instance",
+        "Injection attack",
+        "GTP Security Attack"
+      ],
+      "a": [
+        2
+      ],
+      "why": "Injection attacks use the GTP model's capability to process and generate code, potentially leading to scenarios where dangerous commands are packaged as legitimate coding help requests."
+    },
+    {
+      "n": 13,
+      "q": "Which statement describes the concept of Infrastructure as Code (IaC)?",
+      "o": [
+        "IaC enables WebUI interface to make network management tasks easily.",
+        "IaC provides out-of-band network management solutions to IT administrators.",
+        "IaC is an automation tool that uses CLI commands to configure network devices.",
+        "IaC is a concept that involves managing and provisioning IT infrastructure through machine-readable definition files."
+      ],
+      "a": [
+        3
+      ],
+      "why": "Infrastructure as Code (IaC) is a concept in modern IT that involves managing and provisioning infrastructure through machine-readable definition files, rather than physical hardware configuration or interactive configuration commands (CLI commands) or tools."
+    },
+    {
+      "n": 14,
+      "q": "What are two examples of Infrastructure as Code (IaC) tools? (Choose two.)",
+      "o": [
+        "Ansible",
+        "playbook",
+        "Terraform",
+        "Yet Another Markup Language (Yaml)",
+        "HashiCorp Configuration Language (HCL)"
+      ],
+      "a": [
+        0,
+        2
+      ],
+      "why": "Both Ansible and Terraform are automation tools that implement the principles of Infrastructure as Code (IaC). Ansible uses YAML and Playbooks and Terraform uses HashiCorp Configuration Language (HCL)."
+    },
+    {
+      "n": 15,
+      "q": "Match the essential components of Ansible architecture to the description.",
+      "match": [
+        [
+          "They list the devices to be managed, including the IP addresses and connection details.",
+          "Inventories"
+        ],
+        [
+          "They are the building blocks of tasks providing specific functions like executing commands or configuring interfaces on Cisco IOS devices.",
+          "Modules"
+        ],
+        [
+          "Written in YAML, they define a series of tasks to automate, such as configuring a network device. It consists of an implicit loop over the mapped hosts and tasks and defines how to iterate over them.",
+          "Playbooks"
+        ]
+      ]
+    },
+    {
+      "n": 16,
+      "q": "A network administrator is considering a computer system to support a native installation of Ansible. Which two options are available for the administrator? (Choose two.)",
+      "o": [
+        "Linux",
+        "macOS",
+        "Windows 11 Pro",
+        "Window Server 2019",
+        "Windows 10 Enterprise"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "why": "A Linux or macOS system is required to install and get support for Ansible. Ansible cannot run on a Windows host natively, though it can run under the Windows Subsystem for Linux (WSL). The Windows Subsystem for Linux is not supported by Ansible and should not be used for production systems."
+    },
+    {
+      "n": 17,
+      "q": "Which Ansible module can a network administrator use to monitor Cisco IOS devices?",
+      "o": [
+        "ios_facts",
+        "ios_config",
+        "ios_logging",
+        "iso_command"
+      ],
+      "a": [
+        0
+      ],
+      "why": "Some common Ansible modules for Cisco IOS include:\n- ios_command - used to execute arbitrary commands on Cisco IOS devices and return their output. For example, using the show command such as show ip interface brief.\n- ios_config - used to send or push configuration commands to Cisco IOS devices. For example, configuring device settings such as interfaces, routing protocols, and access lists.\n- ios_facts - used to gather facts about Cisco IOS devices such as the device’s current state and configuration.\n- ios_logging – used to manage logging on network devices"
+    },
+    {
+      "n": 18,
+      "q": "What is a difference between Ansible and Terraform?",
+      "o": [
+        "Ansible uses SSH to directly access network devices while Terraform uses providers.",
+        "Ansible uses SSH to directly access network devices while Terraform uses HTTP/HTTPS connections.",
+        "Ansible uses plugins that interact with devices through the RSTCONF API while Terraform uses the NETCONF API.",
+        "Ansible uses plugins that interact with network devices through APIs while Terraform uses HTTP/HTTPS connections."
+      ],
+      "a": [
+        0
+      ],
+      "why": "Ansible and Terraform are both IaC with different methods for managing infrastructure. Ansible uses SSH to directly access devices, making it ideal for configuration management on systems where SSH is the main interface. It executes commands and scripts directly on the target device. In contrast, Terraform uses providers, which are plugins that interact with devices through APIs like RESTCONF or NETCONF."
+    },
+    {
+      "n": 19,
+      "q": "Which language is used by Terraform to translate Terraform configurations into commands?",
+      "o": [
+        "JavaScript Object Notation (JSON)",
+        "Extensible Markup Language (XML)",
+        "Yet Another Markup Language (YAML)",
+        "HashCorp Configuration Language (HCL)"
+      ],
+      "a": [
+        3
+      ],
+      "why": "Terraform uses providers, which are plugins that interact with devices through APIs like RESTCONF or NETCONF. The Terraform provider translates Terraform configurations written in HashCorp Configuration Language (HCL) into commands that specific technologies, like a Cisco router or a cloud service, can understand and execute."
+    },
+    {
+      "n": 20,
+      "q": "Which terraform command will download the necessary provider plugins specified in the file?",
+      "o": [
+        "terraform plan",
+        "terraform init",
+        "terraform show",
+        "terraform apply"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Terraform commands include:\n- terraform init - initializes the Terraform working directory. It downloads the necessary provider plugins specified in the file\n- terraform plan - creates an execution plan specifying what actions Terraform will take to achieve the desired state defined in the configuration file.\n- terraform apply - applies the changes required to reach the desired state of the configuration."
+    },
+    {
+      "n": 21,
+      "q": "Which terraform command creates an execution plan specifying what actions Terraform will take to achieve the desired state defined in the configuration file?",
+      "o": [
+        "terraform init",
+        "terraform plan",
+        "terraform apply",
+        "terraform show"
+      ],
+      "a": [
+        1
+      ],
+      "why": "Terraform commands include:\n- terraform init - Initializes the Terraform working directory and downloads the necessary provider plugins specified in the file.\n- terraform plan - Creates an execution plan specifying what actions Terraform will take to achieve the desired state defined in the configuration file.\n- terraform apply - Applies the changes required to reach the desired state of the configuration.\n- terraform show - Provides human-readable output from a state or plan file."
+    },
+    {
+      "n": 22,
+      "q": "Match network management tools or protocols to the description.",
+      "match": [
+        [
+          "an automation platform that uses YAML for its playbook scripts",
+          "Ansible"
+        ],
+        [
+          "a programming language widely used for scripting automation tasks",
+          "Python"
+        ],
+        [
+          "network configuration tools that allow direct interaction with network devices",
+          "RESTCONF/NETCONF"
+        ],
+        [
+          "an infrastructure as code tool that manages the lifecycle of IT and network resources through files in HCL",
+          "Terraform"
+        ]
+      ]
+    },
+    {
+      "n": 23,
+      "q": "Which two best practices should be considered when using RESTful services? (Choose two.)",
+      "o": [
+        "use HTTPS",
+        "compact the URI length",
+        "encrypt the URI resource link",
+        "require VPN to be established",
+        "implement strong authentication"
+      ],
+      "a": [
+        0,
+        4
+      ],
+      "why": "REST is an important software architecture for designing network APIs. It sets the rules and constraints for these APIs using existing web technologies and protocols. RESTful APIs use the REST architecture to communicate over HTTP with standard methods. However, the convenience of RESTful services comes with a need for security. REST authentication is crucial for protecting sensitive data and ensuring only authorized users can access or modify resources. In addition, REST-based authentication methods should always use HTTPS to prevent credentials from being intercepted."
+    },
+    {
+      "n": 24,
+      "q": "Which HTTP client/server method is used when a user sends a basic authentication request to a website using the RESTful API?",
+      "o": [
+        "PUT",
+        "GET",
+        "POST",
+        "UPDATE"
+      ],
+      "a": [
+        1
+      ],
+      "why": "RESTful APIs use the REST architecture to communicate over HTTP with standard methods like GET, POST, PUT, and DELETE. A user sends a GET request to a basic authentication protected web-server to authenticate the user credentials."
+    },
+    {
+      "n": 25,
+      "q": "What is a difference between access token and basic authentication in REST-based authentication processes?",
+      "o": [
+        "Basic authentication reduces the risk of exposing credentials compared with access token authentication.",
+        "Basic authentication offers enhanced security, flexibility, and ease of integration compared with access token authentication.",
+        "Basic authentication requires a user to provide credentials in every request while an access token can be used for multiple API calls.",
+        "A user can create their own authentication credentials in basic authentication while an access token must be assigned by a web server administrator."
+      ],
+      "a": [
+        2
+      ],
+      "why": "Advantages of Access Tokens Over Basic Authentication include:\n- Security - Tokens reduce the risk of exposing credentials (like username and password) in every request. They can be scoped to limit access and can be revoked if compromised.\n- Convenience - Once a token is generated, it can be used for multiple API calls without having to authenticate each time.\n- Control - Multiple tokens can be generated for different purposes or applications, each with its own set of permissions.\nAccess token authentication offers enhanced security, scalability, flexibility, and ease of integration, making it a preferred choice for secure and efficient access to APIs and services."
+    },
+    {
+      "n": 26,
+      "q": "A user sends a request to the OpenWeather site to check the weather information in London using the following URI:\nhttps://api.openweathermap.org/data/2.5/weather?q=London&units=metric&appid=9a10ec35316896f84397ab36ac05e6cd\nWhat type of API authentication is used?",
+      "o": [
+        "basic authentication",
+        "OAuth authentication",
+        "API key authentication",
+        "access token authentication"
+      ],
+      "a": [
+        2
+      ],
+      "why": "API key authentication is a simple and effective method for securing RESTful APIs. A unique identifier known as an API key is issued to a client. This key acts as a secret token that identifies the client making the request, allowing the server to determine if the request is authorized. The API key is used in headers, query parameters, or the body of HTTP requests to authenticate access to the API. In this example, the API key 9a10ec35316896f84397ab36ac05e6cd is included in the query component of the request URI. Note, the API key shown is only for example purpose."
+    },
+    {
+      "n": 27,
+      "q": "Which authentication solution would allow users to access third-party applications and web services using their existing credentials at Google or Facebook sites?",
+      "o": [
+        "basic authentication",
+        "API key authentication",
+        "OAuth 2.0 authentication",
+        "access token authentication"
+      ],
+      "a": [
+        2
+      ],
+      "why": "OAuth is a secure protocol that allows third-party applications to access a user's resources without exposing their credentials. OAuth 2.0 lets users access different applications and web services using existing credentials from providers like Google or Facebook. It uses access tokens issued after an initial authentication process."
+    },
+    {
+      "n": 28,
+      "q": "What characteristic describes AI?",
+      "o": [
+        "Enables machines to learn only from programmed data.",
+        "Simulates human intelligence using computer systems.",
+        "Resolves safety and privacy issues by using human-prepared rules and decision trees.",
+        "Requires large, fixed datasets as input to all AI systems."
+      ],
+      "a": [
+        1
+      ],
+      "why": "Artificial Intelligence (AI) is an umbrella term that can be explained as the simulation of human intelligence by computer systems. This includes understanding language, recognizing patterns, solving complex problems, and learning from experience."
+    },
+    {
+      "n": 29,
+      "q": "A phone's keyboard app suggests the next word that might be typed while composing a message. This is an example of what form of AI?",
+      "o": [
+        "Neural Networks",
+        "Descriptive AI",
+        "Generative AI",
+        "Predictive AI"
+      ],
+      "a": [
+        3
+      ],
+      "why": "Your phone's keyboard app uses Smartphone Predictive Text to suggest the next word you might type while composing a message."
+    },
+    {
+      "n": 30,
+      "q": "What is the importance of prompt engineering when working with generative AI?",
+      "o": [
+        "It generates highly realistic video and audio recordings, making it appear as if individuals are saying or doing things they never actually did.",
+        "It analyzes data to describe what is happening or has happened.",
+        "It involves crafting specific and strategic input prompts to optimize the AI's output.",
+        "It enhances search capabilities by understanding and generating information across multiple modalities."
+      ],
+      "a": [
+        2
+      ],
+      "why": "Prompt engineering involves crafting specific and strategic input prompts to optimize the AI's output. Just as a clear question can lead to a more precise answer, well-designed prompts help generative AI models understand and respond accurately to the task at hand.\nGoogle's MUM (Multitask Unified Model) are designed to enhance search capabilities by understanding and generating information across multiple modalities, including text, images, and potentially other data types like audio and video.\nDeepFake Technology generates highly realistic video and audio recordings, making it appear as if individuals are saying or doing things they never actually did.\nDescriptive AI analyzes data to describe what is happening or has happened. It focuses on understanding past and present data to provide insights and a clear picture of current or historical events."
+    },
+    {
+      "n": 31,
+      "q": "Match the AI term to its description.",
+      "match": [
+        [
+          "Determines the probability that an observation belongs to a given label.",
+          "Discriminative AI"
+        ],
+        [
+          "Excelling in their designated tasks but lacking broader understanding, adaptability, or general problem solving skills.",
+          "Narrow AI"
+        ],
+        [
+          "Consists of interconnected layers of nodes inspired by the human brain.",
+          "Neural Network"
+        ],
+        [
+          "Creates new content based on patterns and knowledge learned from large datasets.",
+          "Generative AI"
+        ]
+      ]
+    },
+    {
+      "n": 32,
+      "q": "Which three applications use Narrow AI? (Choose three.)",
+      "o": [
+        "Google Translate",
+        "Netflix",
+        "Spotify",
+        "Google Deepmind",
+        "Google Gemini",
+        "ChatGPT"
+      ],
+      "a": [
+        0,
+        1,
+        2
+      ],
+      "why": "Google Translate, Alexa, Google Assistant, Netflix, and Spotify are all examples of the use of Narrow AI."
+    },
+    {
+      "n": 33,
+      "q": "What is the main purpose of Generative AI platforms like OpenAI ChatGPT, Google Gemini, and Anthropic Claude?",
+      "o": [
+        "Recommend movies from a playlist.",
+        "Win chess games using vast databases of chess strategies.",
+        "Compose responses to user prompts.",
+        "Recognition of images, spam detection, and opinion analysis in text."
+      ],
+      "a": [
+        2
+      ],
+      "why": "Generative AI platforms like OpenAI ChatGPT, Google Gemini, and Anthropic Claude compose responses to user prompts. These models can produce a wide variety of content, including stories, images, articles, code, and even poetry, making them powerful tools for generative tasks in natural language processing."
+    },
+    {
+      "n": 34,
+      "q": "How do Artificial Intelligence and Machine Learning interact?",
+      "o": [
+        "Artificial Intelligence is a subset of Machine Learning.",
+        "Machine Learning is a subset of Artificial Intelligence.",
+        "Artificial Intelligence always works with Machine Learning.",
+        "Artificial Intelligence enables machines to mimic intelligent human behavior while Machine Learning requires programmed data to learn."
+      ],
+      "a": [
+        1
+      ],
+      "why": "Machine Learning (ML) is a subset of AI. ML enables machines to mimic intelligent human behavior by learning from data without being explicitly programmed. AI can exist without ML."
+    }
+  ]
+});
